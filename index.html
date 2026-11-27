@@ -441,6 +441,7 @@
         .speech-pop {
             animation: bubblePop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
         }
+
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -728,6 +729,15 @@
                     <span id="apps-count-badge" class="text-[11px] text-candy-muted bg-white px-3 py-1 rounded-full border-2 border-white shadow-soft">0 แอพ</span>
                 </div>
 
+                <!-- Category Filter Pills -->
+                <div id="app-category-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                    <button type="button" onclick="selectAppCategory('ทั้งหมด')" data-cat="ทั้งหมด" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-candy-greenDark text-white border-2 border-white shadow-soft transition-all">ทั้งหมด</button>
+                    <button type="button" onclick="selectAppCategory('ดูหนัง-ซีรีส์')" data-cat="ดูหนัง-ซีรีส์" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text hover:bg-[#EDF8E6] border-2 border-white shadow-2xs transition-all">ดูหนัง-ซีรีส์</button>
+                    <button type="button" onclick="selectAppCategory('AI / ตัดต่อ-ทำงาน')" data-cat="AI / ตัดต่อ-ทำงาน" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text hover:bg-[#EDF8E6] border-2 border-white shadow-2xs transition-all">AI / ตัดต่อ-ทำงาน</button>
+                    <button type="button" onclick="selectAppCategory('ฟังเพลง')" data-cat="ฟังเพลง" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text hover:bg-[#EDF8E6] border-2 border-white shadow-2xs transition-all">ฟังเพลง</button>
+                    <button type="button" onclick="selectAppCategory('กีฬา')" data-cat="กีฬา" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text hover:bg-[#EDF8E6] border-2 border-white shadow-2xs transition-all">กีฬา</button>
+                </div>
+
                 <div class="relative mb-3">
                     <svg class="w-4 h-4 text-candy-muted absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                     <input type="text" id="app-search-input" oninput="renderAppsSection()" placeholder="ค้นหาแอพพรีเมียม..." class="w-full pl-10 pr-4 py-2.5 rounded-full candy-input text-xs text-candy-text">
@@ -973,6 +983,55 @@
         </div>
     </div>
 
+    <!-- App Package Select Bottom Sheet -->
+    <div id="modal-select-app" onclick="closeModal('modal-select-app')" class="fixed inset-0 z-50 hidden bg-black/30 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div onclick="event.stopPropagation()" class="bg-gradient-to-b from-white via-[#F9FDF7] to-[#FFF5F8] w-full max-w-md rounded-t-[2.5rem] sm:rounded-[2.5rem] max-h-[88vh] flex flex-col shadow-2xl border-2 border-white fade-in overflow-hidden">
+            <!-- Drag handle bar for mobile -->
+            <div class="w-full flex justify-center pt-2.5 pb-0.5 sm:hidden bg-white/90">
+                <span class="w-10 h-1 rounded-full bg-candy-pink/80"></span>
+            </div>
+            <div class="px-5 py-3.5 border-b-2 border-white flex items-center justify-between shrink-0 bg-white/90">
+                <div class="flex items-center gap-3 min-w-0">
+                    <img id="sheet-app-img" src="" onclick="openLightbox(this.src)" class="w-11 h-11 rounded-2xl object-contain bg-white border-2 border-white shadow-soft shrink-0 cursor-pointer">
+                    <div class="min-w-0">
+                        <h3 id="sheet-app-name" class="font-cute font-medium text-sm text-candy-text truncate"></h3>
+                        <p id="sheet-app-desc" class="text-[11px] text-candy-muted truncate"></p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-select-app')" class="w-8 h-8 rounded-full bg-white border-2 border-white text-candy-muted flex items-center justify-center shadow-soft shrink-0">✕</button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-4 text-xs">
+                <div class="space-y-2">
+                    <label class="block text-[11px] font-semibold text-candy-text px-1">1. เลือกรูปแบบ / อุปกรณ์ที่ใช้งาน</label>
+                    <div id="sheet-app-devices" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-[11px] font-semibold text-candy-text px-1">2. เลือกระยะเวลา / แพ็กเกจ</label>
+                    <div id="sheet-app-days" class="grid grid-cols-2 gap-2"></div>
+                </div>
+
+                <div class="bg-white/95 p-3.5 rounded-[1.75rem] border-2 border-white shadow-soft flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] text-candy-muted block">แพ็กเกจที่เลือก</span>
+                        <span id="sheet-app-summary" class="font-semibold text-candy-text text-xs"></span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-[10px] text-candy-muted block">ราคาสุทธิ</span>
+                        <span id="sheet-app-price" class="text-lg font-extrabold text-candy-greenDark"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 border-t-2 border-white bg-white/90 shrink-0">
+                <button onclick="proceedFromSheetToPayment()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#78B159] to-[#8FC671] hover:opacity-95 text-white font-medium text-xs shadow-float flex items-center justify-center gap-2 transition-all active:scale-98 border-2 border-white">
+                    <span id="sheet-app-submit-label">สั่งซื้อ / ชำระเงิน</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- App Order Modal -->
     <div id="modal-order-app" class="fixed inset-0 z-50 hidden bg-black/30 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="bg-gradient-to-b from-white via-[#F9FDF7] to-[#FFF5F8] w-full max-w-md rounded-t-[2.5rem] sm:rounded-[2.5rem] max-h-[92vh] flex flex-col shadow-2xl border-2 border-white fade-in overflow-hidden">
@@ -1036,7 +1095,7 @@
             </div>
 
             <div class="p-4 border-t-2 border-white bg-white/90 shrink-0 flex gap-2">
-                <button onclick="closeModal('modal-order-app')" class="px-5 py-3 rounded-full bg-white hover:bg-[#FFF2F6] text-candy-text font-medium text-xs border-2 border-white shadow-soft">ย้อนกลับ</button>
+                <button onclick="backFromPaymentToSheet()" class="px-5 py-3 rounded-full bg-white hover:bg-[#FFF2F6] text-candy-text font-medium text-xs border-2 border-white shadow-soft">ย้อนกลับ</button>
                 <button onclick="copyAppOrderSummary()" class="flex-1 py-3.5 rounded-full bg-gradient-to-r from-[#78B159] to-[#8FC671] hover:opacity-95 text-white font-medium text-xs shadow-float flex items-center justify-center gap-2 transition-all active:scale-98 border-2 border-white">
                     <span>คัดลอกข้อมูลสั่งซื้อพร้อมโน๊ตสลิป</span>
                 </button>
@@ -1227,6 +1286,15 @@
                                     <input type="text" id="adm-app-desc" placeholder="เช่น จอส่วนตัว คมชัด 4K" class="w-full px-4 py-2.5 rounded-full candy-input">
                                 </div>
                             </div>
+                            <div>
+                                <label class="block text-candy-muted mb-1">หมวดหมู่แอพพรีเมียม</label>
+                                <select id="adm-app-category" class="w-full px-4 py-2.5 rounded-full candy-input">
+                                    <option value="ดูหนัง-ซีรีส์">ดูหนัง-ซีรีส์</option>
+                                    <option value="AI / ตัดต่อ-ทำงาน">AI / ตัดต่อ-ทำงาน</option>
+                                    <option value="ฟังเพลง">ฟังเพลง</option>
+                                    <option value="กีฬา">กีฬา</option>
+                                </select>
+                            </div>
 
                             <div class="space-y-1.5">
                                 <label class="block text-candy-muted">รูปภาพแอพ (ใส่ URL หรือเลือกรูปจากอัลบั้ม)</label>
@@ -1269,7 +1337,10 @@
                         </div>
 
                         <div class="space-y-2">
-                            <h4 class="font-cute font-medium text-xs text-candy-muted px-1">รายการแอพพรีเมียมทั้งหมด</h4>
+                            <div class="flex items-center justify-between px-1">
+                                <h4 class="font-cute font-medium text-xs text-candy-muted">รายการแอพพรีเมียมทั้งหมด</h4>
+                                <button type="button" onclick="restoreSamplePremiumApps()" class="text-[11px] bg-white hover:bg-[#EDF8E6] text-candy-greenDark font-medium px-3 py-1 rounded-full border-2 border-white shadow-2xs">+ โหลดชุดแอพพรีทั้งหมด (21 แอพ)</button>
+                            </div>
                             <div id="adm-apps-list" class="space-y-2"></div>
                         </div>
                     </div>
@@ -1549,27 +1620,280 @@
             ],
             premiumApps: [
                 {
-                    name: "Netflix Ultra HD 4K",
-                    img: "https://placehold.co/400x400/EDF8E6/3D4C3E?text=NETFLIX+4K",
-                    desc: "จอส่วนตัว คมชัด 4K ไม่หาร",
-                    devices: ["เข้ามือถือ", "ไอแพด", "เข้าทีวี"],
-                    daysList: ["7 วัน", "30 วัน", "90 วัน"],
+                    name: "Netflix",
+                    category: "ดูหนัง-ซีรีส์",
+                    img: "https://placehold.co/400x400/18181B/E50914?text=NETFLIX",
+                    desc: "จอไม่ชนไม่เต็ม แนะนำซื้อจอเสริม",
+                    devices: ["เข้ามือถือ ไอแพด คอม", "เข้าทีวี - โปรเจคเตอร์", "ทุกอุปกรณ์ - จอเสริม"],
+                    daysList: ["1 วัน", "7 วัน", "30 วัน"],
                     priceMatrix: {
-                        "เข้ามือถือ": { "7 วัน": "45", "30 วัน": "129", "90 วัน": "350" },
-                        "ไอแพด": { "7 วัน": "49", "30 วัน": "139", "90 วัน": "380" },
-                        "เข้าทีวี": { "7 วัน": "59", "30 วัน": "169", "90 วัน": "450" }
+                        "เข้ามือถือ ไอแพด คอม": { "1 วัน": "15", "7 วัน": "49", "30 วัน": "110" },
+                        "เข้าทีวี - โปรเจคเตอร์": { "1 วัน": "25", "7 วัน": "59", "30 วัน": "180" },
+                        "ทุกอุปกรณ์ - จอเสริม": { "1 วัน": "35", "7 วัน": "79", "30 วัน": "220" }
                     }
                 },
                 {
                     name: "YouTube Premium",
-                    img: "https://placehold.co/400x400/FFF2F6/3D4C3E?text=YOUTUBE",
-                    desc: "ดูไม่มีโฆษณา ฟังเพลงปิดจอได้",
-                    devices: ["เข้ามือถือ", "ไอแพด", "เข้าทีวี"],
-                    daysList: ["30 วัน", "90 วัน", "1 ปี"],
+                    category: "ดูหนัง-ซีรีส์",
+                    img: "https://placehold.co/400x400/FFF2F6/FF0000?text=YouTube",
+                    desc: "ต่อยาวเมลเดิมไม่มีเปลี่ยน มีหลุดฟรีเคลมตลอด",
+                    devices: ["1 เดือน ไม่ต่อ เมลลูกค้า", "1 เดือน ไม่ต่อ เมลร้าน", "1 เดือน แบบต่อ เมลลูกค้า", "1 เดือน แบบต่อ เมลร้าน"],
+                    daysList: ["30 วัน"],
                     priceMatrix: {
-                        "เข้ามือถือ": { "30 วัน": "45", "90 วัน": "120", "1 ปี": "390" },
-                        "ไอแพด": { "30 วัน": "45", "90 วัน": "120", "1 ปี": "390" },
-                        "เข้าทีวี": { "30 วัน": "55", "90 วัน": "149", "1 ปี": "450" }
+                        "1 เดือน ไม่ต่อ เมลลูกค้า": { "30 วัน": "35" },
+                        "1 เดือน ไม่ต่อ เมลร้าน": { "30 วัน": "59" },
+                        "1 เดือน แบบต่อ เมลลูกค้า": { "30 วัน": "99" },
+                        "1 เดือน แบบต่อ เมลร้าน": { "30 วัน": "119" }
+                    }
+                },
+                {
+                    name: "ChatGPT (ซื้อ 1 เข้า 1)",
+                    category: "AI / ตัดต่อ-ทำงาน",
+                    img: "https://placehold.co/400x400/F4F4F5/10A37F?text=ChatGPT",
+                    desc: "ซื้อ 1 เข้า 1 นะคะ",
+                    devices: ["แบบหาร / มีจำกัด", "แบบยกแอค / ส่วนตัว"],
+                    daysList: ["3 วัน", "7 วัน", "30 วัน"],
+                    priceMatrix: {
+                        "แบบหาร / มีจำกัด": { "3 วัน": "65", "7 วัน": "85", "30 วัน": "169" },
+                        "แบบยกแอค / ส่วนตัว": { "30 วัน": "450" }
+                    }
+                },
+                {
+                    name: "Canva Pro",
+                    category: "AI / ตัดต่อ-ทำงาน",
+                    img: "https://placehold.co/400x400/2563EB/FFFFFF?text=Canva+Pro",
+                    desc: "ปลดล็อกฟอนต์ เทมเพลต ลบพื้นหลังครบ",
+                    devices: ["แพ็กเกจมาตรฐาน"],
+                    daysList: ["1 เดือน", "3 เดือน", "6 เดือน"],
+                    priceMatrix: {
+                        "แพ็กเกจมาตรฐาน": { "1 เดือน": "35", "3 เดือน": "105", "6 เดือน": "210" }
+                    }
+                },
+                {
+                    name: "CapCut Pro",
+                    category: "AI / ตัดต่อ-ทำงาน",
+                    img: "https://placehold.co/400x400/F4F4F5/18181B?text=CapCut",
+                    desc: "ปลดล็อกฟีเจอร์โปรครบ",
+                    devices: ["แพ็กเกจมาตรฐาน"],
+                    daysList: ["1 วัน", "7 วัน", "30 วัน"],
+                    priceMatrix: {
+                        "แพ็กเกจมาตรฐาน": { "1 วัน": "30", "7 วัน": "69", "30 วัน": "95" }
+                    }
+                },
+                {
+                    name: "Disney+",
+                    category: "ดูหนัง-ซีรีส์",
+                    img: "https://placehold.co/400x400/1E1B4B/FFFFFF?text=Disney%2B",
+                    desc: "แอนหาร 4 จอไม่ชน ดูหนังมาร์เวล การ์ตูนดิสนีย์",
+                    devices: ["แอนหาร 4 จอไม่ชน"],
+                    daysList: ["1 วัน", "7 วัน", "30 วัน"],
+                    priceMatrix: {
+                        "แอนหาร 4 จอไม่ชน": { "1 วัน": "35", "7 วัน": "60", "30 วัน": "110" }
+                    }
+                },
+                {
+                    name: "Viu VIP",
+                    category: "ดูหนัง-ซีรีส์",
+                    img: "https://placehold.co/400x400/FEF9C3/F59E0B?text=Viu+VIP",
+                    desc: "ดูซีรีส์เกาหลี วาไรตี้ ซับไทยไว",
+                    devices: ["หาร 4 จอชนค้าบ", "หาร 3 ไม่ชนคับ", "หาร 2 ไม่ชนคับ", "ยกแอคไม่หารค้าบ"],
+                    daysList: ["7 วัน", "30 วัน"],
+                    priceMatrix: {
+                        "หาร 4 จอชนค้าบ": { "7 วัน": "20", "30 วัน": "45" },
+                        "หาร 3 ไม่ชนคับ": { "30 วัน": "50" },
+                        "หาร 2 ไม่ชนคับ": { "30 วัน": "55" },
+                        "ยกแอคไม่หารค้าบ": { "30 วัน": "70" }
+                    }
+                },
+                {
+                    name: "iQIYI Gold",
+                    category: "ดูหนัง-ซีรีส์",
+                    img: "https://placehold.co/400x400/16A34A/FFFFFF?text=iQIYI",
+                    desc: "iQIYI VIP ระดับ Gold คมชัดสูง",
+                    devices: ["หาร 4 จอชนค้าบ", "หาร 2 ไม่ชนค้าบ", "ยกแอคไม่หารค้าบ"],
+                    daysList: ["7 วัน", "30 วัน"],
+                    priceMatrix: {
+                        "หาร 4 จอชนค้าบ": { "7 วัน": "20", "30 วัน": "45" },
+                        "หาร 2 ไม่ชนค้าบ": { "30 วัน": "55" },
+                        "ยกแอคไม่หารค้าบ": { "30 วัน": "85" }
+                    }
+                },
+                {
+                    name: "WeTV",
+                    category: "ดูหนัง-ซีรีส์",
+                    img: "https://placehold.co/400x400/EDF8E6/FF6A00?text=WeTV",
+                    desc: "ดูซีรีส์จีน อนิเมะพากย์ไทย/ซับไทย",
+                    devices: ["หาร 4 จอชนค้าบ", "หาร 3 ไม่ชนคับ", "หาร 2 ไม่ชนคับ", "ยกแอคไม่หารค้าบ"],
+                    daysList: ["7 วัน", "30 วัน"],
+                    priceMatrix: {
+                        "หาร 4 จอชนค้าบ": { "7 วัน": "20", "30 วัน": "45" },
+                        "หาร 3 ไม่ชนคับ": { "30 วัน": "50" },
+                        "หาร 2 ไม่ชนคับ": { "30 วัน": "60" },
+                        "ยกแอคไม่หารค้าบ": { "30 วัน": "85" }
+                    }
+                },
+                {
+                    name: "HBO Max",
+                    category: "ดูหนัง-ซีรีส์",
+                    img: "https://placehold.co/400x400/18181B/FFFFFF?text=HBO+max",
+                    desc: "ดูหนัง HBO ซีรีส์ดัง คมชัด HD / 4K",
+                    devices: ["จอหาร 4 เอชดีจอชน", "จอหาร 4 โฟร์เคจอชน", "ฟูลเอชดี จอไม่ชนค้าบ", "โฟร์เค จอไม่ชนค้าบ"],
+                    daysList: ["7 วัน", "30 วัน"],
+                    priceMatrix: {
+                        "จอหาร 4 เอชดีจอชน": { "7 วัน": "45", "30 วัน": "65" },
+                        "จอหาร 4 โฟร์เคจอชน": { "7 วัน": "75", "30 วัน": "95" },
+                        "ฟูลเอชดี จอไม่ชนค้าบ": { "30 วัน": "110" },
+                        "โฟร์เค จอไม่ชนค้าบ": { "30 วัน": "120" }
+                    }
+                },
+                {
+                    name: "Spotify Premium",
+                    category: "ฟังเพลง",
+                    img: "https://placehold.co/400x400/18181B/1DB954?text=Spotify",
+                    desc: "ไม่ขายแบบต่อเมล มีปัญหาเมลบิดบ่อย",
+                    devices: ["ไม่ต่อเมลตัวเอง", "ไม่ต่อเมลร้านคับ"],
+                    daysList: ["30 วัน"],
+                    priceMatrix: {
+                        "ไม่ต่อเมลตัวเอง": { "30 วัน": "75" },
+                        "ไม่ต่อเมลร้านคับ": { "30 วัน": "80" }
+                    }
+                },
+                {
+                    name: "Prime Video",
+                    category: "ดูหนัง-ซีรีส์",
+                    img: "https://placehold.co/400x400/0284C7/FFFFFF?text=prime+video",
+                    desc: "ดูหนัง ซีรีส์ อนิเมะ Prime Video",
+                    devices: ["หาร 3 ไม่ชนค้าบ", "หาร 5 จอชนค้าบ"],
+                    daysList: ["7 วัน", "30 วัน"],
+                    priceMatrix: {
+                        "หาร 3 ไม่ชนค้าบ": { "7 วัน": "35", "30 วัน": "70" },
+                        "หาร 5 จอชนค้าบ": { "7 วัน": "25", "30 วัน": "55" }
+                    }
+                },
+                {
+                    name: "Wink & Meitu",
+                    category: "AI / ตัดต่อ-ทำงาน",
+                    img: "https://placehold.co/400x400/FFF2F6/EC4899?text=Wink+%26+Meitu",
+                    desc: "แต่งรูป รีทัชวิดีโอ คมชัด AI",
+                    devices: ["แพ็กเกจมาตรฐาน"],
+                    daysList: ["7 วัน", "15 วัน", "30 วัน"],
+                    priceMatrix: {
+                        "แพ็กเกจมาตรฐาน": { "7 วัน": "95", "15 วัน": "125", "30 วัน": "135" }
+                    }
+                },
+                {
+                    name: "แอพกีฬา (Mono Max / TrueVisions)",
+                    category: "กีฬา",
+                    img: "https://placehold.co/400x400/EDF8E6/3D4C3E?text=SPORTS+PASS",
+                    desc: "แนะนำซื้อจอส่วนตัว หารจออาจชนกันน้า",
+                    devices: [
+                        "Mono Max บอลลีค/สแตนดาด (หาร)",
+                        "Mono Max บอลลีค/สแตนดาด (สด)",
+                        "Mono Max บอลเล่/ดูซีรีส์ (หาร)",
+                        "Mono Max บอลเล่/ดูซีรีส์ (สด)",
+                        "Mono Max บอลโลก/พรีเมียร์ (หาร)",
+                        "Mono Max บอลโลก/พรีเมียร์ (สด)",
+                        "TrueVisions NOW ฟุตบอล (หาร 4)",
+                        "TrueVisions NOW ฟุตบอล (หาร 2)",
+                        "TrueVisions NOW ฟุตบอล (สด)"
+                    ],
+                    daysList: ["7 วัน", "30 วัน"],
+                    priceMatrix: {
+                        "Mono Max บอลลีค/สแตนดาด (หาร)": { "7 วัน": "95", "30 วัน": "299" },
+                        "Mono Max บอลลีค/สแตนดาด (สด)": { "7 วัน": "185", "30 วัน": "459" },
+                        "Mono Max บอลเล่/ดูซีรีส์ (หาร)": { "7 วัน": "95", "30 วัน": "199" },
+                        "Mono Max บอลเล่/ดูซีรีส์ (สด)": { "7 วัน": "185", "30 วัน": "259" },
+                        "Mono Max บอลโลก/พรีเมียร์ (หาร)": { "7 วัน": "450", "30 วัน": "1599" },
+                        "Mono Max บอลโลก/พรีเมียร์ (สด)": { "7 วัน": "659", "30 วัน": "2750" },
+                        "TrueVisions NOW ฟุตบอล (หาร 4)": { "30 วัน": "99" },
+                        "TrueVisions NOW ฟุตบอล (หาร 2)": { "30 วัน": "175" },
+                        "TrueVisions NOW ฟุตบอล (สด)": { "30 วัน": "269" }
+                    }
+                },
+                {
+                    name: "Monomax (หนัง & ซีรีส์)",
+                    category: "ดูหนัง-ซีรีส์",
+                    img: "https://placehold.co/400x400/18181B/F97316?text=MONOMAX",
+                    desc: "แพ็คดูหนัง ซีรีส์เท่านั้น",
+                    devices: ["จอหารมีการชนน้า", "จอส่วนตัวไม่ชนคับ"],
+                    daysList: ["7 วัน", "30 วัน"],
+                    priceMatrix: {
+                        "จอหารมีการชนน้า": { "7 วัน": "45", "30 วัน": "105" },
+                        "จอส่วนตัวไม่ชนคับ": { "7 วัน": "95", "30 วัน": "185" }
+                    }
+                },
+                {
+                    name: "Youku (you ka)",
+                    category: "ดูหนัง-ซีรีส์",
+                    img: "https://placehold.co/400x400/EDF8E6/00A8FF?text=YOUKU",
+                    desc: "ดูซีรีส์จีนคมชัด ซับไทยครบ",
+                    devices: ["หาร 4 จอชนค้าบ", "หาร 3 , 2 ไม่ชน", "ยกแอคไม่หารค้าบ"],
+                    daysList: ["7 วัน", "30 วัน"],
+                    priceMatrix: {
+                        "หาร 4 จอชนค้าบ": { "7 วัน": "20", "30 วัน": "45" },
+                        "หาร 3 , 2 ไม่ชน": { "7 วัน": "55", "30 วัน": "60" },
+                        "ยกแอคไม่หารค้าบ": { "30 วัน": "85" }
+                    }
+                },
+                {
+                    name: "TrueID (tube id)",
+                    category: "ดูหนัง-ซีรีส์",
+                    img: "https://placehold.co/400x400/DC2626/FFFFFF?text=true+ID",
+                    desc: "ดูหนัง ซีรีส์ อนิเมะ ทีวีออนไลน์",
+                    devices: ["หาร 4 จอชนค้าบ", "หาร 2 ไม่ชนค้าบ", "ยกแอคไม่หารค้าบ"],
+                    daysList: ["7 วัน", "30 วัน"],
+                    priceMatrix: {
+                        "หาร 4 จอชนค้าบ": { "7 วัน": "35", "30 วัน": "45" },
+                        "หาร 2 ไม่ชนค้าบ": { "30 วัน": "65" },
+                        "ยกแอคไม่หารค้าบ": { "30 วัน": "95" }
+                    }
+                },
+                {
+                    name: "TrueVisions NOW (หนัง & ซีรีส์)",
+                    category: "ดูหนัง-ซีรีส์",
+                    img: "https://placehold.co/400x400/E11D48/FFFFFF?text=NOW",
+                    desc: "แพ็คหนัง มือถือ ไอแพด",
+                    devices: ["หาร 4 จอชนค้าบ", "หาร 2 ไม่ชนค้าบ"],
+                    daysList: ["7 วัน", "30 วัน"],
+                    priceMatrix: {
+                        "หาร 4 จอชนค้าบ": { "7 วัน": "45", "30 วัน": "59" },
+                        "หาร 2 ไม่ชนค้าบ": { "30 วัน": "85" }
+                    }
+                },
+                {
+                    name: "3Plus (3 plus)",
+                    category: "ดูหนัง-ซีรีส์",
+                    img: "https://placehold.co/400x400/18181B/FFFFFF?text=3Plus",
+                    desc: "ดูละครช่อง 3 ย้อนหลัง สด ไร้โฆษณา",
+                    devices: ["จอหาร 2 ไม่ชนคับ", "ยกแอคไม่หารค้าบ"],
+                    daysList: ["30 วัน"],
+                    priceMatrix: {
+                        "จอหาร 2 ไม่ชนคับ": { "30 วัน": "50" },
+                        "ยกแอคไม่หารค้าบ": { "30 วัน": "85" }
+                    }
+                },
+                {
+                    name: "oneD (one dee)",
+                    category: "ดูหนัง-ซีรีส์",
+                    img: "https://placehold.co/400x400/18181B/22C55E?text=oneD",
+                    desc: "ดูละครช่องวัน ซีรีส์ย้อนหลังครบ",
+                    devices: ["หาร 4 จอชนค้าบ", "หาร 2 ไม่ชนค้าบ", "ยกแอคไม่หารคับ"],
+                    daysList: ["7 วัน", "30 วัน"],
+                    priceMatrix: {
+                        "หาร 4 จอชนค้าบ": { "7 วัน": "35", "30 วัน": "55" },
+                        "หาร 2 ไม่ชนค้าบ": { "30 วัน": "70" },
+                        "ยกแอคไม่หารคับ": { "30 วัน": "110" }
+                    }
+                },
+                {
+                    name: "Bugaboo Inter",
+                    category: "ดูหนัง-ซีรีส์",
+                    img: "https://placehold.co/400x400/EFF6FF/2563EB?text=BUGABOO",
+                    desc: "ดูละครช่อง 7 ย้อนหลัง ไม่มีโฆษณา",
+                    devices: ["แพ็กเกจมาตรฐาน"],
+                    daysList: ["1 วัน", "3 วัน", "7 วัน", "30 วัน"],
+                    priceMatrix: {
+                        "แพ็กเกจมาตรฐาน": { "1 วัน": "30", "3 วัน": "45", "7 วัน": "75", "30 วัน": "210" }
                     }
                 }
             ],
@@ -1580,7 +1904,8 @@
             ]
         };
 
-        const STORAGE_KEY = "care_storefront_candy_soft_v4";
+        const STORAGE_KEY = "care_storefront_candy_soft_v10";
+        let selectedAppCategory = "ทั้งหมด";
         let appData = loadAppData();
         let selectedDayIndex = {};
         let selectedPlatforms = {};
@@ -1592,9 +1917,19 @@
         let adminAppDevices = ["เข้ามือถือ", "ไอแพด", "เข้าทีวี"];
         let adminAppPrices = {};
 
+        function inferAppCategory(app) {
+            if (app.category && app.category.trim() !== "") return app.category.trim();
+            const n = (app.name || "").toLowerCase();
+            if (n.includes("spotify") || n.includes("joox") || n.includes("apple music")) return "ฟังเพลง";
+            if (n.includes("chatgpt") || n.includes("canva") || n.includes("capcut") || n.includes("wink") || n.includes("meitu") || n.includes("adobe") || n.includes("office")) return "AI / ตัดต่อ-ทำงาน";
+            if (n.includes("กีฬา") || n.includes("sport") || n.includes("บอล") || n.includes("premier")) return "กีฬา";
+            return "ดูหนัง-ซีรีส์";
+        }
+
         function normalizePremiumApp(app) {
+            const cat = inferAppCategory(app);
             if (app.daysList && app.priceMatrix) {
-                return app;
+                return { ...app, category: cat };
             }
             const devices = (app.devices && app.devices.length > 0) ? app.devices : ["เข้ามือถือ", "ไอแพด", "เข้าทีวี"];
             const daysSet = new Set();
@@ -1608,7 +1943,7 @@
                     priceMatrix[dev][day] = found ? found.price : "0";
                 });
             });
-            return { ...app, devices, daysList, priceMatrix };
+            return { ...app, category: cat, devices, daysList, priceMatrix };
         }
 
         function loadAppData() {
@@ -2573,66 +2908,40 @@
             `;
         }
 
+        function getMinAppPrice(app) {
+            let min = Infinity;
+            if (app.priceMatrix) {
+                Object.values(app.priceMatrix).forEach(dayMap => {
+                    Object.values(dayMap || {}).forEach(val => {
+                        const num = parseFloat(val);
+                        if (!isNaN(num) && num > 0 && num < min) min = num;
+                    });
+                });
+            }
+            return min === Infinity ? "0" : String(min);
+        }
+
         function createPremiumAppCardHtml(rawApp, appIdx) {
             const app = normalizePremiumApp(rawApp);
-            const devices = app.devices || ["เข้ามือถือ"];
-            const daysList = app.daysList || ["30 วัน"];
-
-            if (!selectedPlatforms[appIdx] || !devices.includes(selectedPlatforms[appIdx])) {
-                selectedPlatforms[appIdx] = devices[0];
-            }
-            const activePlatform = selectedPlatforms[appIdx];
-
-            if (selectedDayIndex[appIdx] === undefined || selectedDayIndex[appIdx] >= daysList.length) {
-                selectedDayIndex[appIdx] = 0;
-            }
-            const activeDayIdx = selectedDayIndex[appIdx];
-            const activeDay = daysList[activeDayIdx];
-
-            const activePrice = (app.priceMatrix && app.priceMatrix[activePlatform] && app.priceMatrix[activePlatform][activeDay] !== undefined)
-                ? app.priceMatrix[activePlatform][activeDay]
-                : "0";
+            const minPrice = getMinAppPrice(app);
 
             return `
-                <div class="cute-card overflow-hidden flex flex-col justify-between rounded-[2.25rem]">
+                <div onclick="openAppSelectSheet(${appIdx})" class="cute-card overflow-hidden flex flex-col justify-between rounded-[2rem] cursor-pointer hover:scale-[1.02] active:scale-[0.98] transition-all group">
                     <div>
-                        <div class="relative aspect-square bg-gradient-to-br from-[#EDF8E6]/60 to-white border-b-2 border-white flex items-center justify-center overflow-hidden">
-                            <img src="${app.img}" onclick="openLightbox('${app.img}')" class="w-full h-full object-contain cursor-pointer" onerror="this.src='https://placehold.co/400x400/FFF2F6/3D4C3E?text=APP'">
-                            <span class="absolute top-2.5 left-2.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white text-candy-pinkDark border-2 border-white shadow-2xs">APP</span>
+                        <div class="relative aspect-square bg-gradient-to-br from-[#EDF8E6]/60 via-white to-[#FFF2F6]/60 border-b-2 border-white flex items-center justify-center overflow-hidden">
+                            <img src="${app.img}" class="w-full h-full object-contain group-hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/400x400/FFF2F6/3D4C3E?text=APP'">
+                            <span class="absolute top-2.5 left-2.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/95 text-candy-pinkDark border-2 border-white shadow-2xs">APP</span>
                         </div>
-                        <div class="p-3.5 space-y-2.5">
-                            <div>
-                                <h3 class="text-xs font-semibold text-candy-text line-clamp-1">${app.name}</h3>
-                                <p class="text-[11px] text-candy-muted line-clamp-1">${app.desc || 'พร้อมส่ง ใช้งานได้ทันที'}</p>
-                            </div>
-                            
-                            <div class="space-y-1">
-                                <span class="text-[10px] text-candy-muted font-medium">รับชมอุปกรณ์ไหน:</span>
-                                <div class="flex flex-wrap gap-1">
-                                    ${devices.map(plat => `
-                                        <button onclick="selectAppPlatform(${appIdx}, '${plat}')" class="px-2.5 py-1 rounded-full text-[10px] font-medium border-2 border-white transition-all ${activePlatform === plat ? 'bg-gradient-to-r from-[#E57A9B] to-[#F3A6C0] text-white shadow-pinkGlow' : 'bg-[#FFF2F6]/70 text-candy-text hover:bg-[#FADCE6]/60'}">${plat}</button>
-                                    `).join("")}
-                                </div>
-                            </div>
-
-                            <div class="space-y-1 pt-0.5">
-                                <span class="text-[10px] text-candy-muted font-medium">เลือกจำนวนวัน:</span>
-                                <div class="flex flex-wrap gap-1">
-                                    ${daysList.map((dayStr, dIdx) => `
-                                        <button onclick="selectAppDay(${appIdx}, ${dIdx})" class="px-2.5 py-1 rounded-full text-[10px] font-medium border-2 border-white transition-all ${dIdx === activeDayIdx ? 'bg-candy-greenDark text-white shadow-soft' : 'bg-[#EDF8E6]/80 text-candy-text hover:bg-[#C8E8B3]/70'}">${dayStr}</button>
-                                    `).join("")}
-                                </div>
-                            </div>
+                        <div class="p-3 pb-1.5 text-center">
+                            <h3 class="text-xs font-semibold text-candy-text line-clamp-1">${app.name}</h3>
+                            <p class="text-[10px] text-candy-muted line-clamp-1 mt-0.5">${app.desc || 'พร้อมส่ง ใช้งานได้ทันที'}</p>
                         </div>
                     </div>
-                    <div class="p-3.5 pt-1 space-y-2">
-                        <div class="bg-gradient-to-r from-[#F9FDF7] to-[#FFF7FA] p-2.5 rounded-2xl flex items-baseline justify-between text-xs border-2 border-white shadow-2xs">
-                            <span class="font-extrabold text-base text-candy-greenDark">${activePrice} ฿</span>
-                            <span class="text-[10px] font-medium text-candy-muted truncate ml-1">${activePlatform} / ${activeDay}</span>
+                    <div class="p-3 pt-1">
+                        <div class="w-full py-2 px-3 rounded-full bg-gradient-to-r from-[#EDF8E6] to-[#FFF2F6] group-hover:from-[#78B159] group-hover:to-[#8FC671] text-candy-text group-hover:text-white border-2 border-white shadow-2xs flex items-center justify-between transition-all">
+                            <span class="text-[10px] font-medium opacity-85">เริ่มต้น <b class="text-xs font-extrabold">${minPrice}.-</b></span>
+                            <span class="text-[10px] font-semibold">เลือกแพ็กเกจ ›</span>
                         </div>
-                        <button onclick="openAppOrderModal(${appIdx})" class="w-full py-2.5 rounded-full text-xs font-medium bg-gradient-to-r from-[#78B159] to-[#8FC671] hover:opacity-95 text-white shadow-float border-2 border-white transition-all active:scale-98">
-                            ชำระเงิน / สั่งซื้อ
-                        </button>
                     </div>
                 </div>
             `;
@@ -2667,25 +2976,128 @@
             renderGameIdsSection();
         }
 
+        function selectAppCategory(cat) {
+            selectedAppCategory = cat;
+            document.querySelectorAll(".app-cat-pill").forEach(btn => {
+                const isActive = btn.getAttribute("data-cat") === cat;
+                btn.className = isActive
+                    ? "app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-candy-greenDark text-white border-2 border-white shadow-soft transition-all"
+                    : "app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text hover:bg-[#EDF8E6] border-2 border-white shadow-2xs transition-all";
+            });
+            renderAppsSection();
+        }
+
         function renderAppsSection() {
             const search = (document.getElementById("app-search-input")?.value || "").toLowerCase().trim();
-            const filtered = appData.premiumApps.map((app, originalIdx) => ({ ...app, originalIdx })).filter(app => {
-                return !search || `${app.name} ${app.desc}`.toLowerCase().includes(search);
-            });
+            const filtered = appData.premiumApps
+                .map((rawApp, originalIdx) => ({ ...normalizePremiumApp(rawApp), originalIdx }))
+                .filter(app => {
+                    const matchesCat = selectedAppCategory === "ทั้งหมด" || app.category === selectedAppCategory;
+                    const matchesSearch = !search || `${app.name} ${app.desc} ${app.category}`.toLowerCase().includes(search);
+                    return matchesCat && matchesSearch;
+                });
             document.getElementById("apps-count-badge").innerText = `${filtered.length} แอพ`;
+            if (filtered.length === 0) {
+                document.getElementById("apps-grid-list").innerHTML = `<div class="col-span-full cute-card py-8 px-4 text-center text-xs text-candy-muted rounded-[2rem]">ไม่พบแอพพรีเมียมในหมวดหมู่นี้</div>`;
+                return;
+            }
             document.getElementById("apps-grid-list").innerHTML = filtered.map(app => createPremiumAppCardHtml(app, app.originalIdx)).join("");
+        }
+
+        let currentSheetAppIdx = null;
+
+        function getAvailableDaysForPlatform(app, platform) {
+            const daysList = app.daysList || ["30 วัน"];
+            const platMap = (app.priceMatrix && app.priceMatrix[platform]) ? app.priceMatrix[platform] : {};
+            const valid = daysList
+                .map((dayStr, dIdx) => ({ dayStr, dIdx, price: platMap[dayStr] }))
+                .filter(item => item.price !== undefined && item.price !== null && String(item.price).trim() !== "" && Number(item.price) > 0);
+            if (valid.length > 0) return valid;
+            return daysList.map((dayStr, dIdx) => ({ dayStr, dIdx, price: platMap[dayStr] || "0" }));
+        }
+
+        function openAppSelectSheet(appIdx) {
+            const rawApp = appData.premiumApps[appIdx];
+            if (!rawApp) return;
+            currentSheetAppIdx = appIdx;
+            const app = normalizePremiumApp(rawApp);
+            const devices = app.devices || ["เข้ามือถือ"];
+
+            if (!selectedPlatforms[appIdx] || !devices.includes(selectedPlatforms[appIdx])) {
+                selectedPlatforms[appIdx] = devices[0];
+            }
+            const avail = getAvailableDaysForPlatform(app, selectedPlatforms[appIdx]);
+            if (selectedDayIndex[appIdx] === undefined || !avail.some(a => a.dIdx === selectedDayIndex[appIdx])) {
+                selectedDayIndex[appIdx] = avail[0].dIdx;
+            }
+
+            document.getElementById("sheet-app-img").src = app.img;
+            document.getElementById("sheet-app-name").innerText = app.name;
+            document.getElementById("sheet-app-desc").innerText = app.desc || "พร้อมส่ง ใช้งานได้ทันที";
+
+            renderAppSelectSheetContent();
+            document.getElementById("modal-select-app").classList.remove("hidden");
+        }
+
+        function renderAppSelectSheetContent() {
+            if (currentSheetAppIdx === null) return;
+            const app = normalizePremiumApp(appData.premiumApps[currentSheetAppIdx]);
+            const devices = app.devices || ["เข้ามือถือ"];
+            const daysList = app.daysList || ["30 วัน"];
+            const activePlatform = selectedPlatforms[currentSheetAppIdx] || devices[0];
+            const availDays = getAvailableDaysForPlatform(app, activePlatform);
+
+            if (!availDays.some(a => a.dIdx === selectedDayIndex[currentSheetAppIdx])) {
+                selectedDayIndex[currentSheetAppIdx] = availDays[0].dIdx;
+            }
+            const activeDayIdx = selectedDayIndex[currentSheetAppIdx];
+            const activeDay = daysList[activeDayIdx] || availDays[0].dayStr;
+
+            const activePrice = (app.priceMatrix && app.priceMatrix[activePlatform] && app.priceMatrix[activePlatform][activeDay] !== undefined)
+                ? app.priceMatrix[activePlatform][activeDay]
+                : "0";
+
+            document.getElementById("sheet-app-devices").innerHTML = devices.map((plat, pIdx) => `
+                <button type="button" onclick="selectAppPlatformByIdx(${currentSheetAppIdx}, ${pIdx})" class="px-3.5 py-2 rounded-full text-xs font-medium border-2 border-white transition-all ${activePlatform === plat ? 'bg-gradient-to-r from-[#E57A9B] to-[#F3A6C0] text-white shadow-pinkGlow' : 'bg-white text-candy-text hover:bg-[#FFF2F6] shadow-2xs'}">${plat}</button>
+            `).join("");
+
+            document.getElementById("sheet-app-days").innerHTML = availDays.map(({ dayStr, dIdx, price }) => {
+                const isSelected = dIdx === activeDayIdx;
+                return `
+                    <button type="button" onclick="selectAppDay(${currentSheetAppIdx}, ${dIdx})" class="p-3 rounded-2xl text-left border-2 border-white transition-all flex items-center justify-between ${isSelected ? 'bg-candy-greenDark text-white shadow-soft' : 'bg-white text-candy-text hover:bg-[#EDF8E6]/70 shadow-2xs'}">
+                        <span class="font-semibold text-xs">${dayStr}</span>
+                        <span class="font-bold text-xs ${isSelected ? 'text-white' : 'text-candy-greenDark'}">${price} ฿</span>
+                    </button>
+                `;
+            }).join("");
+
+            document.getElementById("sheet-app-summary").innerText = `${activePlatform} • ${activeDay}`;
+            document.getElementById("sheet-app-price").innerText = `${activePrice} ฿`;
+            document.getElementById("sheet-app-submit-label").innerText = `สั่งซื้อแพ็กเกจนี้ (${activePrice} ฿)`;
+        }
+
+        function proceedFromSheetToPayment() {
+            if (currentSheetAppIdx === null) return;
+            const idx = currentSheetAppIdx;
+            closeModal("modal-select-app");
+            openAppOrderModal(idx);
         }
 
         function selectAppDay(appIdx, dayIdx) {
             selectedDayIndex[appIdx] = dayIdx;
-            renderAppsSection();
-            renderHomePreviews();
+            if (currentSheetAppIdx === appIdx) renderAppSelectSheetContent();
         }
 
-        function selectAppPlatform(appIdx, platform) {
+        function selectAppPlatformByIdx(appIdx, platIdx) {
+            const app = normalizePremiumApp(appData.premiumApps[appIdx]);
+            const devices = app.devices || ["เข้ามือถือ"];
+            const platform = devices[platIdx] || devices[0];
             selectedPlatforms[appIdx] = platform;
-            renderAppsSection();
-            renderHomePreviews();
+            const avail = getAvailableDaysForPlatform(app, platform);
+            if (avail.length > 0 && !avail.some(a => a.dIdx === selectedDayIndex[appIdx])) {
+                selectedDayIndex[appIdx] = avail[0].dIdx;
+            }
+            if (currentSheetAppIdx === appIdx) renderAppSelectSheetContent();
         }
 
         function renderShowcaseSection() {
@@ -2786,6 +3198,13 @@
         }
 
         let currentOrderingApp = null;
+        function backFromPaymentToSheet() {
+            closeModal('modal-order-app');
+            if (currentSheetAppIdx !== null) {
+                openAppSelectSheet(currentSheetAppIdx);
+            }
+        }
+
         function openAppOrderModal(appIdx) {
             const app = normalizePremiumApp(appData.premiumApps[appIdx]);
             const devices = app.devices || ["เข้ามือถือ"];
@@ -3064,6 +3483,7 @@
             document.getElementById("adm-app-cancel-edit-btn").classList.add("hidden");
             document.getElementById("adm-app-name").value = "";
             document.getElementById("adm-app-desc").value = "";
+            document.getElementById("adm-app-category").value = "ดูหนัง-ซีรีส์";
             document.getElementById("adm-app-img").value = "";
             document.getElementById("adm-app-img-preview").src = "https://placehold.co/100x100/EDF8E6/3D4C3E?text=PREVIEW";
             adminAppDays = ["7 วัน", "30 วัน", "90 วัน"];
@@ -3086,6 +3506,7 @@
 
             document.getElementById("adm-app-name").value = app.name || "";
             document.getElementById("adm-app-desc").value = app.desc || "";
+            document.getElementById("adm-app-category").value = app.category || "ดูหนัง-ซีรีส์";
             document.getElementById("adm-app-img").value = app.img || "";
             updateAppImgPreview();
 
@@ -3101,6 +3522,7 @@
             const editIdx = parseInt(document.getElementById("adm-app-edit-index").value);
             const name = document.getElementById("adm-app-name").value.trim();
             const desc = document.getElementById("adm-app-desc").value.trim() || "ใช้งานต่อเนื่อง คุ้มสุดๆ";
+            const category = document.getElementById("adm-app-category").value || "ดูหนัง-ซีรีส์";
             const img = document.getElementById("adm-app-img").value.trim() || "https://placehold.co/400x400/FFF2F6/3D4C3E?text=APP";
 
             if (!name || adminAppDevices.length === 0 || adminAppDays.length === 0) {
@@ -3109,23 +3531,24 @@
             }
 
             const cleanMatrix = {};
-            let missingPrice = false;
+            let hasAtLeastOnePrice = false;
             adminAppDevices.forEach(dev => {
                 cleanMatrix[dev] = {};
                 adminAppDays.forEach(dayStr => {
                     const p = (adminAppPrices[dev] && adminAppPrices[dev][dayStr]) ? String(adminAppPrices[dev][dayStr]).trim() : "";
-                    if (!p) missingPrice = true;
-                    cleanMatrix[dev][dayStr] = p || "0";
+                    if (p && Number(p) > 0) hasAtLeastOnePrice = true;
+                    cleanMatrix[dev][dayStr] = p;
                 });
             });
 
-            if (missingPrice) {
-                showToast("กรุณากรอกราคาให้ครบทุกช่องอุปกรณ์และจำนวนวัน");
+            if (!hasAtLeastOnePrice) {
+                showToast("กรุณากรอกราคาอย่างน้อย 1 แพ็กเกจ");
                 return;
             }
 
             const appObj = {
                 name,
+                category,
                 desc,
                 img,
                 devices: [...adminAppDevices],
@@ -3143,6 +3566,19 @@
 
             resetAppForm();
             saveAppData();
+        }
+
+        function restoreSamplePremiumApps() {
+            const existingNames = new Set((appData.premiumApps || []).map(a => a.name));
+            let added = 0;
+            DEFAULT_DATA.premiumApps.forEach(sample => {
+                if (!existingNames.has(sample.name)) {
+                    appData.premiumApps.push(JSON.parse(JSON.stringify(sample)));
+                    added++;
+                }
+            });
+            saveAppData();
+            showToast(added > 0 ? `เพิ่มตัวอย่างแอพพรีใหม่ ${added} แอพเรียบร้อย` : "มีแอพตัวอย่างครบทั้งหมดแล้วงับ");
         }
 
         function deletePremiumAppItem(i) {
@@ -3358,7 +3794,7 @@
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <img src="${app.img}" class="w-10 h-10 rounded-xl object-contain bg-white border border-white shrink-0">
                                 <div class="min-w-0">
-                                    <p class="font-semibold text-candy-text truncate">${app.name}</p>
+                                    <p class="font-semibold text-candy-text truncate">${app.name} <span class="text-[10px] font-normal text-candy-pinkDark">[${app.category}]</span></p>
                                     <p class="text-[10px] text-candy-muted truncate">${(app.devices || []).join(', ')} / ${(app.daysList || []).join(' / ')}</p>
                                 </div>
                             </div>
@@ -3458,4 +3894,3 @@
     </script>
 </body>
 </html>
-
