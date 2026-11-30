@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>icaresh - Ultra Pastel Sakura Minimalist</title>
+    <title>icaresh - Sweet Sakura Minimalist</title>
     
     <!-- PWA Meta Tags -->
-    <meta name="theme-color" content="#FFE5EF">
+    <meta name="theme-color" content="#FFD2E4">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="icaresh">
@@ -31,29 +31,29 @@
                     colors: {
                         candy: {
                             white: '#FFFFFF',
-                            bg: '#FFFBFD',
-                            greenLight: '#FFF7FA',
-                            green: '#FFE5EF',
-                            greenDark: '#FF9AB8',
-                            pinkLight: '#FFF7FA',
-                            pink: '#FFE5EF',
-                            pinkDark: '#FF9AB8',
-                            text: '#6D4355',
-                            muted: '#B5899B'
+                            bg: '#FFF8FB',
+                            greenLight: '#FFF1F6',
+                            green: '#FFD2E4',
+                            greenDark: '#FF7FA6',
+                            pinkLight: '#FFF1F6',
+                            pink: '#FFD2E4',
+                            pinkDark: '#FF7FA6',
+                            text: '#64394B',
+                            muted: '#AD7B90'
                         }
                     },
                     boxShadow: {
-                        'soft': '0 8px 26px -6px rgba(255, 154, 184, 0.11), 0 4px 12px -2px rgba(255, 229, 239, 0.55)',
-                        'float': '0 10px 24px -5px rgba(255, 154, 184, 0.22)',
-                        'pinkGlow': '0 8px 24px -5px rgba(255, 154, 184, 0.16)',
-                        'island': '0 12px 30px -6px rgba(255, 154, 184, 0.18), 0 0 0 2px #FFFFFF',
+                        'soft': '0 8px 26px -6px rgba(255, 127, 166, 0.14), 0 4px 12px -2px rgba(255, 210, 228, 0.6)',
+                        'float': '0 10px 24px -5px rgba(255, 127, 166, 0.26)',
+                        'pinkGlow': '0 8px 24px -5px rgba(255, 127, 166, 0.20)',
+                        'island': '0 12px 30px -6px rgba(255, 127, 166, 0.22), 0 0 0 2px #FFFFFF',
                     }
                 }
             }
         }
 
         /* ==================== 4-LEAF CLOVER SVG HELPER ==================== */
-        function getFourLeafCloverSvg(fill = '#FFE5EF', stroke = '#FF9AB8', className = 'w-full h-full') {
+        function getFourLeafCloverSvg(fill = '#FFD2E4', stroke = '#FF7FA6', className = 'w-full h-full') {
             return `
                 <svg viewBox="0 0 64 64" class="${className}" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M32 34 C32 45, 35 53, 41 59" stroke="${stroke}" stroke-width="3.2" stroke-linecap="round"/>
@@ -61,13 +61,13 @@
                     <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 C40 32, 36 32, 32 32 Z" fill="${fill}" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
                     <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 C32 40, 32 36, 32 32 Z" fill="${fill}" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
                     <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 C24 32, 28 32, 32 32 Z" fill="${fill}" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
-                    <circle cx="32" cy="32" r="3" fill="#FFF7FA" stroke="#FFFFFF" stroke-width="1"/>
+                    <circle cx="32" cy="32" r="3" fill="#FFF1F6" stroke="#FFFFFF" stroke-width="1"/>
                 </svg>
             `;
         }
 
         /* ==================== DELICATE 5-PETAL SAKURA SVG HELPER ==================== */
-        function getSakuraPetalSvg(fill = '#FFE5EF', stroke = '#FF9AB8', className = 'w-full h-full') {
+        function getSakuraPetalSvg(fill = '#FFD2E4', stroke = '#FF7FA6', className = 'w-full h-full') {
             return `
                 <svg viewBox="0 0 64 64" class="${className}" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M32 10 C27.5 10, 22 14.5, 19.5 21 C17 27.5, 19.5 36.5, 25 43.5 C28.5 48, 30.8 52, 32 54.5 C33.2 52, 35.5 48, 39 43.5 C44.5 36.5, 47 27.5, 44.5 21 C42 14.5, 36.5 10, 32 10 C32 11.8, 32.8 13.8, 32 15.2 C31.2 13.8, 32 11.8, 32 10 Z" fill="${fill}" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
@@ -79,7 +79,7 @@
         }
 
         /* ==================== FULL SAKURA BLOSSOM ICON SVG HELPER ==================== */
-        function getSakuraBlossomSvg(fill = '#FFE5EF', accent = '#FF9AB8', className = 'w-full h-full') {
+        function getSakuraBlossomSvg(fill = '#FFD2E4', accent = '#FF7FA6', className = 'w-full h-full') {
             return `
                 <svg viewBox="0 0 64 64" class="${className}" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g transform="translate(32, 32)">
@@ -88,7 +88,7 @@
                         <path d="M0 -5 C-5 -15, -11 -24, 0 -27 C11 -24, 5 -15, 0 -5 Z" transform="rotate(144)" fill="${fill}" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/>
                         <path d="M0 -5 C-5 -15, -11 -24, 0 -27 C11 -24, 5 -15, 0 -5 Z" transform="rotate(216)" fill="${fill}" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/>
                         <path d="M0 -5 C-5 -15, -11 -24, 0 -27 C11 -24, 5 -15, 0 -5 Z" transform="rotate(288)" fill="${fill}" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/>
-                        <circle cx="0" cy="0" r="4.5" fill="#FFF7FA" stroke="${accent}" stroke-width="1.6"/>
+                        <circle cx="0" cy="0" r="4.5" fill="#FFF1F6" stroke="${accent}" stroke-width="1.6"/>
                         <circle cx="0" cy="-2" r="1.2" fill="${accent}"/>
                         <circle cx="2" cy="-0.6" r="1.2" fill="${accent}"/>
                         <circle cx="1.2" cy="1.8" r="1.2" fill="${accent}"/>
@@ -148,7 +148,7 @@
 
         function spawnTapSparkles(x, y, count = 6) {
             const symbols = ['✦', '✧', '♡', '🌸', '⋆'];
-            const colors = ['#FF9AB8', '#FFB5CC', '#FFCDE0', '#FF85AA', '#FFC2D6'];
+            const colors = ['#FF7FA6', '#FF9EC0', '#FFC2D9', '#FF6B98', '#FFB3CE'];
             for (let i = 0; i < count; i++) {
                 const el = document.createElement('span');
                 el.className = 'tap-sparkle-particle';
@@ -186,10 +186,10 @@
             const swayMid = Math.round((Math.random() - 0.5) * 90) + 'px';
             const swayEnd = Math.round((Math.random() - 0.5) * 110) + 'px';
             const sakuraColors = [
-                { fill: '#FFE5EF', stroke: '#FF9AB8' },
-                { fill: '#FFD8E6', stroke: '#FF9AB8' },
-                { fill: '#FFCDE0', stroke: '#FF85AA' },
-                { fill: '#FFF0F5', stroke: '#FF9AB8' }
+                { fill: '#FFD2E4', stroke: '#FF7FA6' },
+                { fill: '#FFC4DC', stroke: '#FF7FA6' },
+                { fill: '#FFB5D2', stroke: '#FF6B98' },
+                { fill: '#FFE6F0', stroke: '#FF7FA6' }
             ];
             const chosen = sakuraColors[Math.floor(Math.random() * sakuraColors.length)];
 
@@ -210,12 +210,12 @@
             const layer = document.getElementById('kawaii-sakura-layer');
             if (!layer) return;
             const starCoords = [
-                { top: '12%', left: '8%', sym: '✦', color: '#FF9AB8', dur: '2.8s' },
-                { top: '20%', left: '91%', sym: '✧', color: '#FFB5CC', dur: '3.4s' },
-                { top: '42%', left: '5%', sym: '✧', color: '#FF9AB8', dur: '3.1s' },
-                { top: '55%', left: '94%', sym: '✦', color: '#FFB5CC', dur: '2.6s' },
-                { top: '74%', left: '7%', sym: '✦', color: '#FF9AB8', dur: '3.7s' },
-                { top: '30%', left: '86%', sym: '⋆', color: '#FFB5CC', dur: '2.9s' }
+                { top: '12%', left: '8%', sym: '✦', color: '#FF7FA6', dur: '2.8s' },
+                { top: '20%', left: '91%', sym: '✧', color: '#FF9EC0', dur: '3.4s' },
+                { top: '42%', left: '5%', sym: '✧', color: '#FF7FA6', dur: '3.1s' },
+                { top: '55%', left: '94%', sym: '✦', color: '#FF9EC0', dur: '2.6s' },
+                { top: '74%', left: '7%', sym: '✦', color: '#FF7FA6', dur: '3.7s' },
+                { top: '30%', left: '86%', sym: '⋆', color: '#FF9EC0', dur: '2.9s' }
             ];
             starCoords.forEach(st => {
                 const s = document.createElement('span');
@@ -292,16 +292,16 @@
     </script>
     <style>
         :root {
-            --bg-main: #FFFBFD;
+            --bg-main: #FFF8FB;
             --bg-card: #FFFFFF;
-            --green-soft: #FFF7FA;
-            --green-pastel: #FFE5EF;
-            --green-dark: #FF9AB8;
-            --pink-soft: #FFF7FA;
-            --pink-pastel: #FFE5EF;
-            --pink-dark: #FF9AB8;
-            --text-main: #6D4355;
-            --text-muted: #B5899B;
+            --green-soft: #FFF1F6;
+            --green-pastel: #FFD2E4;
+            --green-dark: #FF7FA6;
+            --pink-soft: #FFF1F6;
+            --pink-pastel: #FFD2E4;
+            --pink-dark: #FF7FA6;
+            --text-main: #64394B;
+            --text-muted: #AD7B90;
         }
 
         html, body, button, input, select, textarea {
@@ -309,7 +309,7 @@
         }
 
         html, body {
-            background: linear-gradient(155deg, #FFFFFF 0%, #FFFAFC 52%, #FFF0F6 100%);
+            background: linear-gradient(155deg, #FFFFFF 0%, #FFF6FA 50%, #FFE6F0 100%);
             background-attachment: fixed;
             color: var(--text-main);
             -webkit-tap-highlight-color: transparent;
@@ -324,14 +324,14 @@
             width: 200%;
             height: 200%;
             background-image: 
-                radial-gradient(#FFD6E6 2.2px, transparent 2.2px),
-                radial-gradient(#FFF0F6 2.2px, transparent 2.2px);
+                radial-gradient(#FFC4DC 2.2px, transparent 2.2px),
+                radial-gradient(#FFE6F0 2.2px, transparent 2.2px);
             background-size: 72px 72px, 72px 72px;
             background-position: 0 0, 36px 36px;
             transform: rotate(22deg);
             z-index: -1;
             pointer-events: none;
-            opacity: 0.6;
+            opacity: 0.65;
         }
 
         .polka-accent-bg {
@@ -343,7 +343,7 @@
         }
 
         .banner-pattern {
-            background: linear-gradient(125deg, #FFF7FA 0%, #FFFFFF 52%, #FFF1F6 100%);
+            background: linear-gradient(125deg, #FFF1F6 0%, #FFFFFF 52%, #FFE8F1 100%);
         }
 
         /* Pasted sticker PNG styling: full opacity, no fade, no filter/dimming */
@@ -361,7 +361,7 @@
 
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #FFD0E1; border-radius: 999px; border: 1px solid #FFFFFF; }
+        ::-webkit-scrollbar-thumb { background: #FFBCD7; border-radius: 999px; border: 1px solid #FFFFFF; }
 
         .fade-in { animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
         @keyframes fadeIn {
@@ -371,21 +371,21 @@
 
         .cute-card {
             background: #FFFFFF;
-            border: 2px solid #FFEAF2;
+            border: 2px solid #FFDCEB;
             border-radius: 2rem;
-            box-shadow: 0 8px 24px -6px rgba(255, 154, 184, 0.11), 0 2px 10px -2px rgba(255, 229, 239, 0.5);
+            box-shadow: 0 8px 24px -6px rgba(255, 127, 166, 0.14), 0 2px 10px -2px rgba(255, 210, 228, 0.55);
         }
 
         .candy-input {
             background-color: #FFFFFF;
-            border: 2px solid #FFE5EF;
-            box-shadow: 0 4px 12px -3px rgba(255, 154, 184, 0.08);
+            border: 2px solid #FFD2E4;
+            box-shadow: 0 4px 12px -3px rgba(255, 127, 166, 0.10);
             transition: all 0.2s ease;
         }
         .candy-input:focus {
             outline: none;
-            border-color: #FF9AB8;
-            box-shadow: 0 6px 16px -3px rgba(255, 154, 184, 0.18);
+            border-color: #FF7FA6;
+            box-shadow: 0 6px 16px -3px rgba(255, 127, 166, 0.22);
         }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -435,7 +435,7 @@
             z-index: 35;
             will-change: transform, opacity;
             animation: sakuraDrift var(--dur, 11s) linear forwards;
-            filter: drop-shadow(0 2px 5px rgba(255, 154, 184, 0.22));
+            filter: drop-shadow(0 2px 5px rgba(255, 127, 166, 0.24));
         }
 
         @keyframes kiraTwinkle {
@@ -453,7 +453,7 @@
             pointer-events: none;
             z-index: 35;
             animation: kiraTwinkle var(--twinkle-dur, 3.2s) ease-in-out infinite;
-            text-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 0 12px rgba(255, 154, 184, 0.4);
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 0 12px rgba(255, 127, 166, 0.45);
             user-select: none;
         }
 
@@ -511,8 +511,8 @@
         /* ==================== POLAROID SCRAPBOOK REVIEW CARDS ==================== */
         .polaroid-card {
             background: #FFFFFF;
-            border: 2px solid #FFE5EF;
-            box-shadow: 0 8px 20px -6px rgba(255, 154, 184, 0.14), 0 3px 10px -2px rgba(255, 229, 239, 0.5);
+            border: 2px solid #FFD2E4;
+            box-shadow: 0 8px 20px -6px rgba(255, 127, 166, 0.16), 0 3px 10px -2px rgba(255, 210, 228, 0.55);
             transform: rotate(var(--tilt, -2deg));
             transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
             position: relative;
@@ -521,21 +521,21 @@
         .polaroid-card:hover,
         .polaroid-card:active {
             transform: rotate(0deg) translateY(-3px) scale(1.015);
-            box-shadow: 0 12px 24px -6px rgba(255, 154, 184, 0.22), 0 4px 12px -2px rgba(255, 229, 239, 0.6);
+            box-shadow: 0 12px 24px -6px rgba(255, 127, 166, 0.24), 0 4px 12px -2px rgba(255, 210, 228, 0.65);
             z-index: 15;
         }
 
         .washi-tape-green {
-            background-color: rgba(255, 229, 239, 0.90);
+            background-color: rgba(255, 210, 228, 0.90);
             background-image: radial-gradient(rgba(255, 255, 255, 0.95) 1.5px, transparent 1.5px);
             background-size: 8px 8px;
-            box-shadow: 0 2px 5px rgba(255, 154, 184, 0.14);
+            box-shadow: 0 2px 5px rgba(255, 127, 166, 0.16);
         }
         .washi-tape-pink {
-            background-color: rgba(255, 247, 250, 0.96);
-            background-image: radial-gradient(rgba(255, 154, 184, 0.38) 1.5px, transparent 1.5px);
+            background-color: rgba(255, 241, 246, 0.96);
+            background-image: radial-gradient(rgba(255, 127, 166, 0.42) 1.5px, transparent 1.5px);
             background-size: 8px 8px;
-            box-shadow: 0 2px 5px rgba(255, 154, 184, 0.14);
+            box-shadow: 0 2px 5px rgba(255, 127, 166, 0.16);
         }
 
         .polaroid-sparkle {
@@ -554,22 +554,22 @@
 <body class="min-h-screen flex flex-col">
 
     <!-- ==================== LOADER ==================== -->
-    <div id="page-loader" class="fixed inset-0 z-[200] bg-gradient-to-br from-white via-[#FFF9FB] to-[#FFF0F6] flex flex-col items-center justify-center gap-3 transition-opacity duration-300">
-        <div class="w-20 h-20 rounded-full bg-white border-2 border-[#FFE5EF] flex items-center justify-center shadow-soft heart-bounce p-2">
+    <div id="page-loader" class="fixed inset-0 z-[200] bg-gradient-to-br from-white via-[#FFF6FA] to-[#FFE6F0] flex flex-col items-center justify-center gap-3 transition-opacity duration-300">
+        <div class="w-20 h-20 rounded-full bg-white border-2 border-[#FFD2E4] flex items-center justify-center shadow-soft heart-bounce p-2">
             <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
-                <path d="M40 46 C31 16, 46 10, 52 40 Z" fill="#FFFFFF" stroke="#FF9AB8" stroke-width="2.8" stroke-linejoin="round"/>
-                <path d="M42 42 C37 22, 45 19, 49 39 Z" fill="#FFE5EF"/>
-                <path d="M80 46 C89 16, 74 10, 68 40 Z" fill="#FFFFFF" stroke="#FF9AB8" stroke-width="2.8" stroke-linejoin="round"/>
-                <path d="M78 42 C83 22, 75 19, 71 39 Z" fill="#FFE5EF"/>
-                <ellipse cx="60" cy="68" rx="34" ry="29" fill="#FFFFFF" stroke="#FF9AB8" stroke-width="2.8"/>
-                <ellipse cx="41" cy="73" rx="6.5" ry="3.8" fill="#FFE5EF" opacity="0.95"/>
-                <ellipse cx="79" cy="73" rx="6.5" ry="3.8" fill="#FFE5EF" opacity="0.95"/>
-                <circle cx="47" cy="64" r="5" fill="#6D4355"/>
+                <path d="M40 46 C31 16, 46 10, 52 40 Z" fill="#FFFFFF" stroke="#FF7FA6" stroke-width="2.8" stroke-linejoin="round"/>
+                <path d="M42 42 C37 22, 45 19, 49 39 Z" fill="#FFD2E4"/>
+                <path d="M80 46 C89 16, 74 10, 68 40 Z" fill="#FFFFFF" stroke="#FF7FA6" stroke-width="2.8" stroke-linejoin="round"/>
+                <path d="M78 42 C83 22, 75 19, 71 39 Z" fill="#FFD2E4"/>
+                <ellipse cx="60" cy="68" rx="34" ry="29" fill="#FFFFFF" stroke="#FF7FA6" stroke-width="2.8"/>
+                <ellipse cx="41" cy="73" rx="6.5" ry="3.8" fill="#FFD2E4" opacity="0.95"/>
+                <ellipse cx="79" cy="73" rx="6.5" ry="3.8" fill="#FFD2E4" opacity="0.95"/>
+                <circle cx="47" cy="64" r="5" fill="#64394B"/>
                 <circle cx="45.5" cy="62" r="2" fill="#FFFFFF"/>
-                <circle cx="73" cy="64" r="5" fill="#6D4355"/>
+                <circle cx="73" cy="64" r="5" fill="#64394B"/>
                 <circle cx="71.5" cy="62" r="2" fill="#FFFFFF"/>
-                <ellipse cx="60" cy="68.5" rx="2.4" ry="1.6" fill="#FF9AB8"/>
-                <path d="M54 72 Q57 76 60 72 Q63 76 66 72" fill="none" stroke="#6D4355" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="60" cy="68.5" rx="2.4" ry="1.6" fill="#FF7FA6"/>
+                <path d="M54 72 Q57 76 60 72 Q63 76 66 72" fill="none" stroke="#64394B" stroke-width="2" stroke-linecap="round"/>
             </svg>
         </div>
         <p class="font-cute text-xs font-medium text-candy-text tracking-wide">กำลังโหลดหน้าร้าน icaresh...</p>
@@ -577,77 +577,77 @@
 
     <!-- ==================== WELCOME POPUP ==================== -->
     <div id="modal-welcome" onclick="closeWelcomeModal()" class="fixed inset-0 z-[150] hidden bg-black/25 backdrop-blur-xs flex items-center justify-center p-4">
-        <div onclick="event.stopPropagation()" class="polka-accent-bg w-full max-w-sm rounded-[2.5rem] p-6 text-center space-y-4 border-2 border-[#FFE5EF] shadow-2xl fade-in relative">
+        <div onclick="event.stopPropagation()" class="polka-accent-bg w-full max-w-sm rounded-[2.5rem] p-6 text-center space-y-4 border-2 border-[#FFD2E4] shadow-2xl fade-in relative">
             <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
-                <span class="absolute -top-1 -left-2 text-sm text-[#FF9AB8] animate-pulse select-none pointer-events-none">✦</span>
-                <span class="absolute top-0 -right-2 text-xs text-[#FFB5CC] animate-bounce select-none pointer-events-none">✧</span>
+                <span class="absolute -top-1 -left-2 text-sm text-[#FF7FA6] animate-pulse select-none pointer-events-none">✦</span>
+                <span class="absolute top-0 -right-2 text-xs text-[#FF9EC0] animate-bounce select-none pointer-events-none">✧</span>
                 <span class="absolute bottom-1 -left-2.5 text-[11px] text-[#78B159] animate-pulse select-none pointer-events-none">⋆</span>
-                <span class="absolute -bottom-0.5 -right-2 text-sm text-[#FF9AB8] animate-pulse select-none pointer-events-none">✦</span>
-                <div class="w-16 h-16 rounded-full bg-[#FFF7FA] border-2 border-[#FFE5EF] flex items-center justify-center shadow-soft p-1.5">
+                <span class="absolute -bottom-0.5 -right-2 text-sm text-[#FF7FA6] animate-pulse select-none pointer-events-none">✦</span>
+                <div class="w-16 h-16 rounded-full bg-[#FFF1F6] border-2 border-[#FFD2E4] flex items-center justify-center shadow-soft p-1.5">
                     <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
-                        <path d="M40 46 C31 16, 46 10, 52 40 Z" fill="#FFFFFF" stroke="#FF9AB8" stroke-width="2.6" stroke-linejoin="round"/>
-                        <path d="M42 42 C37 22, 45 19, 49 39 Z" fill="#FFE5EF"/>
-                        <path d="M80 46 C89 16, 74 10, 68 40 Z" fill="#FFFFFF" stroke="#FF9AB8" stroke-width="2.6" stroke-linejoin="round"/>
-                        <path d="M78 42 C83 22, 75 19, 71 39 Z" fill="#FFE5EF"/>
+                        <path d="M40 46 C31 16, 46 10, 52 40 Z" fill="#FFFFFF" stroke="#FF7FA6" stroke-width="2.6" stroke-linejoin="round"/>
+                        <path d="M42 42 C37 22, 45 19, 49 39 Z" fill="#FFD2E4"/>
+                        <path d="M80 46 C89 16, 74 10, 68 40 Z" fill="#FFFFFF" stroke="#FF7FA6" stroke-width="2.6" stroke-linejoin="round"/>
+                        <path d="M78 42 C83 22, 75 19, 71 39 Z" fill="#FFD2E4"/>
                         <g transform="translate(26, 26) scale(0.32)">
                             <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="3"/>
                             <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="3"/>
                             <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="3"/>
                             <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="3"/>
-                            <circle cx="32" cy="32" r="4" fill="#FFE5EF"/>
+                            <circle cx="32" cy="32" r="4" fill="#FFD2E4"/>
                         </g>
-                        <ellipse cx="60" cy="68" rx="34" ry="29" fill="#FFFFFF" stroke="#FF9AB8" stroke-width="2.6"/>
-                        <ellipse cx="41" cy="73" rx="6.5" ry="3.8" fill="#FFE5EF" opacity="0.95"/>
-                        <ellipse cx="79" cy="73" rx="6.5" ry="3.8" fill="#FFE5EF" opacity="0.95"/>
-                        <line x1="38" y1="73" x2="40" y2="71" stroke="#FF9AB8" stroke-width="1.4" stroke-linecap="round"/>
-                        <line x1="42" y1="73" x2="44" y2="71" stroke="#FF9AB8" stroke-width="1.4" stroke-linecap="round"/>
-                        <line x1="76" y1="73" x2="78" y2="71" stroke="#FF9AB8" stroke-width="1.4" stroke-linecap="round"/>
-                        <line x1="80" y1="73" x2="82" y2="71" stroke="#FF9AB8" stroke-width="1.4" stroke-linecap="round"/>
-                        <circle cx="47" cy="64" r="5" fill="#6D4355"/>
+                        <ellipse cx="60" cy="68" rx="34" ry="29" fill="#FFFFFF" stroke="#FF7FA6" stroke-width="2.6"/>
+                        <ellipse cx="41" cy="73" rx="6.5" ry="3.8" fill="#FFD2E4" opacity="0.95"/>
+                        <ellipse cx="79" cy="73" rx="6.5" ry="3.8" fill="#FFD2E4" opacity="0.95"/>
+                        <line x1="38" y1="73" x2="40" y2="71" stroke="#FF7FA6" stroke-width="1.4" stroke-linecap="round"/>
+                        <line x1="42" y1="73" x2="44" y2="71" stroke="#FF7FA6" stroke-width="1.4" stroke-linecap="round"/>
+                        <line x1="76" y1="73" x2="78" y2="71" stroke="#FF7FA6" stroke-width="1.4" stroke-linecap="round"/>
+                        <line x1="80" y1="73" x2="82" y2="71" stroke="#FF7FA6" stroke-width="1.4" stroke-linecap="round"/>
+                        <circle cx="47" cy="64" r="5" fill="#64394B"/>
                         <circle cx="45.5" cy="62" r="2" fill="#FFFFFF"/>
                         <circle cx="48.5" cy="65.5" r="1" fill="#FFFFFF"/>
-                        <circle cx="73" cy="64" r="5" fill="#6D4355"/>
+                        <circle cx="73" cy="64" r="5" fill="#64394B"/>
                         <circle cx="71.5" cy="62" r="2" fill="#FFFFFF"/>
                         <circle cx="74.5" cy="65.5" r="1" fill="#FFFFFF"/>
-                        <ellipse cx="60" cy="68.5" rx="2.4" ry="1.6" fill="#FF9AB8"/>
-                        <path d="M54 72 Q57 76 60 72 Q63 76 66 72" fill="none" stroke="#6D4355" stroke-width="2" stroke-linecap="round"/>
+                        <ellipse cx="60" cy="68.5" rx="2.4" ry="1.6" fill="#FF7FA6"/>
+                        <path d="M54 72 Q57 76 60 72 Q63 76 66 72" fill="none" stroke="#64394B" stroke-width="2" stroke-linecap="round"/>
                         <g transform="translate(46, 73) scale(0.44)">
                             <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="2.5"/>
                             <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="2.5"/>
                             <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="2.5"/>
                             <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="2.5"/>
-                            <circle cx="32" cy="32" r="4" fill="#FFE5EF"/>
+                            <circle cx="32" cy="32" r="4" fill="#FFD2E4"/>
                         </g>
-                        <ellipse cx="47" cy="86" rx="6.5" ry="5" fill="#FFFFFF" stroke="#FF9AB8" stroke-width="2"/>
-                        <ellipse cx="73" cy="86" rx="6.5" ry="5" fill="#FFFFFF" stroke="#FF9AB8" stroke-width="2"/>
+                        <ellipse cx="47" cy="86" rx="6.5" ry="5" fill="#FFFFFF" stroke="#FF7FA6" stroke-width="2"/>
+                        <ellipse cx="73" cy="86" rx="6.5" ry="5" fill="#FFFFFF" stroke="#FF7FA6" stroke-width="2"/>
                         <text x="90" y="34" font-size="14" fill="#78B159">✦</text>
-                        <text x="12" y="46" font-size="13" fill="#FF9AB8">✧</text>
-                        <text x="92" y="82" font-size="11" fill="#FFB5CC">⋆</text>
+                        <text x="12" y="46" font-size="13" fill="#FF7FA6">✧</text>
+                        <text x="92" y="82" font-size="11" fill="#FF9EC0">⋆</text>
                         <text x="14" y="84" font-size="11" fill="#78B159">✦</text>
                     </svg>
                 </div>
             </div>
-            <div class="space-y-1.5 bg-[#FFFBFD] rounded-2xl p-3 border border-[#FFE5EF]">
+            <div class="space-y-1.5 bg-[#FFF8FB] rounded-2xl p-3 border border-[#FFD2E4]">
                 <h3 id="welcome-popup-title" class="font-cute text-base font-medium text-candy-text">ยินดีต้อนรับสู่ icaresh</h3>
                 <p id="welcome-popup-text" class="text-xs text-candy-muted leading-relaxed whitespace-pre-line"></p>
             </div>
             <div class="space-y-2 pt-1">
                 <p class="text-[11px] font-medium text-candy-muted">เลือกเมนูที่ต้องการไปได้เลยงับ</p>
                 <div class="grid grid-cols-2 gap-2">
-                    <button onclick="selectWelcomeDestination('ids')" class="py-3 px-3 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-pinkDark font-cute font-medium text-xs border-2 border-[#FFE5EF] shadow-pinkGlow transition-all active:scale-95">
+                    <button onclick="selectWelcomeDestination('ids')" class="py-3 px-3 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark font-cute font-medium text-xs border-2 border-[#FFD2E4] shadow-pinkGlow transition-all active:scale-95">
                         ไอดีเกม
                     </button>
-                    <button onclick="selectWelcomeDestination('apps')" class="py-3 px-3 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-pinkDark font-cute font-medium text-xs border-2 border-[#FFE5EF] shadow-soft transition-all active:scale-95">
+                    <button onclick="selectWelcomeDestination('apps')" class="py-3 px-3 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark font-cute font-medium text-xs border-2 border-[#FFD2E4] shadow-soft transition-all active:scale-95">
                         แอพพรี
                     </button>
-                    <button onclick="selectWelcomeDestination('payment')" class="py-3 px-3 rounded-full bg-white hover:bg-[#FFF7FA] text-candy-text font-cute font-medium text-xs border-2 border-[#FFE5EF] shadow-soft transition-all active:scale-95">
+                    <button onclick="selectWelcomeDestination('payment')" class="py-3 px-3 rounded-full bg-white hover:bg-[#FFF1F6] text-candy-text font-cute font-medium text-xs border-2 border-[#FFD2E4] shadow-soft transition-all active:scale-95">
                         บัญชี
                     </button>
-                    <a id="welcome-contact-link" href="#" target="_blank" rel="noopener noreferrer" onclick="closeWelcomeModal()" class="py-3 px-3 rounded-full bg-gradient-to-r from-[#FF9AB8] to-[#FFB5CC] hover:opacity-95 text-white font-cute font-medium text-xs border-2 border-white shadow-float transition-all active:scale-95 flex items-center justify-center">
+                    <a id="welcome-contact-link" href="#" target="_blank" rel="noopener noreferrer" onclick="closeWelcomeModal()" class="py-3 px-3 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] hover:opacity-95 text-white font-cute font-medium text-xs border-2 border-white shadow-float transition-all active:scale-95 flex items-center justify-center">
                         ติดต่อ
                     </a>
                 </div>
-                <button onclick="closeWelcomeModal()" class="w-full py-2.5 rounded-full bg-white hover:bg-[#FFFBFD] text-candy-muted font-medium text-[11px] border-2 border-[#FFE5EF] transition-all active:scale-98 mt-1">
+                <button onclick="closeWelcomeModal()" class="w-full py-2.5 rounded-full bg-white hover:bg-[#FFF8FB] text-candy-muted font-medium text-[11px] border-2 border-[#FFD2E4] transition-all active:scale-98 mt-1">
                     เข้าชมหน้าหลักร้าน icaresh
                 </button>
             </div>
@@ -664,11 +664,11 @@
     </div>
 
     <!-- Main Container -->
-    <div class="w-full max-w-lg md:max-w-3xl lg:max-w-5xl mx-auto flex-1 min-h-screen md:min-h-[calc(100vh-2.5rem)] bg-[#FFFBFD] relative md:my-5 md:rounded-[2.75rem] shadow-soft border-0 md:border-2 md:border-[#FFEAF2] pb-28">
+    <div class="w-full max-w-lg md:max-w-3xl lg:max-w-5xl mx-auto flex-1 min-h-screen md:min-h-[calc(100vh-2.5rem)] bg-[#FFF8FB] relative md:my-5 md:rounded-[2.75rem] shadow-soft border-0 md:border-2 md:border-[#FFDCEB] pb-28">
 
         <!-- Top Controls Bar -->
         <div class="px-4 md:px-6 pt-4 pb-2 z-30 flex items-center justify-end gap-2">
-            <button onclick="openAdminModal()" class="w-10 h-10 rounded-full bg-white hover:bg-[#FFF7FA] text-candy-pinkDark flex items-center justify-center shadow-soft border-2 border-[#FFE5EF] transition-all active:scale-95 shrink-0" title="ระบบหลังบ้าน">
+            <button onclick="openAdminModal()" class="w-10 h-10 rounded-full bg-white hover:bg-[#FFF1F6] text-candy-pinkDark flex items-center justify-center shadow-soft border-2 border-[#FFD2E4] transition-all active:scale-95 shrink-0" title="ระบบหลังบ้าน">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </button>
         </div>
@@ -677,14 +677,14 @@
         <div id="view-home" class="view-section space-y-6 pb-24 fade-in">
             
             <section class="px-3 md:px-6 pt-1">
-                <div class="polka-accent-bg rounded-[2.5rem] border-2 border-[#FFEAF2] shadow-soft overflow-visible relative">
-                    <!-- Sticker #1: enlarged on banner -->
-                    <img src="https://i.postimg.cc/QtYkHr8D/dawn-hold-(1)-Photoroom.png" alt="Sticker 1" class="pasted-sticker w-20 h-20 md:w-24 md:h-24 object-contain top-2 left-3 -rotate-12">
+                <div class="polka-accent-bg rounded-[2.5rem] border-2 border-[#FFDCEB] shadow-soft overflow-visible relative">
+                    <!-- Sticker #1: top-left on banner -->
+                    <img src="https://i.postimg.cc/2SSCBm9q/1ea0c6e8-4e02-4e07-a90c-977077287c27-Photoroom.png" alt="Banner Sticker" class="pasted-sticker w-20 h-20 md:w-24 md:h-24 object-contain top-2 left-3 -rotate-6">
 
-                    <div class="w-full h-44 md:h-56 banner-pattern relative border-b-2 border-[#FFEAF2] rounded-t-[2.4rem] overflow-hidden">
+                    <div class="w-full h-44 md:h-56 banner-pattern relative border-b-2 border-[#FFDCEB] rounded-t-[2.4rem] overflow-hidden">
                         <img id="home-banner" src="https://i.postimg.cc/BvDthPrR/dawn-hold.jpg" alt="Banner" class="w-full h-full object-cover cursor-pointer" onclick="openLightbox(this.src)" onerror="this.style.display='none'">
                         
-                        <div id="store-status-badge" class="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-medium border-2 border-[#FFE5EF] bg-white shadow-soft">
+                        <div id="store-status-badge" class="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-medium border-2 border-[#FFD2E4] bg-white shadow-soft">
                             <span id="store-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
                             <span id="store-status-text" class="text-emerald-700 font-semibold">เปิดร้าน</span>
                         </div>
@@ -692,28 +692,28 @@
                     
                     <!-- Clean circular avatar without frame overlay -->
                     <div class="px-5 md:px-8 pb-6 -mt-14 md:-mt-16 relative z-20 flex flex-col items-center text-center">
-                        <!-- Sticker #2: clover sticker shifted slightly higher -->
-                        <img src="https://i.postimg.cc/V6ZBdcff/dawn-hold-(2)-Photoroom.png" alt="Sticker 2" class="pasted-sticker w-16 h-16 md:w-20 md:h-20 object-contain top-14 md:top-16 -right-2 rotate-6">
-                        <!-- Sticker #4: cat sticker enlarged slightly on the left -->
-                        <img src="https://i.postimg.cc/BZDdPqLg/dawn-hold-(4)-Photoroom.png" alt="Sticker 4" class="pasted-sticker w-28 h-28 md:w-32 md:h-32 object-contain top-14 md:top-16 -left-6 md:-left-8 -rotate-6">
+                        <!-- Sticker #2: right of profile -->
+                        <img src="https://i.postimg.cc/4xxXhZ2t/7fbd4a55-c444-4314-8328-bef58053eba4-Photoroom.png" alt="Profile Right Sticker" class="pasted-sticker w-20 h-20 md:w-24 md:h-24 object-contain top-12 md:top-14 -right-3 md:-right-4 rotate-6">
+                        <!-- Sticker #6: left of profile (shifted slightly right) -->
+                        <img src="https://i.postimg.cc/nhhnQZSD/e10a11ec-652e-42b1-a7d7-21c45e67ede6-Photoroom.png" alt="Profile Left Sticker" class="pasted-sticker w-16 h-16 md:w-20 md:h-20 object-contain top-14 md:top-16 left-1 md:left-3 -rotate-6">
 
-                        <div class="w-24 h-24 md:w-28 md:h-28 mb-2 rounded-full p-1 bg-white border-2 border-[#FFE5EF] shadow-soft overflow-hidden flex items-center justify-center">
-                            <img id="home-avatar" src="https://i.postimg.cc/RhbMCMrL/image.png" alt="Profile" class="w-full h-full rounded-full object-cover cursor-pointer" onclick="openLightbox(this.src)" onerror="this.src='https://placehold.co/200x200/FFE5EF/6D4355?text=ICARESH'">
+                        <div class="w-24 h-24 md:w-28 md:h-28 mb-2 rounded-full p-1 bg-white border-2 border-[#FFD2E4] shadow-soft overflow-hidden flex items-center justify-center">
+                            <img id="home-avatar" src="https://i.postimg.cc/RhbMCMrL/image.png" alt="Profile" class="w-full h-full rounded-full object-cover cursor-pointer" onclick="openLightbox(this.src)" onerror="this.src='https://placehold.co/200x200/FFD2E4/64394B?text=ICARESH'">
                         </div>
                         
                         <!-- Enlarged clean store name -->
                         <div class="flex flex-wrap items-center justify-center mt-2">
-                            <h1 id="home-store-name" class="font-cute text-2xl md:text-3xl font-semibold tracking-wide text-candy-text">icaresh</h1>
+                            <h1 id="home-store-name" class="font-cute text-3xl md:text-4xl font-bold tracking-wide text-candy-text">icaresh</h1>
                         </div>
                         
-                        <div class="w-full max-w-xl mt-3 bg-[#FFF7FA] border-2 border-[#FFE5EF] rounded-[2rem] p-4 shadow-soft">
+                        <div class="w-full max-w-xl mt-3 bg-[#FFF1F6] border-2 border-[#FFD2E4] rounded-[2rem] p-4 shadow-soft">
                             <p id="home-highlight-desc" class="text-xs md:text-sm font-medium text-candy-text leading-relaxed whitespace-pre-line"></p>
                         </div>
 
                         <!-- Inline Music Player Bar -->
-                        <div class="w-full max-w-xl mt-3.5 pt-3.5 border-t border-[#FFE5EF]">
-                            <div class="w-full bg-[#FFFBFD] border border-[#FFE5EF] rounded-full px-2.5 py-2 flex items-center justify-between gap-2.5 shadow-2xs">
-                                <div class="w-9 h-9 rounded-full bg-[#FFF7FA] border border-[#FFE5EF] flex items-center justify-center text-candy-pinkDark shrink-0">
+                        <div class="w-full max-w-xl mt-3.5 pt-3.5 border-t border-[#FFD2E4]">
+                            <div class="w-full bg-[#FFF8FB] border border-[#FFD2E4] rounded-full px-2.5 py-2 flex items-center justify-between gap-2.5 shadow-2xs">
+                                <div class="w-9 h-9 rounded-full bg-[#FFF1F6] border border-[#FFD2E4] flex items-center justify-center text-candy-pinkDark shrink-0">
                                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M9 18V5l12-2v13"></path>
                                         <circle cx="6" cy="18" r="3"></circle>
@@ -723,7 +723,7 @@
                                 <div class="flex-1 min-w-0 text-left px-1">
                                     <p id="inline-music-title" class="text-xs font-medium text-candy-text truncate">now playing • Pastel Clover Box</p>
                                 </div>
-                                <button type="button" onclick="toggleStoreMusic()" id="inline-music-btn" class="px-4 py-1.5 rounded-full bg-white hover:bg-[#FFF7FA] border border-[#FFE5EF] text-candy-text text-xs font-medium flex items-center gap-1.5 shadow-2xs shrink-0 transition-all active:scale-95">
+                                <button type="button" onclick="toggleStoreMusic()" id="inline-music-btn" class="px-4 py-1.5 rounded-full bg-white hover:bg-[#FFF1F6] border border-[#FFD2E4] text-candy-text text-xs font-medium flex items-center gap-1.5 shadow-2xs shrink-0 transition-all active:scale-95">
                                     <span id="inline-music-btn-icon" class="text-[10px] text-candy-pinkDark leading-none">▶</span>
                                     <span id="inline-music-btn-label">เล่น</span>
                                 </button>
@@ -731,13 +731,13 @@
                         </div>
 
                         <div class="w-full max-w-xl grid grid-cols-3 gap-2.5 mt-4">
-                            <a id="profile-link-1" href="#" target="_blank" rel="noopener noreferrer" class="py-3 px-2 rounded-full bg-gradient-to-r from-[#FF9AB8] to-[#FFB5CC] hover:opacity-95 text-white font-cute text-xs font-medium text-center border-2 border-white shadow-float transition-all active:scale-95 truncate">
+                            <a id="profile-link-1" href="#" target="_blank" rel="noopener noreferrer" class="py-3 px-2 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] hover:opacity-95 text-white font-cute text-xs font-medium text-center border-2 border-white shadow-float transition-all active:scale-95 truncate">
                                 ติดต่อด่วน
                             </a>
-                            <a id="profile-link-2" href="#" target="_blank" rel="noopener noreferrer" class="py-3 px-2 rounded-full bg-white hover:bg-[#FFF7FA] text-candy-text font-cute text-xs font-medium text-center border-2 border-[#FFE5EF] shadow-soft transition-all active:scale-95 truncate">
+                            <a id="profile-link-2" href="#" target="_blank" rel="noopener noreferrer" class="py-3 px-2 rounded-full bg-white hover:bg-[#FFF1F6] text-candy-text font-cute text-xs font-medium text-center border-2 border-[#FFD2E4] shadow-soft transition-all active:scale-95 truncate">
                                 review 𓈒ไอดี
                             </a>
-                            <a id="profile-link-3" href="#" target="_blank" rel="noopener noreferrer" class="py-3 px-2 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-pinkDark font-cute text-xs font-medium text-center border-2 border-[#FFE5EF] shadow-pinkGlow transition-all active:scale-95 truncate">
+                            <a id="profile-link-3" href="#" target="_blank" rel="noopener noreferrer" class="py-3 px-2 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark font-cute text-xs font-medium text-center border-2 border-[#FFD2E4] shadow-pinkGlow transition-all active:scale-95 truncate">
                                 review 𓈒 แอพ
                             </a>
                         </div>
@@ -747,10 +747,11 @@
 
             <!-- Notice Box -->
             <section class="px-4 md:px-6">
-                <div class="bg-white rounded-[2rem] p-4 border-2 border-[#FFEAF2] shadow-soft relative">
-                    <img src="https://i.postimg.cc/PxVzPkXn/dawn-hold-(3)-Photoroom.png" alt="Sticker 3" class="pasted-sticker w-14 h-14 object-contain -bottom-3 -right-2 rotate-12">
-                    <div class="flex items-start gap-3 pr-8">
-                        <div class="w-8 h-8 rounded-full bg-[#FFF7FA] text-candy-pinkDark flex items-center justify-center shrink-0 mt-0.5 border border-[#FFE5EF] text-sm font-bold">
+                <div class="bg-white rounded-[2rem] p-4 border-2 border-[#FFDCEB] shadow-soft relative">
+                    <!-- Sticker #4: bottom-right of the notice card -->
+                    <img src="https://i.postimg.cc/6ppBGwbQ/b0da5859-0c02-4fe9-916e-42ab2a0b88fa-Photoroom.png" alt="Notice Sticker" class="pasted-sticker w-16 h-16 md:w-20 md:h-20 object-contain -bottom-3.5 -right-2 rotate-6">
+                    <div class="flex items-start gap-3 pr-10">
+                        <div class="w-8 h-8 rounded-full bg-[#FFF1F6] text-candy-pinkDark flex items-center justify-center shrink-0 mt-0.5 border border-[#FFD2E4] text-sm font-bold">
                             ♡
                         </div>
                         <p id="home-notice" class="text-xs leading-relaxed text-candy-text font-normal whitespace-pre-line"></p>
@@ -762,15 +763,17 @@
             <section class="px-4 md:px-6 space-y-2.5">
                 <div class="flex items-center justify-between px-1">
                     <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-5 rounded-full bg-gradient-to-b from-[#FF9AB8] to-[#FFE5EF]"></span>
+                        <span class="w-2.5 h-5 rounded-full bg-gradient-to-b from-[#FF7FA6] to-[#FFD2E4]"></span>
                         <h2 class="font-cute text-sm font-medium text-candy-text">รีวิวการขายจริง icaresh</h2>
                     </div>
-                    <button onclick="openAllReviewsModal()" class="text-xs font-medium text-candy-text bg-white hover:bg-[#FFF7FA] px-4 py-1.5 rounded-full transition-all border-2 border-[#FFE5EF] shadow-soft">
+                    <button onclick="openAllReviewsModal()" class="text-xs font-medium text-candy-text bg-white hover:bg-[#FFF1F6] px-4 py-1.5 rounded-full transition-all border-2 border-[#FFD2E4] shadow-soft">
                         ดูทั้งหมด (<span id="review-count-badge">0</span>)
                     </button>
                 </div>
-                <div class="relative overflow-hidden rounded-[2rem]">
-                    <div id="home-reviews-carousel" class="flex gap-3.5 overflow-x-auto no-scrollbar pt-3.5 pb-4 px-3 snap-x"></div>
+                <div class="relative overflow-visible rounded-[2rem]">
+                    <div id="home-reviews-carousel" class="flex gap-3.5 overflow-x-auto no-scrollbar pt-3.5 pb-4 px-3 pr-20 snap-x"></div>
+                    <!-- Sticker #5: placed in empty space on the right side of the reviews section -->
+                    <img src="https://i.postimg.cc/RZZvn9pw/db437abe-a057-4a0f-a678-59d16c1cba2c-Photoroom.png" alt="Reviews Right Sticker" class="pasted-sticker w-20 h-20 md:w-24 md:h-24 object-contain bottom-1 right-1 rotate-6">
                 </div>
             </section>
 
@@ -778,10 +781,10 @@
             <section class="px-4 md:px-6 space-y-2.5">
                 <div class="flex items-center justify-between px-1">
                     <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-5 rounded-full bg-gradient-to-b from-[#FF9AB8] to-[#FFE5EF]"></span>
+                        <span class="w-2.5 h-5 rounded-full bg-gradient-to-b from-[#FF7FA6] to-[#FFD2E4]"></span>
                         <h2 class="font-cute text-sm font-medium text-candy-text">ไอดีเกมแนะนำ</h2>
                     </div>
-                    <button onclick="switchTab('ids')" class="text-xs font-medium text-candy-pinkDark bg-white hover:bg-[#FFF7FA] px-4 py-1.5 rounded-full transition-all border-2 border-[#FFE5EF] shadow-soft">
+                    <button onclick="switchTab('ids')" class="text-xs font-medium text-candy-pinkDark bg-white hover:bg-[#FFF1F6] px-4 py-1.5 rounded-full transition-all border-2 border-[#FFD2E4] shadow-soft">
                         ดูเพิ่มเติมทั้งหมด
                     </button>
                 </div>
@@ -792,23 +795,23 @@
             <section class="px-4 md:px-6 space-y-2.5">
                 <div class="flex items-center justify-between px-1">
                     <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-5 rounded-full bg-gradient-to-b from-[#FF9AB8] to-[#FFE5EF]"></span>
+                        <span class="w-2.5 h-5 rounded-full bg-gradient-to-b from-[#FF7FA6] to-[#FFD2E4]"></span>
                         <h2 class="font-cute text-sm font-medium text-candy-text">แอพพรีเมียมยอดฮิต</h2>
                     </div>
-                    <button onclick="switchTab('apps')" class="text-xs font-medium text-candy-pinkDark bg-white hover:bg-[#FFF7FA] px-4 py-1.5 rounded-full transition-all border-2 border-[#FFE5EF] shadow-soft">
+                    <button onclick="switchTab('apps')" class="text-xs font-medium text-candy-pinkDark bg-white hover:bg-[#FFF1F6] px-4 py-1.5 rounded-full transition-all border-2 border-[#FFD2E4] shadow-soft">
                         ดูเพิ่มเติมทั้งหมด
                     </button>
                 </div>
                 <div id="home-apps-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
             </section>
 
-            <!-- Movie Guide Section -->
+            <!-- Movie Guide Section (Kept on Home) -->
             <section class="px-4 md:px-6">
                 <div class="cute-card polka-accent-bg p-4 flex items-center justify-between rounded-[2.25rem] relative">
-                    <!-- Sticker #5: reduced size and shifted further left on movie guide card -->
-                    <img src="https://i.postimg.cc/NGTW2g99/dawn-hold-(5)-Photoroom.png" alt="Sticker 5" class="pasted-sticker w-14 h-14 md:w-16 md:h-16 object-contain -top-5 -left-5 md:-left-6 -rotate-12">
-                    <div class="flex items-center gap-3 pl-4 md:pl-5">
-                        <div class="w-11 h-11 rounded-full bg-[#FFF7FA] border-2 border-[#FFE5EF] flex items-center justify-center text-lg shadow-soft shrink-0">
+                    <!-- Sticker #3: enlarged further while kept clear of the text on home movie guide card -->
+                    <img src="https://i.postimg.cc/pLLPnxcz/9aed8e68-2821-4b4f-be0d-a95f9879017a-Photoroom.png" alt="Movie Sticker" class="pasted-sticker w-20 h-20 md:w-24 md:h-24 object-contain -top-9 -left-6 md:-left-7 -rotate-12">
+                    <div class="flex items-center gap-3 pl-6 md:pl-7">
+                        <div class="w-11 h-11 rounded-full bg-[#FFF1F6] border-2 border-[#FFD2E4] flex items-center justify-center text-lg shadow-soft shrink-0">
                             <svg class="w-5 h-5 text-candy-pinkDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 7.5h4"/><path d="M3 12h4"/><path d="M3 16.5h4"/><path d="M17 7.5h4"/><path d="M17 12h4"/><path d="M17 16.5h4"/></svg>
                         </div>
                         <div>
@@ -816,7 +819,7 @@
                             <p class="text-[11px] text-candy-muted">กดที่ชื่อหนังเพื่อลิงก์ไปหน้าแอพสตรีมมิ่งทันที</p>
                         </div>
                     </div>
-                    <button onclick="openMovieGuideModal()" class="px-4 py-2 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-pinkDark font-medium text-xs border-2 border-[#FFE5EF] shadow-soft shrink-0 transition-all active:scale-95">
+                    <button onclick="openMovieGuideModal()" class="px-4 py-2 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark font-medium text-xs border-2 border-[#FFD2E4] shadow-soft shrink-0 transition-all active:scale-95">
                         ดูรายชื่อหนัง
                     </button>
                 </div>
@@ -826,10 +829,10 @@
             <section class="px-4 md:px-6 space-y-2.5 pb-4">
                 <div class="flex items-center justify-between px-1">
                     <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-5 rounded-full bg-gradient-to-b from-[#FF9AB8] to-[#FFE5EF]"></span>
+                        <span class="w-2.5 h-5 rounded-full bg-gradient-to-b from-[#FF7FA6] to-[#FFD2E4]"></span>
                         <h2 id="showcase-section-title" class="font-cute text-sm font-medium text-candy-text">สินค้าอื่น ๆ และผลงานของร้าน</h2>
                     </div>
-                    <span class="text-[11px] bg-white text-candy-muted px-3.5 py-1 rounded-full border-2 border-[#FFE5EF] shadow-soft">Showcase</span>
+                    <span class="text-[11px] bg-white text-candy-muted px-3.5 py-1 rounded-full border-2 border-[#FFD2E4] shadow-soft">Showcase</span>
                 </div>
                 <div id="home-showcase-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
             </section>
@@ -840,13 +843,13 @@
             <div class="px-4 md:px-6">
                 <div class="flex items-center justify-between px-1 mb-2">
                     <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-5 rounded-full bg-gradient-to-b from-[#FF9AB8] to-[#FFE5EF]"></span>
+                        <span class="w-2.5 h-5 rounded-full bg-gradient-to-b from-[#FF7FA6] to-[#FFD2E4]"></span>
                         <h2 class="font-cute text-sm font-medium text-candy-text">คลังไอดีเกมทั้งหมด</h2>
                     </div>
-                    <span id="ids-count-badge" class="text-[11px] text-candy-muted bg-white px-3 py-1 rounded-full border-2 border-[#FFE5EF] shadow-soft">0 รายการ</span>
+                    <span id="ids-count-badge" class="text-[11px] text-candy-muted bg-white px-3 py-1 rounded-full border-2 border-[#FFD2E4] shadow-soft">0 รายการ</span>
                 </div>
 
-                <div class="bg-[#FFF7FA] p-4 rounded-[2rem] border-2 border-[#FFE5EF] text-xs space-y-1 mb-3 shadow-soft">
+                <div class="bg-[#FFF1F6] p-4 rounded-[2rem] border-2 border-[#FFD2E4] text-xs space-y-1 mb-3 shadow-soft">
                     <p class="font-semibold text-candy-text">กฎและรายละเอียดการผ่อน / ซื้อขาย</p>
                     <p class="text-candy-muted leading-relaxed">วางดาวน์ตามกำหนด แจ้งสลิปในแชทเพื่อรับข้อมูลเปลี่ยนรหัสทันที ผ่อนครบรับไอดีถาวร ปลอดภัย 100%</p>
                 </div>
@@ -866,7 +869,7 @@
                             <span class="text-[10px] text-candy-muted shrink-0">สูงสุด:</span>
                             <input type="number" id="filter-max-price" oninput="renderGameIdsSection()" placeholder="9999" class="w-full bg-transparent text-xs text-candy-text focus:outline-none">
                         </div>
-                        <button onclick="resetIdFilters()" class="px-4 py-2 rounded-full bg-[#FFF7FA] text-[11px] font-medium text-candy-pinkDark border-2 border-[#FFE5EF] shadow-soft shrink-0 hover:bg-[#FFE5EF]">ล้าง</button>
+                        <button onclick="resetIdFilters()" class="px-4 py-2 rounded-full bg-[#FFF1F6] text-[11px] font-medium text-candy-pinkDark border-2 border-[#FFD2E4] shadow-soft shrink-0 hover:bg-[#FFD2E4]">ล้าง</button>
                     </div>
                 </div>
 
@@ -878,37 +881,30 @@
         <div id="view-apps" class="view-section hidden space-y-4 pt-4 pb-24 fade-in">
             <div class="px-4 md:px-6 space-y-4">
                 
-                <!-- Movie Guide Link Box -->
-                <div class="cute-card polka-accent-bg p-4 flex items-center justify-between rounded-[2.25rem]">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-10 h-10 rounded-full bg-[#FFF7FA] border-2 border-[#FFE5EF] flex items-center justify-center shadow-soft text-candy-pinkDark shrink-0">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 7.5h4"/><path d="M3 12h4"/><path d="M3 16.5h4"/><path d="M17 7.5h4"/><path d="M17 12h4"/><path d="M17 16.5h4"/></svg>
-                        </div>
-                        <div>
-                            <h3 class="font-cute text-xs font-medium text-candy-text">แนะนำหนัง / ซีรีส์ที่เปิดรับชม</h3>
-                            <p class="text-[10px] text-candy-muted">กดดูรายชื่อหนังและลิงก์สตรีมมิ่ง</p>
-                        </div>
+                <!-- App Rules Box (Replaces Movie Guide on Premium Apps tab) -->
+                <div class="bg-[#FFF1F6] p-4 rounded-[2rem] border-2 border-[#FFD2E4] text-xs space-y-1.5 shadow-soft">
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-white text-candy-pinkDark border border-[#FFD2E4] flex items-center justify-center text-xs font-bold shrink-0">♡</span>
+                        <p class="font-cute font-semibold text-candy-text">กฎและเงื่อนไขการใช้งานแอพพรีเมียม</p>
                     </div>
-                    <button onclick="openMovieGuideModal()" class="px-4 py-2 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-pinkDark font-medium text-xs border-2 border-[#FFE5EF] shadow-soft">
-                        ดูหนังทั้งหมด
-                    </button>
+                    <p id="apps-rules-content" class="text-candy-text/90 leading-relaxed whitespace-pre-line pl-1"></p>
                 </div>
 
                 <div class="flex items-center justify-between px-1 mb-2">
                     <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-5 rounded-full bg-gradient-to-b from-[#FF9AB8] to-[#FFE5EF]"></span>
+                        <span class="w-2.5 h-5 rounded-full bg-gradient-to-b from-[#FF7FA6] to-[#FFD2E4]"></span>
                         <h2 class="font-cute text-sm font-medium text-candy-text">แอพพรีเมียมราคาประหยัด</h2>
                     </div>
-                    <span id="apps-count-badge" class="text-[11px] text-candy-muted bg-white px-3 py-1 rounded-full border-2 border-[#FFE5EF] shadow-soft">0 แอพ</span>
+                    <span id="apps-count-badge" class="text-[11px] text-candy-muted bg-white px-3 py-1 rounded-full border-2 border-[#FFD2E4] shadow-soft">0 แอพ</span>
                 </div>
 
                 <!-- Category Filter Pills -->
                 <div id="app-category-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
                     <button type="button" onclick="selectAppCategory('ทั้งหมด')" data-cat="ทั้งหมด" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-candy-pinkDark text-white border-2 border-white shadow-soft transition-all">ทั้งหมด</button>
-                    <button type="button" onclick="selectAppCategory('ดูหนัง-ซีรีส์')" data-cat="ดูหนัง-ซีรีส์" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text hover:bg-[#FFF7FA] border-2 border-[#FFE5EF] shadow-2xs transition-all">ดูหนัง-ซีรีส์</button>
-                    <button type="button" onclick="selectAppCategory('AI / ตัดต่อ-ทำงาน')" data-cat="AI / ตัดต่อ-ทำงาน" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text hover:bg-[#FFF7FA] border-2 border-[#FFE5EF] shadow-2xs transition-all">AI / ตัดต่อ-ทำงาน</button>
-                    <button type="button" onclick="selectAppCategory('ฟังเพลง')" data-cat="ฟังเพลง" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text hover:bg-[#FFF7FA] border-2 border-[#FFE5EF] shadow-2xs transition-all">ฟังเพลง</button>
-                    <button type="button" onclick="selectAppCategory('กีฬา')" data-cat="กีฬา" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text hover:bg-[#FFF7FA] border-2 border-[#FFE5EF] shadow-2xs transition-all">กีฬา</button>
+                    <button type="button" onclick="selectAppCategory('ดูหนัง-ซีรีส์')" data-cat="ดูหนัง-ซีรีส์" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text hover:bg-[#FFF1F6] border-2 border-[#FFD2E4] shadow-2xs transition-all">ดูหนัง-ซีรีส์</button>
+                    <button type="button" onclick="selectAppCategory('AI / ตัดต่อ-ทำงาน')" data-cat="AI / ตัดต่อ-ทำงาน" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text hover:bg-[#FFF1F6] border-2 border-[#FFD2E4] shadow-2xs transition-all">AI / ตัดต่อ-ทำงาน</button>
+                    <button type="button" onclick="selectAppCategory('ฟังเพลง')" data-cat="ฟังเพลง" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text hover:bg-[#FFF1F6] border-2 border-[#FFD2E4] shadow-2xs transition-all">ฟังเพลง</button>
+                    <button type="button" onclick="selectAppCategory('กีฬา')" data-cat="กีฬา" class="app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text hover:bg-[#FFF1F6] border-2 border-[#FFD2E4] shadow-2xs transition-all">กีฬา</button>
                 </div>
 
                 <div class="relative mb-3">
@@ -930,26 +926,26 @@
                     <p class="text-[11px] font-medium text-candy-muted uppercase tracking-widest mt-0.5">ช่องทางชำระเงินของร้าน icaresh</p>
                 </div>
 
-                <div class="polka-accent-bg rounded-[2.5rem] p-5 border-2 border-[#FFEAF2] shadow-soft relative overflow-hidden space-y-4 text-center">
+                <div class="polka-accent-bg rounded-[2.5rem] p-5 border-2 border-[#FFDCEB] shadow-soft relative overflow-hidden space-y-4 text-center">
                     
                     <div id="payment-qr-wrapper" class="flex flex-col items-center justify-center"></div>
 
                     <div class="space-y-4 text-center">
-                        <p class="text-xs font-medium leading-relaxed text-candy-text bg-[#FFF7FA] py-2.5 px-3 rounded-2xl border border-[#FFE5EF]">
+                        <p class="text-xs font-medium leading-relaxed text-candy-text bg-[#FFF1F6] py-2.5 px-3 rounded-2xl border border-[#FFD2E4]">
                             โอนเข้าบัญชีด้านล่างได้เลยงับ<br>
                             <span class="text-[11px] text-candy-muted">กดที่การ์ดบัญชีเพื่อคัดลอกเลขบัญชีได้ทันที</span>
                         </p>
 
                         <div class="flex items-center gap-3 py-1">
-                            <div class="h-0.5 bg-[#FFE5EF] flex-1 rounded-full"></div>
-                            <span class="text-[11px] font-semibold text-candy-pinkDark tracking-wider uppercase bg-[#FFF7FA] px-3 py-1 rounded-full border-2 border-[#FFE5EF] shadow-2xs">บัญชีธนาคาร / วอลเล็ท</span>
-                            <div class="h-0.5 bg-[#FFE5EF] flex-1 rounded-full"></div>
+                            <div class="h-0.5 bg-[#FFD2E4] flex-1 rounded-full"></div>
+                            <span class="text-[11px] font-semibold text-candy-pinkDark tracking-wider uppercase bg-[#FFF1F6] px-3 py-1 rounded-full border-2 border-[#FFD2E4] shadow-2xs">บัญชีธนาคาร / วอลเล็ท</span>
+                            <div class="h-0.5 bg-[#FFD2E4] flex-1 rounded-full"></div>
                         </div>
 
                         <div id="payment-banks-container" class="space-y-3 text-left"></div>
 
-                        <div class="bg-[#FFFBFD] border-2 border-[#FFE5EF] rounded-[1.75rem] p-3.5 flex items-start gap-3 text-left shadow-soft">
-                            <div class="bg-[#FFF7FA] p-2 rounded-full shadow-2xs text-candy-pinkDark flex-shrink-0 border-2 border-[#FFE5EF]">
+                        <div class="bg-[#FFF8FB] border-2 border-[#FFD2E4] rounded-[1.75rem] p-3.5 flex items-start gap-3 text-left shadow-soft">
+                            <div class="bg-[#FFF1F6] p-2 rounded-full shadow-2xs text-candy-pinkDark flex-shrink-0 border-2 border-[#FFD2E4]">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
                             </div>
                             <div class="text-xs leading-relaxed text-candy-text font-medium">
@@ -965,9 +961,9 @@
 
     <!-- ==================== GAME ID RULES MODAL ==================== -->
     <div id="modal-id-rules" class="fixed inset-0 z-[140] hidden bg-black/25 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-gradient-to-b from-white via-[#FFFBFD] to-[#FFF7FA] w-full max-w-sm rounded-[2.5rem] p-6 space-y-4 border-2 border-[#FFE5EF] shadow-2xl fade-in">
+        <div class="bg-gradient-to-b from-white via-[#FFF8FB] to-[#FFF1F6] w-full max-w-sm rounded-[2.5rem] p-6 space-y-4 border-2 border-[#FFD2E4] shadow-2xl fade-in">
             <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-full bg-[#FFF7FA] border-2 border-[#FFE5EF] flex items-center justify-center text-candy-pinkDark shadow-soft shrink-0">
+                <div class="w-11 h-11 rounded-full bg-[#FFF1F6] border-2 border-[#FFD2E4] flex items-center justify-center text-candy-pinkDark shadow-soft shrink-0">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
                 </div>
                 <div>
@@ -975,8 +971,8 @@
                     <p class="text-[11px] text-candy-muted">กรุณาอ่านข้อตกลงก่อนเลือกซื้อน้า</p>
                 </div>
             </div>
-            <div id="id-rules-popup-content" class="bg-white rounded-[1.75rem] p-4 border-2 border-[#FFE5EF] shadow-soft text-xs text-candy-text leading-relaxed whitespace-pre-line max-h-[50vh] overflow-y-auto"></div>
-            <button onclick="closeModal('modal-id-rules')" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF9AB8] to-[#FFB5CC] hover:opacity-95 text-white font-medium text-xs shadow-float border-2 border-white transition-all active:scale-98">
+            <div id="id-rules-popup-content" class="bg-white rounded-[1.75rem] p-4 border-2 border-[#FFD2E4] shadow-soft text-xs text-candy-text leading-relaxed whitespace-pre-line max-h-[50vh] overflow-y-auto"></div>
+            <button onclick="closeModal('modal-id-rules')" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] hover:opacity-95 text-white font-medium text-xs shadow-float border-2 border-white transition-all active:scale-98">
                 รับทราบ / ดูไอดีเกม
             </button>
         </div>
@@ -984,30 +980,30 @@
 
     <!-- ==================== MODALS ==================== -->
     <div id="modal-all-reviews" class="fixed inset-0 z-50 hidden bg-black/30 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-gradient-to-b from-white to-[#FFF7FA] w-full max-w-lg h-[85vh] rounded-[2.5rem] flex flex-col shadow-2xl border-2 border-[#FFE5EF] fade-in overflow-hidden">
-            <div class="px-5 py-4 border-b-2 border-[#FFE5EF] flex items-center justify-between shrink-0 bg-white">
+        <div class="bg-gradient-to-b from-white to-[#FFF1F6] w-full max-w-lg h-[85vh] rounded-[2.5rem] flex flex-col shadow-2xl border-2 border-[#FFD2E4] fade-in overflow-hidden">
+            <div class="px-5 py-4 border-b-2 border-[#FFD2E4] flex items-center justify-between shrink-0 bg-white">
                 <div class="flex items-center gap-2">
-                    <button onclick="closeModal('modal-all-reviews')" class="w-8 h-8 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] border-2 border-[#FFE5EF] text-candy-pinkDark flex items-center justify-center text-xs shadow-soft transition-all active:scale-95" title="ย้อนกลับ">
+                    <button onclick="closeModal('modal-all-reviews')" class="w-8 h-8 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] border-2 border-[#FFD2E4] text-candy-pinkDark flex items-center justify-center text-xs shadow-soft transition-all active:scale-95" title="ย้อนกลับ">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
                     </button>
                     <h3 class="font-cute font-medium text-sm text-candy-text">รีวิวการขายทั้งหมด (icaresh)</h3>
                 </div>
-                <button onclick="closeModal('modal-all-reviews')" class="w-8 h-8 rounded-full bg-white border-2 border-[#FFE5EF] text-candy-muted flex items-center justify-center shadow-soft">✕</button>
+                <button onclick="closeModal('modal-all-reviews')" class="w-8 h-8 rounded-full bg-white border-2 border-[#FFD2E4] text-candy-muted flex items-center justify-center shadow-soft">✕</button>
             </div>
             <div class="px-5 py-6 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 gap-5" id="all-reviews-grid-container"></div>
         </div>
     </div>
 
     <div id="modal-movie-guide" class="fixed inset-0 z-50 hidden bg-black/30 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-gradient-to-b from-white via-[#FFFBFD] to-[#FFF7FA] w-full max-w-md rounded-[2.5rem] overflow-hidden shadow-2xl border-2 border-[#FFE5EF] fade-in flex flex-col max-h-[85vh]">
-            <div class="px-5 py-4 border-b-2 border-[#FFE5EF] flex items-center justify-between shrink-0 bg-white">
+        <div class="bg-gradient-to-b from-white via-[#FFF8FB] to-[#FFF1F6] w-full max-w-md rounded-[2.5rem] overflow-hidden shadow-2xl border-2 border-[#FFD2E4] fade-in flex flex-col max-h-[85vh]">
+            <div class="px-5 py-4 border-b-2 border-[#FFD2E4] flex items-center justify-between shrink-0 bg-white">
                 <div class="flex items-center gap-2">
-                    <button onclick="closeModal('modal-movie-guide')" class="w-8 h-8 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] border-2 border-[#FFE5EF] text-candy-pinkDark flex items-center justify-center text-xs shadow-soft transition-all active:scale-95" title="ย้อนกลับ">
+                    <button onclick="closeModal('modal-movie-guide')" class="w-8 h-8 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] border-2 border-[#FFD2E4] text-candy-pinkDark flex items-center justify-center text-xs shadow-soft transition-all active:scale-95" title="ย้อนกลับ">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
                     </button>
                     <h3 class="font-cute font-medium text-sm text-candy-text">แนะนำหนัง / ซีรีส์ยอดฮิต</h3>
                 </div>
-                <button onclick="closeModal('modal-movie-guide')" class="w-8 h-8 rounded-full bg-white border-2 border-[#FFE5EF] text-candy-muted flex items-center justify-center shadow-soft">✕</button>
+                <button onclick="closeModal('modal-movie-guide')" class="w-8 h-8 rounded-full bg-white border-2 border-[#FFD2E4] text-candy-muted flex items-center justify-center shadow-soft">✕</button>
             </div>
             <div class="p-4 overflow-y-auto space-y-3 text-xs">
                 <p class="text-candy-muted px-1">กดที่ชื่อเรื่องเพื่อเปิดลิงก์ไปยังแอพสตรีมมิ่งได้ทันที</p>
@@ -1021,8 +1017,8 @@
 
     <!-- ==================== KAWAII CHIBI MASCOT WIDGET ==================== -->
     <div id="kawaii-mascot-widget" class="fixed bottom-24 right-3 sm:right-6 z-30 flex flex-col items-end gap-1.5 select-none">
-        <div id="mascot-speech-bubble" onclick="interactWithMascot(event)" class="speech-pop cursor-pointer max-w-[185px] bg-white/95 backdrop-blur-md border-2 border-[#FFE5EF] rounded-[1.35rem] rounded-br-sm px-3 py-2 shadow-pinkGlow relative group transition-transform hover:scale-102">
-            <button onclick="toggleMascotMinimize(event)" class="absolute -top-2 -left-2 w-5 h-5 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-pinkDark text-[10px] font-bold border border-[#FFE5EF] shadow-2xs flex items-center justify-center opacity-85 hover:opacity-100" title="ซ่อนน้องมาสคอต">✕</button>
+        <div id="mascot-speech-bubble" onclick="interactWithMascot(event)" class="speech-pop cursor-pointer max-w-[185px] bg-white/95 backdrop-blur-md border-2 border-[#FFD2E4] rounded-[1.35rem] rounded-br-sm px-3 py-2 shadow-pinkGlow relative group transition-transform hover:scale-102">
+            <button onclick="toggleMascotMinimize(event)" class="absolute -top-2 -left-2 w-5 h-5 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark text-[10px] font-bold border border-[#FFD2E4] shadow-2xs flex items-center justify-center opacity-85 hover:opacity-100" title="ซ่อนน้องมาสคอต">✕</button>
             <p id="mascot-speech-text" class="font-cute text-[11px] leading-snug text-candy-text text-center">いらっしゃいませ 🌸<br><span class="text-[10px] text-candy-pinkDark">ยินดีต้อนรับสู่ร้าน icaresh งับ ♡</span></p>
         </div>
 
@@ -1031,59 +1027,59 @@
                 <circle cx="60" cy="68" r="44" fill="url(#mascotAura)" opacity="0.75"/>
                 <defs>
                     <radialGradient id="mascotAura" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#FFF7FA"/>
-                        <stop offset="70%" stop-color="#FFE5EF"/>
+                        <stop offset="0%" stop-color="#FFF1F6"/>
+                        <stop offset="70%" stop-color="#FFD2E4"/>
                         <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
                     </radialGradient>
                 </defs>
-                <path d="M40 46 C31 16, 46 10, 52 40 Z" fill="#FFFFFF" stroke="#FF9AB8" stroke-width="2.6" stroke-linejoin="round"/>
-                <path d="M42 42 C37 22, 45 19, 49 39 Z" fill="#FFE5EF"/>
-                <path d="M80 46 C89 16, 74 10, 68 40 Z" fill="#FFFFFF" stroke="#FF9AB8" stroke-width="2.6" stroke-linejoin="round"/>
-                <path d="M78 42 C83 22, 75 19, 71 39 Z" fill="#FFE5EF"/>
+                <path d="M40 46 C31 16, 46 10, 52 40 Z" fill="#FFFFFF" stroke="#FF7FA6" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M42 42 C37 22, 45 19, 49 39 Z" fill="#FFD2E4"/>
+                <path d="M80 46 C89 16, 74 10, 68 40 Z" fill="#FFFFFF" stroke="#FF7FA6" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M78 42 C83 22, 75 19, 71 39 Z" fill="#FFD2E4"/>
                 <g transform="translate(26, 26) scale(0.32)">
-                    <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 Z" fill="#FFE5EF" stroke="#FF9AB8" stroke-width="3"/>
-                    <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 Z" fill="#FFF7FA" stroke="#FF9AB8" stroke-width="3"/>
-                    <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 Z" fill="#FFE5EF" stroke="#FF9AB8" stroke-width="3"/>
-                    <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 Z" fill="#FFF7FA" stroke="#FF9AB8" stroke-width="3"/>
-                    <circle cx="32" cy="32" r="4" fill="#FF9AB8"/>
+                    <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 Z" fill="#FFD2E4" stroke="#FF7FA6" stroke-width="3"/>
+                    <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 Z" fill="#FFF1F6" stroke="#FF7FA6" stroke-width="3"/>
+                    <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 Z" fill="#FFD2E4" stroke="#FF7FA6" stroke-width="3"/>
+                    <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 Z" fill="#FFF1F6" stroke="#FF7FA6" stroke-width="3"/>
+                    <circle cx="32" cy="32" r="4" fill="#FF7FA6"/>
                 </g>
-                <ellipse cx="60" cy="68" rx="34" ry="29" fill="#FFFFFF" stroke="#FF9AB8" stroke-width="2.6"/>
-                <ellipse cx="41" cy="73" rx="6.5" ry="3.8" fill="#FFE5EF" opacity="0.95"/>
-                <ellipse cx="79" cy="73" rx="6.5" ry="3.8" fill="#FFE5EF" opacity="0.95"/>
-                <line x1="38" y1="73" x2="40" y2="71" stroke="#FF9AB8" stroke-width="1.4" stroke-linecap="round"/>
-                <line x1="42" y1="73" x2="44" y2="71" stroke="#FF9AB8" stroke-width="1.4" stroke-linecap="round"/>
-                <line x1="76" y1="73" x2="78" y2="71" stroke="#FF9AB8" stroke-width="1.4" stroke-linecap="round"/>
-                <line x1="80" y1="73" x2="82" y2="71" stroke="#FF9AB8" stroke-width="1.4" stroke-linecap="round"/>
-                <circle cx="47" cy="64" r="5" fill="#6D4355"/>
+                <ellipse cx="60" cy="68" rx="34" ry="29" fill="#FFFFFF" stroke="#FF7FA6" stroke-width="2.6"/>
+                <ellipse cx="41" cy="73" rx="6.5" ry="3.8" fill="#FFD2E4" opacity="0.95"/>
+                <ellipse cx="79" cy="73" rx="6.5" ry="3.8" fill="#FFD2E4" opacity="0.95"/>
+                <line x1="38" y1="73" x2="40" y2="71" stroke="#FF7FA6" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="42" y1="73" x2="44" y2="71" stroke="#FF7FA6" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="76" y1="73" x2="78" y2="71" stroke="#FF7FA6" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="80" y1="73" x2="82" y2="71" stroke="#FF7FA6" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="47" cy="64" r="5" fill="#64394B"/>
                 <circle cx="45.5" cy="62" r="2" fill="#FFFFFF"/>
                 <circle cx="48.5" cy="65.5" r="1" fill="#FFFFFF"/>
-                <circle cx="73" cy="64" r="5" fill="#6D4355"/>
+                <circle cx="73" cy="64" r="5" fill="#64394B"/>
                 <circle cx="71.5" cy="62" r="2" fill="#FFFFFF"/>
                 <circle cx="74.5" cy="65.5" r="1" fill="#FFFFFF"/>
-                <ellipse cx="60" cy="68.5" rx="2.4" ry="1.6" fill="#FF9AB8"/>
-                <path d="M54 72 Q57 76 60 72 Q63 76 66 72" fill="none" stroke="#6D4355" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="60" cy="68.5" rx="2.4" ry="1.6" fill="#FF7FA6"/>
+                <path d="M54 72 Q57 76 60 72 Q63 76 66 72" fill="none" stroke="#64394B" stroke-width="2" stroke-linecap="round"/>
                 <g transform="translate(46, 73) scale(0.44)">
-                    <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 Z" fill="#FFE5EF" stroke="#FF9AB8" stroke-width="2.5"/>
-                    <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 Z" fill="#FFF7FA" stroke="#FF9AB8" stroke-width="2.5"/>
-                    <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 Z" fill="#FFE5EF" stroke="#FF9AB8" stroke-width="2.5"/>
-                    <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 Z" fill="#FFF7FA" stroke="#FF9AB8" stroke-width="2.5"/>
-                    <circle cx="32" cy="32" r="4" fill="#FF9AB8"/>
+                    <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 Z" fill="#FFD2E4" stroke="#FF7FA6" stroke-width="2.5"/>
+                    <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 Z" fill="#FFF1F6" stroke="#FF7FA6" stroke-width="2.5"/>
+                    <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 Z" fill="#FFD2E4" stroke="#FF7FA6" stroke-width="2.5"/>
+                    <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 Z" fill="#FFF1F6" stroke="#FF7FA6" stroke-width="2.5"/>
+                    <circle cx="32" cy="32" r="4" fill="#FF7FA6"/>
                 </g>
-                <ellipse cx="47" cy="86" rx="6.5" ry="5" fill="#FFFFFF" stroke="#FF9AB8" stroke-width="2"/>
-                <ellipse cx="73" cy="86" rx="6.5" ry="5" fill="#FFFFFF" stroke="#FF9AB8" stroke-width="2"/>
-                <text x="88" y="45" font-size="12" fill="#FF9AB8">✦</text>
-                <text x="18" y="55" font-size="11" fill="#FFB5CC">✧</text>
+                <ellipse cx="47" cy="86" rx="6.5" ry="5" fill="#FFFFFF" stroke="#FF7FA6" stroke-width="2"/>
+                <ellipse cx="73" cy="86" rx="6.5" ry="5" fill="#FFFFFF" stroke="#FF7FA6" stroke-width="2"/>
+                <text x="88" y="45" font-size="12" fill="#FF7FA6">✦</text>
+                <text x="18" y="55" font-size="11" fill="#FF9EC0">✧</text>
             </svg>
         </div>
     </div>
 
-    <button id="kawaii-mascot-restore" onclick="toggleMascotMinimize(event)" class="hidden fixed bottom-24 right-3 sm:right-6 z-30 w-11 h-11 rounded-full bg-white/95 border-2 border-[#FFE5EF] shadow-pinkGlow flex items-center justify-center text-base hover:scale-105 active:scale-95 transition-transform" title="เรียกน้องมาสคอตกลับมา">
+    <button id="kawaii-mascot-restore" onclick="toggleMascotMinimize(event)" class="hidden fixed bottom-24 right-3 sm:right-6 z-30 w-11 h-11 rounded-full bg-white/95 border-2 border-[#FFD2E4] shadow-pinkGlow flex items-center justify-center text-base hover:scale-105 active:scale-95 transition-transform" title="เรียกน้องมาสคอตกลับมา">
         🌸
     </button>
 
     <!-- ==================== FLOATING ISLAND NAVIGATION BAR ==================== -->
     <div class="fixed bottom-5 left-0 right-0 z-40 flex justify-center px-4 pointer-events-none" style="position: fixed; bottom: 1.25rem; left: 0; right: 0;">
-        <nav class="pointer-events-auto w-[92%] max-w-sm bg-white/95 backdrop-blur-md border-2 border-[#FFE5EF] rounded-full px-5 py-2.5 flex items-center justify-between shadow-island">
+        <nav class="pointer-events-auto w-[92%] max-w-sm bg-white/95 backdrop-blur-md border-2 border-[#FFD2E4] rounded-full px-5 py-2.5 flex items-center justify-between shadow-island">
             <button onclick="switchTab('home')" id="nav-btn-home" class="flex flex-col items-center gap-0.5 text-xs font-bold text-candy-pinkDark transition-all">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                 <span class="text-[10px]">หน้าหลัก</span>
@@ -1105,19 +1101,19 @@
 
     <!-- Game ID Order Modal -->
     <div id="modal-order-id" class="fixed inset-0 z-50 hidden bg-black/30 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-gradient-to-b from-white to-[#FFF7FA] w-full max-w-md rounded-t-[2.5rem] sm:rounded-[2.5rem] max-h-[92vh] flex flex-col shadow-2xl border-2 border-[#FFE5EF] fade-in overflow-hidden">
-            <div class="px-5 py-4 border-b-2 border-[#FFE5EF] flex items-center justify-between shrink-0 bg-white">
+        <div class="bg-gradient-to-b from-white to-[#FFF1F6] w-full max-w-md rounded-t-[2.5rem] sm:rounded-[2.5rem] max-h-[92vh] flex flex-col shadow-2xl border-2 border-[#FFD2E4] fade-in overflow-hidden">
+            <div class="px-5 py-4 border-b-2 border-[#FFD2E4] flex items-center justify-between shrink-0 bg-white">
                 <div class="flex items-center gap-2">
-                    <button onclick="closeModal('modal-order-id')" class="w-8 h-8 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] border-2 border-[#FFE5EF] text-candy-pinkDark flex items-center justify-center text-xs shadow-soft transition-all active:scale-95" title="ย้อนกลับ">
+                    <button onclick="closeModal('modal-order-id')" class="w-8 h-8 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] border-2 border-[#FFD2E4] text-candy-pinkDark flex items-center justify-center text-xs shadow-soft transition-all active:scale-95" title="ย้อนกลับ">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
                     </button>
                     <h3 class="font-cute font-medium text-sm text-candy-text">สอบถามสั่งซื้อไอดีเกม (icaresh)</h3>
                 </div>
-                <button onclick="closeModal('modal-order-id')" class="w-8 h-8 rounded-full bg-white border-2 border-[#FFE5EF] text-candy-muted flex items-center justify-center shadow-soft">✕</button>
+                <button onclick="closeModal('modal-order-id')" class="w-8 h-8 rounded-full bg-white border-2 border-[#FFD2E4] text-candy-muted flex items-center justify-center shadow-soft">✕</button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-xs">
-                <div class="bg-white p-4 rounded-[2rem] border-2 border-[#FFE5EF] shadow-soft flex items-center gap-3.5">
-                    <div class="w-20 h-20 aspect-square rounded-2xl bg-[#FFF7FA] border-2 border-[#FFE5EF] shrink-0 overflow-hidden flex items-center justify-center shadow-2xs">
+                <div class="bg-white p-4 rounded-[2rem] border-2 border-[#FFD2E4] shadow-soft flex items-center gap-3.5">
+                    <div class="w-20 h-20 aspect-square rounded-2xl bg-[#FFF1F6] border-2 border-[#FFD2E4] shrink-0 overflow-hidden flex items-center justify-center shadow-2xs">
                         <img id="order-id-img" src="" alt="" class="w-full h-full object-contain cursor-pointer" onclick="openLightbox(this.src)">
                     </div>
                     <div class="min-w-0 flex-1 space-y-1">
@@ -1141,11 +1137,11 @@
                     <div><label class="block text-candy-muted mb-1 px-1">ช่องทางติดต่อกลับ / เบอร์โทร</label><input type="text" id="form-id-contact" placeholder="เช่น ID Line..." class="w-full px-4 py-3 rounded-full candy-input text-xs"></div>
                 </div>
             </div>
-            <div class="p-4 border-t-2 border-[#FFE5EF] bg-white shrink-0 space-y-2">
-                <button onclick="copyGameIdOrderForm()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF9AB8] to-[#FFB5CC] hover:opacity-95 text-white font-medium text-xs shadow-float flex items-center justify-center gap-2 transition-all active:scale-98 border-2 border-white">
+            <div class="p-4 border-t-2 border-[#FFD2E4] bg-white shrink-0 space-y-2">
+                <button onclick="copyGameIdOrderForm()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] hover:opacity-95 text-white font-medium text-xs shadow-float flex items-center justify-center gap-2 transition-all active:scale-98 border-2 border-white">
                     <span>คัดลอกแบบฟอร์มสั่งซื้อ</span>
                 </button>
-                <a id="modal-id-contact-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-text font-medium text-xs flex items-center justify-center gap-2 transition-all border-2 border-[#FFE5EF] shadow-soft">
+                <a id="modal-id-contact-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-text font-medium text-xs flex items-center justify-center gap-2 transition-all border-2 border-[#FFD2E4] shadow-soft">
                     <span>ทักแชท icaresh เพื่อส่งฟอร์ม</span>
                 </a>
             </div>
@@ -1154,19 +1150,19 @@
 
     <!-- ==================== UNIFIED 1-BUTTON-PER-PACKAGE SELECT SHEET ==================== -->
     <div id="modal-select-app" onclick="closeModal('modal-select-app')" class="fixed inset-0 z-50 hidden bg-black/30 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div onclick="event.stopPropagation()" class="bg-gradient-to-b from-white via-[#FFFBFD] to-[#FFF7FA] w-full max-w-md rounded-t-[2.5rem] sm:rounded-[2.5rem] max-h-[88vh] flex flex-col shadow-2xl border-2 border-[#FFE5EF] fade-in overflow-hidden">
+        <div onclick="event.stopPropagation()" class="bg-gradient-to-b from-white via-[#FFF8FB] to-[#FFF1F6] w-full max-w-md rounded-t-[2.5rem] sm:rounded-[2.5rem] max-h-[88vh] flex flex-col shadow-2xl border-2 border-[#FFD2E4] fade-in overflow-hidden">
             <div class="w-full flex justify-center pt-2.5 pb-0.5 sm:hidden bg-white">
                 <span class="w-10 h-1 rounded-full bg-candy-pink"></span>
             </div>
-            <div class="px-5 py-3.5 border-b-2 border-[#FFE5EF] flex items-center justify-between shrink-0 bg-white">
+            <div class="px-5 py-3.5 border-b-2 border-[#FFD2E4] flex items-center justify-between shrink-0 bg-white">
                 <div class="flex items-center gap-3 min-w-0">
-                    <img id="sheet-app-img" src="" onclick="openLightbox(this.src)" class="w-12 h-12 rounded-2xl object-contain bg-white border-2 border-[#FFE5EF] shadow-soft shrink-0 cursor-pointer">
+                    <img id="sheet-app-img" src="" onclick="openLightbox(this.src)" class="w-12 h-12 rounded-2xl object-contain bg-white border-2 border-[#FFD2E4] shadow-soft shrink-0 cursor-pointer">
                     <div class="min-w-0">
                         <h3 id="sheet-app-name" class="font-cute font-medium text-sm text-candy-text truncate"></h3>
                         <p id="sheet-app-desc" class="text-[11px] text-candy-muted truncate"></p>
                     </div>
                 </div>
-                <button onclick="closeModal('modal-select-app')" class="w-8 h-8 rounded-full bg-white border-2 border-[#FFE5EF] text-candy-muted flex items-center justify-center shadow-soft shrink-0">✕</button>
+                <button onclick="closeModal('modal-select-app')" class="w-8 h-8 rounded-full bg-white border-2 border-[#FFD2E4] text-candy-muted flex items-center justify-center shadow-soft shrink-0">✕</button>
             </div>
 
             <div class="p-4 sm:p-5 overflow-y-auto space-y-3 text-xs">
@@ -1175,18 +1171,18 @@
                         <span class="w-2 h-2 rounded-full bg-candy-pinkDark"></span>
                         <span>เลือกแพ็กเกจที่ต้องการสั่งซื้อ</span>
                     </label>
-                    <span id="sheet-package-count" class="text-[10px] font-medium text-candy-pinkDark bg-[#FFF7FA] px-2.5 py-0.5 rounded-full border border-[#FFE5EF]">0 ตัวเลือก</span>
+                    <span id="sheet-package-count" class="text-[10px] font-medium text-candy-pinkDark bg-[#FFF1F6] px-2.5 py-0.5 rounded-full border border-[#FFD2E4]">0 ตัวเลือก</span>
                 </div>
 
                 <div id="sheet-combined-options" class="space-y-2"></div>
             </div>
 
-            <div class="p-4 border-t-2 border-[#FFE5EF] bg-white shrink-0 space-y-2">
+            <div class="p-4 border-t-2 border-[#FFD2E4] bg-white shrink-0 space-y-2">
                 <div class="flex items-center justify-between px-2 text-[11px]">
                     <span class="text-candy-muted">รายการที่เลือก: <b id="sheet-app-summary" class="text-candy-text font-semibold"></b></span>
                     <span id="sheet-app-price" class="font-extrabold text-sm text-candy-pinkDark"></span>
                 </div>
-                <button onclick="proceedFromSheetToPayment()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF9AB8] to-[#FFB5CC] hover:opacity-95 text-white font-cute font-medium text-xs shadow-float flex items-center justify-center gap-2 transition-all active:scale-98 border-2 border-white">
+                <button onclick="proceedFromSheetToPayment()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] hover:opacity-95 text-white font-cute font-medium text-xs shadow-float flex items-center justify-center gap-2 transition-all active:scale-98 border-2 border-white">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
                     <span id="sheet-app-submit-label">ยืนยันสั่งซื้อ</span>
                 </button>
@@ -1196,15 +1192,15 @@
 
     <!-- App Order Payment Modal -->
     <div id="modal-order-app" class="fixed inset-0 z-50 hidden bg-black/30 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-gradient-to-b from-white via-[#FFFBFD] to-[#FFF7FA] w-full max-w-md rounded-t-[2.5rem] sm:rounded-[2.5rem] max-h-[92vh] flex flex-col shadow-2xl border-2 border-[#FFE5EF] fade-in overflow-hidden">
-            <div class="px-5 py-4 border-b-2 border-[#FFE5EF] flex items-center justify-between shrink-0 bg-white">
+        <div class="bg-gradient-to-b from-white via-[#FFF8FB] to-[#FFF1F6] w-full max-w-md rounded-t-[2.5rem] sm:rounded-[2.5rem] max-h-[92vh] flex flex-col shadow-2xl border-2 border-[#FFD2E4] fade-in overflow-hidden">
+            <div class="px-5 py-4 border-b-2 border-[#FFD2E4] flex items-center justify-between shrink-0 bg-white">
                 <div class="flex items-center gap-2">
-                    <button onclick="backFromPaymentToSheet()" class="w-8 h-8 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] border-2 border-[#FFE5EF] text-candy-pinkDark flex items-center justify-center text-xs shadow-soft transition-all active:scale-95" title="ย้อนกลับ">
+                    <button onclick="backFromPaymentToSheet()" class="w-8 h-8 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] border-2 border-[#FFD2E4] text-candy-pinkDark flex items-center justify-center text-xs shadow-soft transition-all active:scale-95" title="ย้อนกลับ">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
                     </button>
                     <h3 class="font-cute font-medium text-sm text-candy-text">ชำระเงิน (แอพพรีเมียม)</h3>
                 </div>
-                <button onclick="closeModal('modal-order-app')" class="w-8 h-8 rounded-full bg-white border-2 border-[#FFE5EF] text-candy-muted flex items-center justify-center shadow-soft">✕</button>
+                <button onclick="closeModal('modal-order-app')" class="w-8 h-8 rounded-full bg-white border-2 border-[#FFD2E4] text-candy-muted flex items-center justify-center shadow-soft">✕</button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-xs">
                 <div class="text-center pb-1">
@@ -1213,7 +1209,7 @@
                     </h1>
                 </div>
 
-                <div class="bg-white p-4 rounded-[2rem] border-2 border-[#FFE5EF] flex items-center justify-between shadow-soft">
+                <div class="bg-white p-4 rounded-[2rem] border-2 border-[#FFD2E4] flex items-center justify-between shadow-soft">
                     <div class="space-y-0.5 min-w-0 pr-2">
                         <span class="text-[10px] text-candy-muted uppercase tracking-wider">รายการที่เลือก</span>
                         <h4 id="order-app-name" class="font-semibold text-sm text-candy-text truncate"></h4>
@@ -1233,7 +1229,7 @@
                     <div id="modal-app-banks-list" class="space-y-2.5"></div>
                 </div>
 
-                <div class="bg-[#FFF7FA] border-2 border-[#FFE5EF] rounded-[1.75rem] p-3.5 space-y-2 shadow-soft">
+                <div class="bg-[#FFF1F6] border-2 border-[#FFD2E4] rounded-[1.75rem] p-3.5 space-y-2 shadow-soft">
                     <p class="font-cute font-medium text-xs text-candy-text flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-candy-pinkDark"></span>
                         <span>วิธีการสั่งซื้อแอพพรีเมียม</span>
@@ -1245,8 +1241,8 @@
                     </ol>
                 </div>
 
-                <div class="bg-white border-2 border-[#FFE5EF] rounded-[1.75rem] p-3 flex items-start gap-3 shadow-soft">
-                    <div class="bg-[#FFF7FA] p-1.5 rounded-full text-candy-pinkDark flex-shrink-0 border-2 border-[#FFE5EF]">
+                <div class="bg-white border-2 border-[#FFD2E4] rounded-[1.75rem] p-3 flex items-start gap-3 shadow-soft">
+                    <div class="bg-[#FFF1F6] p-1.5 rounded-full text-candy-pinkDark flex-shrink-0 border-2 border-[#FFD2E4]">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
                     </div>
                     <div class="text-[11px] leading-relaxed text-candy-text font-medium">
@@ -1256,9 +1252,9 @@
                 </div>
             </div>
 
-            <div class="p-4 border-t-2 border-[#FFE5EF] bg-white shrink-0 flex gap-2">
-                <button onclick="backFromPaymentToSheet()" class="px-5 py-3 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-text font-medium text-xs border-2 border-[#FFE5EF] shadow-soft">ย้อนกลับ</button>
-                <button onclick="copyAppOrderSummary()" class="flex-1 py-3.5 rounded-full bg-gradient-to-r from-[#FF9AB8] to-[#FFB5CC] hover:opacity-95 text-white font-medium text-xs shadow-float flex items-center justify-center gap-2 transition-all active:scale-98 border-2 border-white">
+            <div class="p-4 border-t-2 border-[#FFD2E4] bg-white shrink-0 flex gap-2">
+                <button onclick="backFromPaymentToSheet()" class="px-5 py-3 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-text font-medium text-xs border-2 border-[#FFD2E4] shadow-soft">ย้อนกลับ</button>
+                <button onclick="copyAppOrderSummary()" class="flex-1 py-3.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] hover:opacity-95 text-white font-medium text-xs shadow-float flex items-center justify-center gap-2 transition-all active:scale-98 border-2 border-white">
                     <span>คัดลอกข้อมูลสั่งซื้อพร้อมโน๊ตสลิป</span>
                 </button>
             </div>
@@ -1268,30 +1264,30 @@
     <!-- Image Lightbox Modal -->
     <div id="modal-lightbox" onclick="closeModal('modal-lightbox')" class="fixed inset-0 z-[70] hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="relative max-w-lg w-full flex flex-col items-center" onclick="event.stopPropagation()">
-            <button onclick="closeModal('modal-lightbox')" class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white text-candy-text flex items-center justify-center text-base font-bold border-2 border-[#FFE5EF] shadow-lg transition-all hover:scale-105" title="ปิด">
+            <button onclick="closeModal('modal-lightbox')" class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white text-candy-text flex items-center justify-center text-base font-bold border-2 border-[#FFD2E4] shadow-lg transition-all hover:scale-105" title="ปิด">
                 ✕
             </button>
-            <img id="lightbox-img" src="" alt="Preview" class="w-full max-h-[82vh] object-contain rounded-[2rem] bg-white shadow-2xl border-2 border-[#FFE5EF]">
+            <img id="lightbox-img" src="" alt="Preview" class="w-full max-h-[82vh] object-contain rounded-[2rem] bg-white shadow-2xl border-2 border-[#FFD2E4]">
         </div>
     </div>
 
     <!-- ==================== ADMIN PANEL ==================== -->
     <div id="modal-admin" class="fixed inset-0 z-50 hidden bg-black/35 backdrop-blur-xs flex items-center justify-center p-0 sm:p-4">
-        <div class="bg-gradient-to-b from-white via-[#FFFBFD] to-[#FFF7FA] w-full max-w-2xl h-full sm:h-[92vh] sm:rounded-[2.5rem] flex flex-col shadow-2xl border-2 border-[#FFE5EF] overflow-hidden fade-in">
-            <div class="bg-white px-5 py-3.5 border-b-2 border-[#FFE5EF] flex items-center justify-between shrink-0">
+        <div class="bg-gradient-to-b from-white via-[#FFF8FB] to-[#FFF1F6] w-full max-w-2xl h-full sm:h-[92vh] sm:rounded-[2.5rem] flex flex-col shadow-2xl border-2 border-[#FFD2E4] overflow-hidden fade-in">
+            <div class="bg-white px-5 py-3.5 border-b-2 border-[#FFD2E4] flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2">
-                    <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-[#FF9AB8] to-[#FFE5EF] border border-white"></span>
+                    <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-[#FF7FA6] to-[#FFD2E4] border border-white"></span>
                     <h2 class="font-cute font-medium text-sm text-candy-text">ระบบหลังบ้าน icaresh (Admin Panel)</h2>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button id="admin-logout-btn" onclick="adminLogout()" class="hidden text-[11px] text-candy-pinkDark hover:bg-[#FFF7FA] px-3 py-1 rounded-full bg-white border-2 border-[#FFE5EF] shadow-2xs">ล็อกเอาท์</button>
-                    <button onclick="closeModal('modal-admin')" class="w-8 h-8 rounded-full bg-white border-2 border-[#FFE5EF] text-candy-muted flex items-center justify-center shadow-2xs">✕</button>
+                    <button id="admin-logout-btn" onclick="adminLogout()" class="hidden text-[11px] text-candy-pinkDark hover:bg-[#FFF1F6] px-3 py-1 rounded-full bg-white border-2 border-[#FFD2E4] shadow-2xs">ล็อกเอาท์</button>
+                    <button onclick="closeModal('modal-admin')" class="w-8 h-8 rounded-full bg-white border-2 border-[#FFD2E4] text-candy-muted flex items-center justify-center shadow-2xs">✕</button>
                 </div>
             </div>
 
             <!-- Admin Login -->
             <div id="admin-login-screen" class="flex-1 flex flex-col items-center justify-center p-6 text-center space-y-4">
-                <div class="w-16 h-16 rounded-full bg-[#FFF7FA] border-2 border-[#FFE5EF] flex items-center justify-center text-candy-pinkDark shadow-soft">
+                <div class="w-16 h-16 rounded-full bg-[#FFF1F6] border-2 border-[#FFD2E4] flex items-center justify-center text-candy-pinkDark shadow-soft">
                     <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 </div>
                 <div>
@@ -1300,20 +1296,20 @@
                 </div>
                 <div class="w-full max-w-xs space-y-3">
                     <input type="password" id="admin-password-input" placeholder="กรอกรหัสผ่าน..." onkeydown="if(event.key==='Enter') verifyAdminLogin()" class="w-full text-center tracking-widest px-4 py-3 rounded-full candy-input text-sm">
-                    <button onclick="verifyAdminLogin()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF9AB8] to-[#FFB5CC] text-white font-medium text-xs shadow-float transition-all border-2 border-white">เข้าสู่ระบบ</button>
+                    <button onclick="verifyAdminLogin()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] text-white font-medium text-xs shadow-float transition-all border-2 border-white">เข้าสู่ระบบ</button>
                 </div>
             </div>
 
             <!-- Admin Dashboard -->
             <div id="admin-dashboard-screen" class="hidden flex-1 flex flex-col overflow-hidden">
-                <div class="bg-white px-3 py-2.5 border-b-2 border-[#FFE5EF] flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+                <div class="bg-white px-3 py-2.5 border-b-2 border-[#FFD2E4] flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
                     <button onclick="switchAdminTab('store')" id="atab-store" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-candy-pinkDark text-white border-2 border-white shadow-2xs">ข้อมูลร้าน</button>
-                    <button onclick="switchAdminTab('apps')" id="atab-apps" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFE5EF] shadow-2xs">แอพพรีเมียม</button>
-                    <button onclick="switchAdminTab('movies')" id="atab-movies" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFE5EF] shadow-2xs">แนะนำหนัง</button>
-                    <button onclick="switchAdminTab('bank')" id="atab-bank" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFE5EF] shadow-2xs">บัญชีโอน & QR</button>
-                    <button onclick="switchAdminTab('ids')" id="atab-ids" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFE5EF] shadow-2xs">ไอดีเกม</button>
-                    <button onclick="switchAdminTab('reviews')" id="atab-reviews" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFE5EF] shadow-2xs">รูปรีวิว</button>
-                    <button onclick="switchAdminTab('showcase')" id="atab-showcase" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFE5EF] shadow-2xs">สินค้าอื่น</button>
+                    <button onclick="switchAdminTab('apps')" id="atab-apps" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFD2E4] shadow-2xs">แอพพรีเมียม</button>
+                    <button onclick="switchAdminTab('movies')" id="atab-movies" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFD2E4] shadow-2xs">แนะนำหนัง</button>
+                    <button onclick="switchAdminTab('bank')" id="atab-bank" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFD2E4] shadow-2xs">บัญชีโอน & QR</button>
+                    <button onclick="switchAdminTab('ids')" id="atab-ids" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFD2E4] shadow-2xs">ไอดีเกม</button>
+                    <button onclick="switchAdminTab('reviews')" id="atab-reviews" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFD2E4] shadow-2xs">รูปรีวิว</button>
+                    <button onclick="switchAdminTab('showcase')" id="atab-showcase" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFD2E4] shadow-2xs">สินค้าอื่น</button>
                 </div>
 
                 <div class="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
@@ -1323,7 +1319,7 @@
                         <div class="cute-card p-4 space-y-3 rounded-[2rem]">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h4 class="font-cute font-medium text-sm text-candy-text">สถานะร้าน & Pop-up ต้อนรับ</h4>
-                                <button type="button" onclick="closeModal('modal-admin')" class="px-3 py-1 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-pinkDark font-medium text-[11px] border border-[#FFE5EF] shadow-2xs">
+                                <button type="button" onclick="closeModal('modal-admin')" class="px-3 py-1 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark font-medium text-[11px] border border-[#FFD2E4] shadow-2xs">
                                     ดูพรีวิวหน้าร้านสด
                                 </button>
                             </div>
@@ -1348,11 +1344,11 @@
                         </div>
 
                         <div class="cute-card p-4 space-y-3 rounded-[2rem]">
-                            <h4 class="font-cute font-medium text-sm text-candy-text">ตั้งค่าเพลงพื้นหลังร้าน & กฎไอดีเกม</h4>
-                            <div class="p-3 rounded-[1.5rem] bg-[#FFF7FA] border-2 border-[#FFE5EF] space-y-2.5">
+                            <h4 class="font-cute font-medium text-sm text-candy-text">ตั้งค่าเพลงพื้นหลังร้าน & กฎไอดีเกม / แอพพรี</h4>
+                            <div class="p-3 rounded-[1.5rem] bg-[#FFF1F6] border-2 border-[#FFD2E4] space-y-2.5">
                                 <div class="flex items-center justify-between">
                                     <p id="adm-music-form-title" class="font-cute text-xs font-medium text-candy-pinkDark">เพิ่มเพลงใหม่เข้าเพลย์ลิสต์ร้าน</p>
-                                    <button type="button" id="adm-music-cancel-btn" onclick="resetAdminMusicForm()" class="hidden text-[11px] bg-white text-candy-pinkDark px-3 py-0.5 rounded-full border border-[#FFE5EF] shadow-2xs">ยกเลิกแก้ไข</button>
+                                    <button type="button" id="adm-music-cancel-btn" onclick="resetAdminMusicForm()" class="hidden text-[11px] bg-white text-candy-pinkDark px-3 py-0.5 rounded-full border border-[#FFD2E4] shadow-2xs">ยกเลิกแก้ไข</button>
                                 </div>
                                 <input type="hidden" id="adm-music-edit-index" value="-1">
                                 <div>
@@ -1363,24 +1359,28 @@
                                     <label class="block text-candy-muted mb-1">ลิงก์เพลง (.mp3 / YouTube / Google Drive) หรือเลือกไฟล์จากเครื่อง</label>
                                     <div class="flex flex-col sm:flex-row gap-2">
                                         <input type="text" id="adm-music-url" oninput="clearAdminMusicFileBadge()" placeholder="วางลิงก์ .mp3 / YouTube / Google Drive หรือเลือกไฟล์" class="flex-1 px-4 py-2.5 rounded-full candy-input">
-                                        <label class="px-4 py-2.5 rounded-full bg-white hover:bg-[#FFE5EF] text-candy-pinkDark font-medium cursor-pointer border-2 border-[#FFE5EF] shadow-soft text-center shrink-0">
+                                        <label class="px-4 py-2.5 rounded-full bg-white hover:bg-[#FFD2E4] text-candy-pinkDark font-medium cursor-pointer border-2 border-[#FFD2E4] shadow-soft text-center shrink-0">
                                             <span>เลือกไฟล์เพลง</span>
                                             <input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" onchange="handleAudioFileUpload(this)" class="hidden">
                                         </label>
                                     </div>
-                                    <div id="adm-music-file-badge" class="hidden mt-1.5 px-3 py-1 rounded-full bg-[#FFF7FA] text-candy-pinkDark text-[11px] font-medium inline-flex items-center gap-1.5 border border-[#FFE5EF]">
+                                    <div id="adm-music-file-badge" class="hidden mt-1.5 px-3 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark text-[11px] font-medium inline-flex items-center gap-1.5 border border-[#FFD2E4]">
                                         <span id="adm-music-file-badge-text">✓ อัปโหลดไฟล์เพลงจากเครื่องแล้ว</span>
                                     </div>
                                 </div>
-                                <button type="button" id="adm-music-save-btn" onclick="saveAdminPlaylistTrack()" class="w-full py-2.5 rounded-full bg-gradient-to-r from-[#FF9AB8] to-[#FFB5CC] text-white font-medium text-xs border-2 border-white shadow-pinkGlow">+ เพิ่มเพลงนี้เข้าเพลย์ลิสต์</button>
+                                <button type="button" id="adm-music-save-btn" onclick="saveAdminPlaylistTrack()" class="w-full py-2.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] text-white font-medium text-xs border-2 border-white shadow-pinkGlow">+ เพิ่มเพลงนี้เข้าเพลย์ลิสต์</button>
                             </div>
                             <div class="space-y-1.5">
                                 <label class="block text-candy-muted">รายการเพลงของร้าน</label>
                                 <div id="adm-playlist-list" class="space-y-1.5"></div>
                             </div>
-                            <div class="pt-2 border-t-2 border-[#FFE5EF]">
+                            <div class="pt-2 border-t-2 border-[#FFD2E4]">
                                 <label class="block text-candy-muted mb-1">กฎการซื้อ-ผ่อนไอดีเกม</label>
                                 <textarea id="adm-id-rules" rows="3" placeholder="ระบุกฎการซื้อขาย / ผ่อนไอดีเกม..." class="w-full px-4 py-2.5 rounded-[1.5rem] candy-input"></textarea>
+                            </div>
+                            <div class="pt-2 border-t-2 border-[#FFD2E4]">
+                                <label class="block text-candy-muted mb-1">กฎการใช้งานแอพพรีเมียม (แสดงด้านบนหน้าแอพพรี)</label>
+                                <textarea id="adm-app-rules" rows="3" placeholder="ระบุกฎการใช้งานแอพพรีเมียม..." class="w-full px-4 py-2.5 rounded-[1.5rem] candy-input"></textarea>
                             </div>
                         </div>
 
@@ -1391,7 +1391,7 @@
                                 <label class="block text-candy-muted mb-1">รูปหน้าปก (URL หรืออัลบั้ม)</label>
                                 <div class="flex flex-col sm:flex-row gap-2">
                                     <input type="text" id="adm-store-banner" placeholder="วางลิงก์รูปหน้าปก..." class="flex-1 px-4 py-2.5 rounded-full candy-input">
-                                    <label class="px-4 py-2.5 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-text font-medium cursor-pointer border-2 border-[#FFE5EF] shadow-soft text-center shrink-0">
+                                    <label class="px-4 py-2.5 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-text font-medium cursor-pointer border-2 border-[#FFD2E4] shadow-soft text-center shrink-0">
                                         <span>เลือกรูปจากอัลบั้ม</span>
                                         <input type="file" accept="image/*" onchange="handleAlbumUpload(this, 'adm-store-banner')" class="hidden">
                                     </label>
@@ -1401,7 +1401,7 @@
                                 <label class="block text-candy-muted mb-1">รูปโปรไฟล์ (URL หรืออัลบั้ม)</label>
                                 <div class="flex flex-col sm:flex-row gap-2">
                                     <input type="text" id="adm-store-avatar" placeholder="วางลิงก์รูปโปรไฟล์..." class="flex-1 px-4 py-2.5 rounded-full candy-input">
-                                    <label class="px-4 py-2.5 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-text font-medium cursor-pointer border-2 border-[#FFE5EF] shadow-soft text-center shrink-0">
+                                    <label class="px-4 py-2.5 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-text font-medium cursor-pointer border-2 border-[#FFD2E4] shadow-soft text-center shrink-0">
                                         <span>เลือกรูปจากอัลบั้ม</span>
                                         <input type="file" accept="image/*" onchange="handleAlbumUpload(this, 'adm-store-avatar')" class="hidden">
                                     </label>
@@ -1410,14 +1410,14 @@
                             <div><label class="block text-candy-muted mb-1">ข้อความเด่นใต้โปรไฟล์</label><textarea id="adm-store-highlight" rows="2" class="w-full px-4 py-2.5 rounded-[1.5rem] candy-input"></textarea></div>
                             <div><label class="block text-candy-muted mb-1">ข้อความเตือนหน้าเว็บ</label><textarea id="adm-store-notice" rows="2" class="w-full px-4 py-2.5 rounded-[1.5rem] candy-input"></textarea></div>
                             
-                            <div class="pt-2 border-t-2 border-[#FFE5EF] space-y-2">
+                            <div class="pt-2 border-t-2 border-[#FFD2E4] space-y-2">
                                 <p class="font-semibold text-candy-text">ปุ่มลิงก์ใต้โปรไฟล์ 3 ปุ่ม</p>
                                 <div class="grid grid-cols-3 gap-2"><input type="text" id="adm-btn1-label" placeholder="ติดต่อด่วน" class="px-3 py-2 rounded-full candy-input"><input type="text" id="adm-btn1-url" placeholder="ลิงก์..." class="col-span-2 px-3.5 py-2 rounded-full candy-input"></div>
                                 <div class="grid grid-cols-3 gap-2"><input type="text" id="adm-btn2-label" placeholder="review 𓈒ไอดี" class="px-3 py-2 rounded-full candy-input"><input type="text" id="adm-btn2-url" placeholder="ลิงก์..." class="col-span-2 px-3.5 py-2 rounded-full candy-input"></div>
                                 <div class="grid grid-cols-3 gap-2"><input type="text" id="adm-btn3-label" placeholder="review 𓈒 แอพ" class="px-3 py-2 rounded-full candy-input"><input type="text" id="adm-btn3-url" placeholder="ลิงก์..." class="col-span-2 px-3.5 py-2 rounded-full candy-input"></div>
                             </div>
-                            <div class="pt-2 border-t-2 border-[#FFE5EF] space-y-2.5">
-                                <div class="p-3.5 rounded-[1.5rem] bg-[#FFF7FA] border-2 border-[#FFE5EF] space-y-2.5">
+                            <div class="pt-2 border-t-2 border-[#FFD2E4] space-y-2.5">
+                                <div class="p-3.5 rounded-[1.5rem] bg-[#FFF1F6] border-2 border-[#FFD2E4] space-y-2.5">
                                     <p class="font-cute text-xs font-medium text-candy-pinkDark">ตั้งค่าน้องมาสคอต & ลิงก์ LINE</p>
                                     <div>
                                         <label class="block text-[11px] text-candy-muted mb-1">ข้อความกล่องคำพูดมาสคอต (1 บรรทัด = 1 ข้อความสลับอัตโนมัติ | ใช้เครื่องหมาย | เพื่อแบ่งบรรทัดบน-ล่าง)</label>
@@ -1429,7 +1429,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <button onclick="saveStoreSettings()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF9AB8] to-[#FFB5CC] text-white font-medium shadow-float border-2 border-white">บันทึกข้อมูลทั้งหมด</button>
+                            <button onclick="saveStoreSettings()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] text-white font-medium shadow-float border-2 border-white">บันทึกข้อมูลทั้งหมด</button>
                         </div>
                     </div>
 
@@ -1438,7 +1438,7 @@
                         <div class="cute-card p-4 space-y-3.5 rounded-[2rem]">
                             <div class="flex items-center justify-between">
                                 <h4 id="adm-app-form-title" class="font-cute font-medium text-sm text-candy-text">เพิ่มแอพพรีเมียมใหม่</h4>
-                                <button type="button" id="adm-app-cancel-edit-btn" onclick="resetAppForm()" class="hidden text-[11px] bg-[#FFF7FA] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-[#FFE5EF]">ยกเลิกการแก้ไข</button>
+                                <button type="button" id="adm-app-cancel-edit-btn" onclick="resetAppForm()" class="hidden text-[11px] bg-[#FFF1F6] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-[#FFD2E4]">ยกเลิกการแก้ไข</button>
                             </div>
                             <input type="hidden" id="adm-app-edit-index" value="-1">
                             
@@ -1466,41 +1466,41 @@
                                 <label class="block text-candy-muted">รูปภาพแอพ (ใส่ URL หรือเลือกรูปจากอัลบั้ม)</label>
                                 <div class="flex flex-col sm:flex-row gap-2">
                                     <input type="text" id="adm-app-img" oninput="updateAppImgPreview()" placeholder="https://... หรือเลือกรูป" class="flex-1 px-4 py-2.5 rounded-full candy-input">
-                                    <label class="px-4 py-2.5 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-text font-medium cursor-pointer border-2 border-[#FFE5EF] shadow-soft text-center shrink-0">
+                                    <label class="px-4 py-2.5 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-text font-medium cursor-pointer border-2 border-[#FFD2E4] shadow-soft text-center shrink-0">
                                         <span>เลือกรูปจากอัลบั้ม</span>
                                         <input type="file" accept="image/*" onchange="handleAlbumUpload(this, 'adm-app-img', 'adm-app-img-preview')" class="hidden">
                                     </label>
                                 </div>
                                 <div class="flex items-center gap-2 pt-1">
-                                    <img id="adm-app-img-preview" src="https://placehold.co/100x100/FFF7FA/6D4355?text=PREVIEW" class="w-12 h-12 rounded-2xl object-contain bg-white border-2 border-[#FFE5EF] shadow-2xs">
+                                    <img id="adm-app-img-preview" src="https://placehold.co/100x100/FFF1F6/64394B?text=PREVIEW" class="w-12 h-12 rounded-2xl object-contain bg-white border-2 border-[#FFD2E4] shadow-2xs">
                                     <span class="text-[10px] text-candy-muted">ตัวอย่างรูปภาพแอพพรีเมียม</span>
                                 </div>
                             </div>
 
-                            <div class="space-y-2.5 pt-2 border-t-2 border-[#FFE5EF]">
+                            <div class="space-y-2.5 pt-2 border-t-2 border-[#FFD2E4]">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <label class="font-semibold text-candy-text">รายการแพ็กเกจราคา (1 แถว = 1 ปุ่มกดสั่งซื้อให้ลูกค้า)</label>
                                     <div class="flex flex-wrap items-center gap-1.5">
-                                        <button type="button" onclick="addQuickPresetPackage('ดูมือถือ', '1 วัน', '10')" class="px-2.5 py-1 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-pinkDark text-[10px] font-semibold border border-[#FFE5EF] shadow-2xs transition-all active:scale-95">+ ดูมือถือ 1 วัน 10 บ.</button>
-                                        <button type="button" onclick="addQuickPresetPackage('ดูมือถือ', '7 วัน', '45')" class="px-2.5 py-1 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-pinkDark text-[10px] font-semibold border border-[#FFE5EF] shadow-2xs transition-all active:scale-95">+ 7 วัน</button>
-                                        <button type="button" onclick="addQuickPresetPackage('ดูมือถือ', '30 วัน', '99')" class="px-2.5 py-1 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-pinkDark text-[10px] font-semibold border border-[#FFE5EF] shadow-2xs transition-all active:scale-95">+ 30 วัน</button>
+                                        <button type="button" onclick="addQuickPresetPackage('ดูมือถือ', '1 วัน', '10')" class="px-2.5 py-1 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark text-[10px] font-semibold border border-[#FFD2E4] shadow-2xs transition-all active:scale-95">+ ดูมือถือ 1 วัน 10 บ.</button>
+                                        <button type="button" onclick="addQuickPresetPackage('ดูมือถือ', '7 วัน', '45')" class="px-2.5 py-1 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark text-[10px] font-semibold border border-[#FFD2E4] shadow-2xs transition-all active:scale-95">+ 7 วัน</button>
+                                        <button type="button" onclick="addQuickPresetPackage('ดูมือถือ', '30 วัน', '99')" class="px-2.5 py-1 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark text-[10px] font-semibold border border-[#FFD2E4] shadow-2xs transition-all active:scale-95">+ 30 วัน</button>
                                     </div>
                                 </div>
 
                                 <div id="adm-app-packages-rows" class="space-y-2"></div>
 
-                                <button type="button" onclick="addSimplePackageRow()" class="w-full py-2.5 px-4 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-pinkDark font-cute font-medium text-xs border-2 border-[#FFE5EF] shadow-pinkGlow flex items-center justify-center gap-1.5 transition-all active:scale-98">
+                                <button type="button" onclick="addSimplePackageRow()" class="w-full py-2.5 px-4 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark font-cute font-medium text-xs border-2 border-[#FFD2E4] shadow-pinkGlow flex items-center justify-center gap-1.5 transition-all active:scale-98">
                                     <span>+ เพิ่มแพ็กเกจราคา</span>
                                 </button>
                             </div>
 
-                            <button onclick="savePremiumAppItem()" id="adm-app-save-btn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF9AB8] to-[#FFB5CC] text-white font-medium shadow-float border-2 border-white">บันทึกแอพพรีเมียม</button>
+                            <button onclick="savePremiumAppItem()" id="adm-app-save-btn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] text-white font-medium shadow-float border-2 border-white">บันทึกแอพพรีเมียม</button>
                         </div>
 
                         <div class="space-y-2">
                             <div class="flex items-center justify-between px-1">
                                 <h4 class="font-cute font-medium text-xs text-candy-muted">รายการแอพพรีเมียมทั้งหมด</h4>
-                                <button type="button" onclick="restoreSamplePremiumApps()" class="text-[11px] bg-white hover:bg-[#FFF7FA] text-candy-pinkDark font-medium px-3 py-1 rounded-full border-2 border-[#FFE5EF] shadow-2xs">+ โหลดชุดแอพพรีทั้งหมด (21 แอพ)</button>
+                                <button type="button" onclick="restoreSamplePremiumApps()" class="text-[11px] bg-white hover:bg-[#FFF1F6] text-candy-pinkDark font-medium px-3 py-1 rounded-full border-2 border-[#FFD2E4] shadow-2xs">+ โหลดชุดแอพพรีทั้งหมด (21 แอพ)</button>
                             </div>
                             <div id="adm-apps-list" class="space-y-2"></div>
                         </div>
@@ -1511,7 +1511,7 @@
                         <div class="cute-card p-4 space-y-3 rounded-[2rem]">
                             <div class="flex items-center justify-between">
                                 <h4 id="adm-movie-form-title" class="font-cute font-medium text-sm text-candy-text">เพิ่มรายการแนะนำหนัง / ซีรีส์</h4>
-                                <button type="button" id="adm-movie-cancel-btn" onclick="resetMovieForm()" class="hidden text-[11px] bg-[#FFF7FA] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-[#FFE5EF]">ยกเลิก</button>
+                                <button type="button" id="adm-movie-cancel-btn" onclick="resetMovieForm()" class="hidden text-[11px] bg-[#FFF1F6] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-[#FFD2E4]">ยกเลิก</button>
                             </div>
                             <input type="hidden" id="adm-movie-edit-index" value="-1">
                             <div>
@@ -1532,7 +1532,7 @@
                                 <label class="block text-candy-muted mb-1">คำอธิบายย่อ</label>
                                 <input type="text" id="adm-movie-desc" placeholder="เช่น ซีรีส์ไซไฟยอดฮิต" class="w-full px-4 py-2.5 rounded-full candy-input">
                             </div>
-                            <button onclick="saveMovieItem()" id="adm-movie-save-btn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF9AB8] to-[#FFB5CC] text-white font-medium shadow-pinkGlow border-2 border-white">บันทึกรายการหนัง</button>
+                            <button onclick="saveMovieItem()" id="adm-movie-save-btn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] text-white font-medium shadow-pinkGlow border-2 border-white">บันทึกรายการหนัง</button>
                         </div>
 
                         <div class="space-y-2">
@@ -1546,17 +1546,17 @@
                         <div class="cute-card p-4 space-y-3 rounded-[2rem]">
                             <div class="flex items-center justify-between">
                                 <h4 class="font-cute font-medium text-sm text-candy-text">รูปภาพ QR Code รับเงิน (1 ภาพ)</h4>
-                                <button type="button" onclick="clearQrCodeImage()" class="text-[11px] bg-[#FFF7FA] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-[#FFE5EF]">ลบรูป QR</button>
+                                <button type="button" onclick="clearQrCodeImage()" class="text-[11px] bg-[#FFF1F6] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-[#FFD2E4]">ลบรูป QR</button>
                             </div>
                             <div class="flex flex-col sm:flex-row gap-2">
                                 <input type="text" id="adm-qr-url" placeholder="วางลิงก์รูป QR Code หรือเลือกรูป..." class="flex-1 px-4 py-2.5 rounded-full candy-input">
-                                <label class="px-4 py-2.5 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-text font-medium cursor-pointer border-2 border-[#FFE5EF] shadow-soft text-center shrink-0">
+                                <label class="px-4 py-2.5 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-text font-medium cursor-pointer border-2 border-[#FFD2E4] shadow-soft text-center shrink-0">
                                     <span>เลือกรูปจากอัลบั้ม</span>
                                     <input type="file" accept="image/*" onchange="handleAlbumUpload(this, 'adm-qr-url', 'adm-qr-preview')" class="hidden">
                                 </label>
                             </div>
-                            <div class="flex items-center gap-3 bg-white p-3 rounded-2xl border-2 border-[#FFE5EF]">
-                                <img id="adm-qr-preview" src="" alt="QR Preview" class="w-16 h-16 rounded-xl object-contain bg-white border-2 border-[#FFE5EF] shadow-2xs" onerror="this.src='https://placehold.co/150x150/FFF7FA/FF9AB8?text=NO+QR'">
+                            <div class="flex items-center gap-3 bg-white p-3 rounded-2xl border-2 border-[#FFD2E4]">
+                                <img id="adm-qr-preview" src="" alt="QR Preview" class="w-16 h-16 rounded-xl object-contain bg-white border-2 border-[#FFD2E4] shadow-2xs" onerror="this.src='https://placehold.co/150x150/FFF1F6/FF7FA6?text=NO+QR'">
                                 <div class="flex-1 space-y-1">
                                     <p class="text-[11px] font-medium text-candy-text">แสดงในหน้าชำระเงินและหน้าต่างโอนแอพพรี</p>
                                     <button onclick="saveQrCodeImage()" class="px-4 py-1.5 rounded-full bg-candy-pinkDark text-white text-[11px] font-medium border-2 border-white shadow-2xs">บันทึกรูป QR Code</button>
@@ -1567,7 +1567,7 @@
                         <div class="cute-card p-4 space-y-3 rounded-[2rem]">
                             <div class="flex items-center justify-between">
                                 <h4 id="adm-bank-form-title" class="font-cute font-medium text-sm text-candy-text">เพิ่มเลขบัญชีธนาคาร</h4>
-                                <button type="button" id="adm-bank-cancel-btn" onclick="resetBankForm()" class="hidden text-[11px] bg-[#FFF7FA] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-[#FFE5EF]">ยกเลิก</button>
+                                <button type="button" id="adm-bank-cancel-btn" onclick="resetBankForm()" class="hidden text-[11px] bg-[#FFF1F6] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-[#FFD2E4]">ยกเลิก</button>
                             </div>
                             <input type="hidden" id="adm-bank-edit-index" value="-1">
                             <div>
@@ -1582,7 +1582,7 @@
                                 <label class="block text-candy-muted mb-1">เลขบัญชี / เบอร์วอลเล็ท</label>
                                 <input type="text" id="adm-bank-number" placeholder="เช่น 123-4-56789-0" class="w-full px-4 py-2.5 rounded-full candy-input">
                             </div>
-                            <button onclick="saveBankAccountItem()" id="adm-bank-save-btn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF9AB8] to-[#FFB5CC] text-white font-medium shadow-float border-2 border-white">บันทึกบัญชีธนาคาร</button>
+                            <button onclick="saveBankAccountItem()" id="adm-bank-save-btn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] text-white font-medium shadow-float border-2 border-white">บันทึกบัญชีธนาคาร</button>
                         </div>
 
                         <div class="space-y-2">
@@ -1596,7 +1596,7 @@
                         <div class="cute-card p-4 space-y-2.5 rounded-[2rem]">
                             <div class="flex items-center justify-between">
                                 <h4 id="adm-id-form-title" class="font-cute font-medium text-sm text-candy-text">เพิ่มไอดีเกม</h4>
-                                <button type="button" id="adm-id-cancel-btn" onclick="resetGameIdForm()" class="hidden text-[11px] bg-[#FFF7FA] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-[#FFE5EF]">ยกเลิกแก้ไข</button>
+                                <button type="button" id="adm-id-cancel-btn" onclick="resetGameIdForm()" class="hidden text-[11px] bg-[#FFF1F6] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-[#FFD2E4]">ยกเลิกแก้ไข</button>
                             </div>
                             <input type="hidden" id="adm-id-edit-index" value="-1">
                             <div class="grid grid-cols-3 gap-2">
@@ -1607,7 +1607,7 @@
                                 <label class="block text-candy-muted mb-1">รูปสินค้า (URL หรือเลือกรูปจากอัลบั้ม)</label>
                                 <div class="flex flex-col sm:flex-row gap-2">
                                     <input type="text" id="adm-id-img" placeholder="https://... หรือเลือกรูป" class="flex-1 px-4 py-2.5 rounded-full candy-input">
-                                    <label class="px-4 py-2.5 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-text font-medium cursor-pointer border-2 border-[#FFE5EF] shadow-soft text-center shrink-0">
+                                    <label class="px-4 py-2.5 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-text font-medium cursor-pointer border-2 border-[#FFD2E4] shadow-soft text-center shrink-0">
                                         <span>เลือกรูปจากอัลบั้ม</span>
                                         <input type="file" accept="image/*" onchange="handleAlbumUpload(this, 'adm-id-img')" class="hidden">
                                     </label>
@@ -1618,7 +1618,7 @@
                                 <div><label class="block text-candy-muted mb-1">ราคาดาวน์</label><input type="text" id="adm-id-down" class="w-full px-3.5 py-2.5 rounded-full candy-input"></div>
                             </div>
                             <div><label class="block text-candy-muted mb-1">สถานะ</label><select id="adm-id-status" class="w-full px-3.5 py-2.5 rounded-full candy-input"><option value="ว่าง">ว่าง</option><option value="ติดจอง">ติดจอง</option><option value="ขายแล้ว">ขายแล้ว</option></select></div>
-                            <button onclick="saveGameIdItem()" id="adm-id-save-btn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF9AB8] to-[#FFB5CC] text-white font-medium shadow-float border-2 border-white">บันทึกไอดีเกม</button>
+                            <button onclick="saveGameIdItem()" id="adm-id-save-btn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] text-white font-medium shadow-float border-2 border-white">บันทึกไอดีเกม</button>
                         </div>
                         <div id="adm-ids-list" class="space-y-2"></div>
                     </div>
@@ -1628,14 +1628,14 @@
                         <div class="cute-card p-4 space-y-3 rounded-[2rem]">
                             <div class="flex items-center justify-between">
                                 <h4 id="adm-review-form-title" class="font-cute font-medium text-sm text-candy-text">เพิ่มรูปรีวิว</h4>
-                                <button type="button" id="adm-review-cancel-btn" onclick="resetReviewForm()" class="hidden text-[11px] bg-[#FFF7FA] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-[#FFE5EF]">ยกเลิกแก้ไข</button>
+                                <button type="button" id="adm-review-cancel-btn" onclick="resetReviewForm()" class="hidden text-[11px] bg-[#FFF1F6] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-[#FFD2E4]">ยกเลิกแก้ไข</button>
                             </div>
                             <input type="hidden" id="adm-review-edit-index" value="-1">
                             <div class="flex flex-col sm:flex-row gap-2">
                                 <input type="text" id="adm-review-url" placeholder="วางลิงก์รูป https://..." class="flex-1 px-4 py-2.5 rounded-full candy-input">
                                 <button type="button" id="adm-review-save-btn" onclick="saveReviewUrl()" class="px-4 py-2.5 rounded-full bg-candy-pinkDark text-white font-medium shrink-0 border-2 border-white shadow-soft">เพิ่มลิงก์</button>
                             </div>
-                            <label class="w-full py-3 px-4 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-pinkDark font-medium cursor-pointer border-2 border-[#FFE5EF] shadow-soft flex items-center justify-center gap-2">
+                            <label class="w-full py-3 px-4 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark font-medium cursor-pointer border-2 border-[#FFD2E4] shadow-soft flex items-center justify-center gap-2">
                                 <span id="adm-review-album-label">เลือกรูปรีวิวจากอัลบั้ม (เลือกได้หลายรูปพร้อมกัน)</span>
                                 <input type="file" accept="image/*" multiple onchange="handleMultipleReviewsUpload(this)" class="hidden">
                             </label>
@@ -1651,7 +1651,7 @@
                         <div class="cute-card p-4 space-y-2.5 rounded-[2rem]">
                             <div class="flex items-center justify-between">
                                 <h4 id="adm-show-form-title" class="font-cute font-medium text-sm text-candy-text">เพิ่มสินค้าอื่น</h4>
-                                <button type="button" id="adm-show-cancel-btn" onclick="resetShowcaseForm()" class="hidden text-[11px] bg-[#FFF7FA] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-[#FFE5EF]">ยกเลิกแก้ไข</button>
+                                <button type="button" id="adm-show-cancel-btn" onclick="resetShowcaseForm()" class="hidden text-[11px] bg-[#FFF1F6] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-[#FFD2E4]">ยกเลิกแก้ไข</button>
                             </div>
                             <input type="hidden" id="adm-show-edit-index" value="-1">
                             <div><label class="block text-candy-muted mb-1">ชื่อหัวข้อโซน</label><input type="text" id="adm-show-sec-title" class="w-full px-4 py-2.5 rounded-full candy-input"></div>
@@ -1661,13 +1661,13 @@
                                 <label class="block text-candy-muted mb-1">รูปภาพ (URL หรือเลือกรูปจากอัลบั้ม)</label>
                                 <div class="flex flex-col sm:flex-row gap-2">
                                     <input type="text" id="adm-show-img" placeholder="https://... หรือเลือกรูป" class="flex-1 px-4 py-2.5 rounded-full candy-input">
-                                    <label class="px-4 py-2.5 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-text font-medium cursor-pointer border-2 border-[#FFE5EF] shadow-soft text-center shrink-0">
+                                    <label class="px-4 py-2.5 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-text font-medium cursor-pointer border-2 border-[#FFD2E4] shadow-soft text-center shrink-0">
                                         <span>เลือกรูปจากอัลบั้ม</span>
                                         <input type="file" accept="image/*" onchange="handleAlbumUpload(this, 'adm-show-img')" class="hidden">
                                     </label>
                                 </div>
                             </div>
-                            <button onclick="saveShowcaseItem()" id="adm-show-save-btn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF9AB8] to-[#FFB5CC] text-white font-medium shadow-float border-2 border-white">บันทึกรายการ</button>
+                            <button onclick="saveShowcaseItem()" id="adm-show-save-btn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] text-white font-medium shadow-float border-2 border-white">บันทึกรายการ</button>
                         </div>
                         <div id="adm-showcase-list" class="space-y-2"></div>
                     </div>
@@ -1685,9 +1685,9 @@
                 short_name: "icaresh",
                 start_url: ".",
                 display: "standalone",
-                background_color: "#FFFBFD",
-                theme_color: "#FFE5EF",
-                icons: [{ src: "https://placehold.co/192x192/FFE5EF/6D4355.png?text=IC", sizes: "192x192", type: "image/png" }]
+                background_color: "#FFF8FB",
+                theme_color: "#FFD2E4",
+                icons: [{ src: "https://placehold.co/192x192/FFD2E4/64394B.png?text=IC", sizes: "192x192", type: "image/png" }]
             };
             const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
             document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(blob));
@@ -1703,6 +1703,7 @@
                 highlightDesc: "รับซื้อ-ขายไอดีเกม และแอพพรีเมียมราคาประหยัด เช็คเครดิต icaresh มั่นใจก่อนซื้อ ปลอดภัย ยินดีผ่านกลาง",
                 notice: "ส่องหน้าร้าน icaresh เช็คเครดิตมั่นใจแล้ว เลือกซื้อสินค้า สั่งซื้อ ต้องทักหา icaresh เพื่อรับสินค้ากับ icaresh ส่วนตัวทั้งหมดนะคะ\nหากตอบช้ากดโทรตามได้เลยค่ะ",
                 idRules: "1. วางดาวน์ตามกำหนด แจ้งสลิปในแชท icaresh เพื่อรับข้อมูลเปลี่ยนรหัสทันที\n2. ผ่อนครบตามงวดรับไอดีถาวร ปลอดภัย 100%\n3. หากผิดนัดชำระเกินกำหนด ขออนุญาตยึดเงินดาวน์และนำไอดีลงขายใหม่โดยไม่คืนเงินทุกกรณี\n4. ซื้อสดเปลี่ยนรหัสและผูกเมล/เบอร์ใหม่ได้ทันทีหลังโอน",
+                appRules: "1. ห้ามเปลี่ยนรหัสผ่าน อีเมล หรือแก้ไขข้อมูลโปรไฟล์ของร้านเด็ดขาด\n2. ใช้งานตามจำนวนจอและอุปกรณ์ที่สั่งซื้อเท่านั้น (หากเข้าเกินจอระบบอาจตัดสิทธิ์ทันที)\n3. หากพบปัญหาเข้าใช้งานไม่ได้หรือเด้งหลุด แคปหน้าจอแจ้งแชทร้าน icaresh เพื่อเคลมฟรีตลอดอายุการใช้งาน\n4. โอนเงินแล้วส่งสลิปพร้อมโน๊ตแพ็กเกจในแชทเพื่อรับแอคเคาท์ทันที",
                 welcomeEnabled: true,
                 welcomeTitle: "ยินดีต้อนรับสู่ icaresh",
                 welcomeText: "hi hi หวัดดีค่ะ เว็บรวมสินค้า เช็คเครดิตก่อนซื้อ\nกดจิ้มเลือกซื้อได้เลย icaresh รวมมาให้แล้วงับ",
@@ -1725,7 +1726,7 @@
                 btn3Label: "review 𓈒 แอพ",
                 btn3Url: "https://instagram.com",
                 showcaseTitle: "สินค้าอื่น ๆ และผลงานของร้าน icaresh",
-                qrCodeImg: "https://placehold.co/320x320/FFFFFF/FF9AB8?text=ICARESH+QR",
+                qrCodeImg: "https://placehold.co/320x320/FFFFFF/FF7FA6?text=ICARESH+QR",
                 mascotLines: [
                     "いらっしゃいませ 🌸 | ยินดีต้อนรับสู่ร้าน icaresh งับ ♡",
                     "かわいくてあんしん ✧ | เช็คเครดิต icaresh ก่อนซื้อได้เลยน้า",
@@ -1777,7 +1778,7 @@
                 {
                     code: "#ID-01",
                     name: "ROV แรงค์คอน สกินแรร์ 52 ตัว",
-                    img: "https://placehold.co/400x400/FFF7FA/6D4355?text=ROV+ID-01",
+                    img: "https://placehold.co/400x400/FFF1F6/64394B?text=ROV+ID-01",
                     price: 1490,
                     downPrice: "ดาวน์ 450",
                     status: "ว่าง"
@@ -1785,7 +1786,7 @@
                 {
                     code: "#ID-02",
                     name: "ROV งบน้อย สกินสวย 28 ตัว",
-                    img: "https://placehold.co/400x400/FFE5EF/6D4355?text=ROV+ID-02",
+                    img: "https://placehold.co/400x400/FFD2E4/64394B?text=ROV+ID-02",
                     price: 590,
                     downPrice: "ดาวน์ 200",
                     status: "ว่าง"
@@ -1808,7 +1809,7 @@
                 {
                     name: "YouTube Premium",
                     category: "ดูหนัง-ซีรีส์",
-                    img: "https://placehold.co/400x400/FFF7FA/FF0000?text=YouTube",
+                    img: "https://placehold.co/400x400/FFF1F6/FF0000?text=YouTube",
                     desc: "ต่อยาวเมลเดิมไม่มีเปลี่ยน มีหลุดฟรีเคลมตลอด",
                     devices: ["ไม่ต่อ เมลลูกค้า", "ไม่ต่อ เมลร้าน", "แบบต่อ เมลลูกค้า", "แบบต่อ เมลร้าน"],
                     daysList: ["30 วัน"],
@@ -1894,7 +1895,7 @@
                 {
                     name: "WeTV",
                     category: "ดูหนัง-ซีรีส์",
-                    img: "https://placehold.co/400x400/FFF7FA/FF6A00?text=WeTV",
+                    img: "https://placehold.co/400x400/FFF1F6/FF6A00?text=WeTV",
                     desc: "ดูซีรีส์จีน อนิเมะพากย์ไทย/ซับไทย",
                     devices: ["หาร 4 จอชนค้าบ", "หาร 3 ไม่ชนคับ", "หาร 2 ไม่ชนคับ", "ยกแอคไม่หารค้าบ"],
                     daysList: ["7 วัน", "30 วัน"],
@@ -1946,7 +1947,7 @@
                 {
                     name: "Wink & Meitu",
                     category: "AI / ตัดต่อ-ทำงาน",
-                    img: "https://placehold.co/400x400/FFF7FA/EC4899?text=Wink+%26+Meitu",
+                    img: "https://placehold.co/400x400/FFF1F6/EC4899?text=Wink+%26+Meitu",
                     desc: "แต่งรูป รีทัชวิดีโอ คมชัด AI",
                     devices: ["แพ็กเกจมาตรฐาน"],
                     daysList: ["7 วัน", "15 วัน", "30 วัน"],
@@ -1957,7 +1958,7 @@
                 {
                     name: "แอพกีฬา (Mono Max / TrueVisions)",
                     category: "กีฬา",
-                    img: "https://placehold.co/400x400/FFF7FA/6D4355?text=SPORTS+PASS",
+                    img: "https://placehold.co/400x400/FFF1F6/64394B?text=SPORTS+PASS",
                     desc: "แนะนำซื้อจอส่วนตัว หารจออาจชนกันน้า",
                     devices: [
                         "Mono Max บอลลีค/สแตนดาด (หาร)",
@@ -1998,7 +1999,7 @@
                 {
                     name: "Youku (you ka)",
                     category: "ดูหนัง-ซีรีส์",
-                    img: "https://placehold.co/400x400/FFF7FA/00A8FF?text=YOUKU",
+                    img: "https://placehold.co/400x400/FFF1F6/00A8FF?text=YOUKU",
                     desc: "ดูซีรีส์จีนคมชัด ซับไทยครบ",
                     devices: ["หาร 4 จอชนค้าบ", "หาร 3 , 2 ไม่ชน", "ยกแอคไม่หารค้าบ"],
                     daysList: ["7 วัน", "30 วัน"],
@@ -2074,12 +2075,12 @@
                 {
                     title: "บริการรับผ่านกลางปลอดภัย",
                     desc: "เครดิต icaresh",
-                    img: "https://placehold.co/400x400/FFF7FA/6D4355?text=MIDDLEMAN"
+                    img: "https://placehold.co/400x400/FFF1F6/64394B?text=MIDDLEMAN"
                 }
             ],
             reviews: [
-                "https://placehold.co/400x400/FFF7FA/6D4355?text=REVIEW+01",
-                "https://placehold.co/400x400/FFE5EF/6D4355?text=REVIEW+02"
+                "https://placehold.co/400x400/FFF1F6/64394B?text=REVIEW+01",
+                "https://placehold.co/400x400/FFD2E4/64394B?text=REVIEW+02"
             ]
         };
 
@@ -2170,7 +2171,8 @@
                             ...DEFAULT_DATA.store,
                             ...(parsed.store || {}),
                             banner: (parsed.store && parsed.store.banner && parsed.store.banner.trim() !== "") ? parsed.store.banner : DEFAULT_DATA.store.banner,
-                            avatar: (parsed.store && parsed.store.avatar && parsed.store.avatar.trim() !== "") ? parsed.store.avatar : DEFAULT_DATA.store.avatar
+                            avatar: (parsed.store && parsed.store.avatar && parsed.store.avatar.trim() !== "") ? parsed.store.avatar : DEFAULT_DATA.store.avatar,
+                            appRules: (parsed.store && parsed.store.appRules && parsed.store.appRules.trim() !== "") ? parsed.store.appRules : DEFAULT_DATA.store.appRules
                         },
                         movies: parsed.movies || DEFAULT_DATA.movies,
                         banks: parsed.banks || DEFAULT_DATA.banks,
@@ -2658,9 +2660,9 @@
             if (btnEl) {
                 btnEl.title = playing ? "กำลังเล่นเพลง (กดเพื่อหยุด)" : "หยุดอยู่ (กดเพื่อเล่นเพลง)";
                 if (playing) {
-                    btnEl.classList.add("bg-[#FFF7FA]", "border-[#FF9AB8]");
+                    btnEl.classList.add("bg-[#FFF1F6]", "border-[#FF7FA6]");
                 } else {
-                    btnEl.classList.remove("bg-[#FFF7FA]", "border-[#FF9AB8]");
+                    btnEl.classList.remove("bg-[#FFF1F6]", "border-[#FF7FA6]");
                 }
             }
         }
@@ -3065,6 +3067,8 @@
             document.getElementById("home-store-name").innerText = s.name;
             document.getElementById("home-highlight-desc").innerText = s.highlightDesc || "";
             document.getElementById("home-notice").innerText = s.notice;
+            const appRulesEl = document.getElementById("apps-rules-content");
+            if (appRulesEl) appRulesEl.innerText = s.appRules || DEFAULT_DATA.store.appRules;
             updateSpeakerButtonUI(isPlayingMusic);
             const welcomeContactEl = document.getElementById("welcome-contact-link");
             if (welcomeContactEl) welcomeContactEl.href = s.btn1Url || "#";
@@ -3092,8 +3096,8 @@
         function createPolaroidReviewHtml(url, idx, isModalGrid = false) {
             const tiltDeg = (idx % 2 === 0) ? "-1.8deg" : "1.8deg";
             const tapeClass = (idx % 2 === 0) ? "washi-tape-green" : "washi-tape-pink";
-            const cloverFill = (idx % 2 === 0) ? "#FFE5EF" : "#FFF7FA";
-            const cloverStroke = "#FF9AB8";
+            const cloverFill = (idx % 2 === 0) ? "#FFD2E4" : "#FFF1F6";
+            const cloverStroke = "#FF7FA6";
             const sizeClass = isModalGrid ? "w-full" : "w-32 md:w-36 shrink-0 snap-start";
             const numLabel = String(idx + 1).padStart(2, "0");
 
@@ -3102,8 +3106,8 @@
                     <div class="${tapeClass} w-11 h-3.5 rounded-[3px] absolute -top-2 left-1/2 -translate-x-1/2 rotate-[-1.5deg] z-20 border border-white/80"></div>
                     <span class="polaroid-sparkle text-candy-pinkDark text-xs font-bold absolute top-0.5 right-1 z-20 drop-shadow">✦</span>
                     <span class="polaroid-sparkle text-candy-greenDark text-[11px] font-bold absolute bottom-1 left-1 z-20 drop-shadow">✧</span>
-                    <div class="aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-[#FFFBFD] to-[#FFF7FA] border border-[#FFE5EF] flex items-center justify-center relative">
-                        <img src="${url}" alt="Review ${numLabel}" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/300x300/FFF7FA/6D4355?text=Review'">
+                    <div class="aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-[#FFF8FB] to-[#FFF1F6] border border-[#FFD2E4] flex items-center justify-center relative">
+                        <img src="${url}" alt="Review ${numLabel}" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/300x300/FFF1F6/64394B?text=Review'">
                     </div>
                     <div class="pt-2 px-0.5 flex items-center justify-between gap-1">
                         <span class="font-cute text-[10px] font-medium text-candy-text truncate">icaresh #${numLabel}</span>
@@ -3130,14 +3134,14 @@
             if (!container) return;
             const movies = appData.movies || [];
             if (movies.length === 0) {
-                container.innerHTML = `<div class="p-6 text-center text-candy-muted bg-white rounded-[2rem] border-2 border-[#FFE5EF] shadow-soft">ยังไม่มีรายการหนังแนะนำในขณะนี้</div>`;
+                container.innerHTML = `<div class="p-6 text-center text-candy-muted bg-white rounded-[2rem] border-2 border-[#FFD2E4] shadow-soft">ยังไม่มีรายการหนังแนะนำในขณะนี้</div>`;
                 return;
             }
             container.innerHTML = movies.map(m => `
-                <a href="${m.url || '#'}" target="_blank" rel="noopener noreferrer" class="block p-4 rounded-[1.75rem] bg-white border-2 border-[#FFE5EF] shadow-soft hover:bg-[#FFF7FA] transition-all group">
+                <a href="${m.url || '#'}" target="_blank" rel="noopener noreferrer" class="block p-4 rounded-[1.75rem] bg-white border-2 border-[#FFD2E4] shadow-soft hover:bg-[#FFF1F6] transition-all group">
                     <div class="font-semibold text-candy-text flex items-center justify-between gap-2">
                         <span class="truncate group-hover:text-candy-pinkDark transition-colors">${m.title}</span>
-                        <span class="text-candy-pinkDark bg-[#FFF7FA] px-2.5 py-0.5 rounded-full text-[10px] font-medium border border-[#FFE5EF] shrink-0">
+                        <span class="text-candy-pinkDark bg-[#FFF1F6] px-2.5 py-0.5 rounded-full text-[10px] font-medium border border-[#FFD2E4] shrink-0">
                             ${m.platform ? `ดูใน ${m.platform} →` : 'เปิดลิงก์ →'}
                         </span>
                     </div>
@@ -3150,19 +3154,19 @@
             return `
                 <div class="cute-card overflow-hidden flex flex-col justify-between rounded-[2.25rem]">
                     <div>
-                        <div class="relative aspect-square bg-gradient-to-br from-[#FFF7FA] to-white border-b-2 border-[#FFE5EF] flex items-center justify-center overflow-hidden">
-                            <img src="${item.img}" onclick="openLightbox('${item.img}')" class="w-full h-full object-contain cursor-pointer" onerror="this.src='https://placehold.co/400x400/FFF7FA/6D4355?text=ID'">
+                        <div class="relative aspect-square bg-gradient-to-br from-[#FFF1F6] to-white border-b-2 border-[#FFD2E4] flex items-center justify-center overflow-hidden">
+                            <img src="${item.img}" onclick="openLightbox('${item.img}')" class="w-full h-full object-contain cursor-pointer" onerror="this.src='https://placehold.co/400x400/FFF1F6/64394B?text=ID'">
                             <span class="absolute top-2.5 left-2.5 text-[11px] font-bold px-3 py-1 rounded-full bg-candy-pinkDark text-white border-2 border-white shadow-soft">${item.code || '#ID'}</span>
-                            <span class="absolute top-2.5 right-2.5 text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-white text-candy-text border-2 border-[#FFE5EF] shadow-2xs">${item.status}</span>
+                            <span class="absolute top-2.5 right-2.5 text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-white text-candy-text border-2 border-[#FFD2E4] shadow-2xs">${item.status}</span>
                         </div>
                         <div class="p-3.5 pb-1"><p class="text-xs font-medium text-candy-text leading-snug line-clamp-2">${item.name}</p></div>
                     </div>
                     <div class="p-3.5 pt-1.5 space-y-2">
-                        <div class="bg-[#FFF7FA] p-2.5 rounded-2xl flex items-baseline justify-between text-xs border-2 border-[#FFE5EF] shadow-2xs">
+                        <div class="bg-[#FFF1F6] p-2.5 rounded-2xl flex items-baseline justify-between text-xs border-2 border-[#FFD2E4] shadow-2xs">
                             <span class="font-extrabold text-base text-candy-pinkDark">${item.price} ฿</span>
                             <span class="text-[11px] font-medium text-candy-muted">${item.downPrice}</span>
                         </div>
-                        <button onclick="openGameIdOrderModal(${originalIdx})" ${item.status === 'ขายแล้ว' ? 'disabled' : ''} class="w-full py-2.5 rounded-full text-xs font-medium border-2 border-white transition-all active:scale-98 ${item.status === 'ขายแล้ว' ? 'bg-gray-100 text-candy-muted' : 'bg-gradient-to-r from-[#FF9AB8] to-[#FFB5CC] text-white shadow-float'}">
+                        <button onclick="openGameIdOrderModal(${originalIdx})" ${item.status === 'ขายแล้ว' ? 'disabled' : ''} class="w-full py-2.5 rounded-full text-xs font-medium border-2 border-white transition-all active:scale-98 ${item.status === 'ขายแล้ว' ? 'bg-gray-100 text-candy-muted' : 'bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] text-white shadow-float'}">
                             ${item.status === 'ขายแล้ว' ? 'ขายแล้ว' : 'สอบถามสั่งซื้อ'}
                         </button>
                     </div>
@@ -3190,9 +3194,9 @@
             return `
                 <div class="cute-card overflow-hidden flex flex-col justify-between rounded-[2rem] transition-all group">
                     <div>
-                        <div onclick="openAppSelectSheet(${appIdx})" class="relative aspect-square bg-gradient-to-br from-[#FFF7FA] via-white to-[#FFF7FA] border-b-2 border-[#FFE5EF] flex items-center justify-center overflow-hidden cursor-pointer">
-                            <img src="${app.img}" class="w-full h-full object-contain group-hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/400x400/FFF7FA/6D4355?text=APP'">
-                            <span class="absolute top-2.5 left-2.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/95 text-candy-pinkDark border-2 border-[#FFE5EF] shadow-2xs">เริ่มต้น ${minPrice}.-</span>
+                        <div onclick="openAppSelectSheet(${appIdx})" class="relative aspect-square bg-gradient-to-br from-[#FFF1F6] via-white to-[#FFF1F6] border-b-2 border-[#FFD2E4] flex items-center justify-center overflow-hidden cursor-pointer">
+                            <img src="${app.img}" class="w-full h-full object-contain group-hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/400x400/FFF1F6/64394B?text=APP'">
+                            <span class="absolute top-2.5 left-2.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/95 text-candy-pinkDark border-2 border-[#FFD2E4] shadow-2xs">เริ่มต้น ${minPrice}.-</span>
                         </div>
                         <div class="p-3 pb-1.5 text-center">
                             <h3 class="text-xs font-semibold text-candy-text line-clamp-1">${app.name}</h3>
@@ -3200,7 +3204,7 @@
                         </div>
                     </div>
                     <div class="p-3 pt-1">
-                        <button type="button" onclick="openAppSelectSheet(${appIdx})" class="w-full py-2.5 px-3 rounded-full bg-gradient-to-r from-[#FF9AB8] to-[#FFB5CC] hover:opacity-95 text-white font-cute font-medium text-xs border-2 border-white shadow-float flex items-center justify-center gap-1.5 transition-all active:scale-95">
+                        <button type="button" onclick="openAppSelectSheet(${appIdx})" class="w-full py-2.5 px-3 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] hover:opacity-95 text-white font-cute font-medium text-xs border-2 border-white shadow-float flex items-center justify-center gap-1.5 transition-all active:scale-95">
                             <span>กดสั่งซื้อ</span>
                         </button>
                     </div>
@@ -3243,7 +3247,7 @@
                 const isActive = btn.getAttribute("data-cat") === cat;
                 btn.className = isActive
                     ? "app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-candy-pinkDark text-white border-2 border-white shadow-soft transition-all"
-                    : "app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text hover:bg-[#FFF7FA] border-2 border-[#FFE5EF] shadow-2xs transition-all";
+                    : "app-cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text hover:bg-[#FFF1F6] border-2 border-[#FFD2E4] shadow-2xs transition-all";
             });
             renderAppsSection();
         }
@@ -3317,16 +3321,16 @@
                             <div class="flex items-center gap-2 pt-1.5 pb-0.5 px-1">
                                 <span class="w-1.5 h-1.5 rounded-full bg-candy-pinkDark shrink-0"></span>
                                 <span class="font-cute text-[11px] font-semibold text-candy-pinkDark">${group.platform}</span>
-                                <span class="h-px flex-1 bg-[#FFE5EF]"></span>
+                                <span class="h-px flex-1 bg-[#FFD2E4]"></span>
                             </div>
                         ` : ''}
                         <div class="space-y-1.5">
                             ${group.items.map(({ opt, idx }) => {
                                 const isSelected = idx === activeIdx;
                                 return `
-                                    <button type="button" onclick="selectCombinedAppOption(${currentSheetAppIdx}, ${idx})" class="w-full px-4 py-3 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 text-left active:scale-[0.98] ${isSelected ? 'bg-gradient-to-r from-[#FF9AB8] to-[#FFB5CC] text-white border-white shadow-float' : 'bg-white hover:bg-[#FFF7FA] text-candy-text border-[#FFE5EF] shadow-2xs'}">
+                                    <button type="button" onclick="selectCombinedAppOption(${currentSheetAppIdx}, ${idx})" class="w-full px-4 py-3 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 text-left active:scale-[0.98] ${isSelected ? 'bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] text-white border-white shadow-float' : 'bg-white hover:bg-[#FFF1F6] text-candy-text border-[#FFD2E4] shadow-2xs'}">
                                         <span class="font-semibold text-xs leading-snug">${showGroupHeaders ? opt.days : `${opt.platform} ${opt.days}`}</span>
-                                        <span class="font-extrabold text-xs px-3 py-1 rounded-full shrink-0 ${isSelected ? 'bg-white/25 text-white' : 'bg-[#FFF7FA] text-candy-pinkDark'}">${opt.price}.-</span>
+                                        <span class="font-extrabold text-xs px-3 py-1 rounded-full shrink-0 ${isSelected ? 'bg-white/25 text-white' : 'bg-[#FFF1F6] text-candy-pinkDark'}">${opt.price}.-</span>
                                     </button>
                                 `;
                             }).join("")}
@@ -3362,9 +3366,9 @@
             }
             grid.innerHTML = items.map(item => `
                 <div class="cute-card overflow-hidden flex flex-col justify-between rounded-[2.25rem]">
-                    <div class="relative aspect-square bg-[#FFF7FA] border-b-2 border-[#FFE5EF] flex items-center justify-center overflow-hidden">
-                        <img src="${item.img}" onclick="openLightbox('${item.img}')" class="w-full h-full object-contain cursor-pointer" onerror="this.src='https://placehold.co/400x400/FFF7FA/6D4355?text=SHOWCASE'">
-                        ${item.desc ? `<span class="absolute top-2.5 right-2.5 text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-white text-candy-text border-2 border-[#FFE5EF] shadow-2xs">${item.desc}</span>` : ''}
+                    <div class="relative aspect-square bg-[#FFF1F6] border-b-2 border-[#FFD2E4] flex items-center justify-center overflow-hidden">
+                        <img src="${item.img}" onclick="openLightbox('${item.img}')" class="w-full h-full object-contain cursor-pointer" onerror="this.src='https://placehold.co/400x400/FFF1F6/64394B?text=SHOWCASE'">
+                        ${item.desc ? `<span class="absolute top-2.5 right-2.5 text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-white text-candy-text border-2 border-[#FFD2E4] shadow-2xs">${item.desc}</span>` : ''}
                     </div>
                     <div class="p-3 text-center"><h3 class="text-xs font-medium text-candy-text line-clamp-1">${item.title}</h3></div>
                 </div>
@@ -3374,14 +3378,14 @@
         function renderBankSection() {
             const qrUrl = appData.store.qrCodeImg || "";
             const qrHtml = qrUrl ? `
-                <div class="p-4 bg-white rounded-[2rem] border-2 border-[#FFE5EF] shadow-soft inline-flex flex-col items-center gap-2">
-                    <div class="w-44 h-44 rounded-2xl overflow-hidden bg-white border-2 border-[#FFE5EF] shadow-2xs flex items-center justify-center">
-                        <img src="${qrUrl}" alt="QR Code รับเงิน" onclick="openLightbox('${qrUrl}')" class="w-full h-full object-contain cursor-pointer" onerror="this.src='https://placehold.co/300x300/FFF7FA/FF9AB8?text=ICARESH+QR'">
+                <div class="p-4 bg-white rounded-[2rem] border-2 border-[#FFD2E4] shadow-soft inline-flex flex-col items-center gap-2">
+                    <div class="w-44 h-44 rounded-2xl overflow-hidden bg-white border-2 border-[#FFD2E4] shadow-2xs flex items-center justify-center">
+                        <img src="${qrUrl}" alt="QR Code รับเงิน" onclick="openLightbox('${qrUrl}')" class="w-full h-full object-contain cursor-pointer" onerror="this.src='https://placehold.co/300x300/FFF1F6/FF7FA6?text=ICARESH+QR'">
                     </div>
-                    <span class="text-[11px] font-medium text-candy-pinkDark bg-[#FFF7FA] px-3 py-0.5 rounded-full border border-[#FFE5EF]">แตะที่รูปเพื่อขยาย QR Code</span>
+                    <span class="text-[11px] font-medium text-candy-pinkDark bg-[#FFF1F6] px-3 py-0.5 rounded-full border border-[#FFD2E4]">แตะที่รูปเพื่อขยาย QR Code</span>
                 </div>
             ` : `
-                <div class="p-5 bg-white rounded-[2rem] border-2 border-[#FFE5EF] shadow-soft space-y-1.5 w-full">
+                <div class="p-5 bg-white rounded-[2rem] border-2 border-[#FFD2E4] shadow-soft space-y-1.5 w-full">
                     <p class="text-xs font-medium text-candy-text">ยังไม่ได้ตั้งค่ารูป QR Code</p>
                     <p class="text-[10px] text-candy-muted">สามารถเพิ่มรูป QR Code ได้ที่ระบบหลังบ้าน</p>
                 </div>
@@ -3399,18 +3403,18 @@
             const banksHtml = banks.map((b, idx) => {
                 const isEven = idx % 2 === 0;
                 const gradClass = isEven
-                    ? 'from-[#FFF7FA] via-white to-[#FFFBFD]'
-                    : 'from-[#FFE5EF]/45 via-white to-[#FFF7FA]';
+                    ? 'from-[#FFF1F6] via-white to-[#FFF8FB]'
+                    : 'from-[#FFD2E4]/45 via-white to-[#FFF1F6]';
                 const badgeColor = 'text-candy-pinkDark';
 
                 return `
-                    <div class="virtual-card relative bg-gradient-to-br ${gradClass} rounded-[1.85rem] p-4 shadow-soft overflow-hidden cursor-pointer border-2 border-[#FFE5EF]" onclick="copyStringToClipboard('${b.accountNumber}', 'คัดลอกเลขบัญชี ${b.bankTitle} แล้ว')">
+                    <div class="virtual-card relative bg-gradient-to-br ${gradClass} rounded-[1.85rem] p-4 shadow-soft overflow-hidden cursor-pointer border-2 border-[#FFD2E4]" onclick="copyStringToClipboard('${b.accountNumber}', 'คัดลอกเลขบัญชี ${b.bankTitle} แล้ว')">
                         <div class="relative z-10 flex flex-col gap-2.5">
                             <div class="flex justify-between items-center">
-                                <div class="bg-white/95 px-3.5 py-1 rounded-full border-2 border-[#FFE5EF] shadow-2xs">
+                                <div class="bg-white/95 px-3.5 py-1 rounded-full border-2 border-[#FFD2E4] shadow-2xs">
                                     <span class="${badgeColor} font-bold text-xs tracking-wide">${b.bankTitle}</span>
                                 </div>
-                                <span class="bg-white text-candy-text text-[11px] font-semibold px-3.5 py-1.5 rounded-full flex items-center gap-1 shadow-2xs border-2 border-[#FFE5EF] hover:bg-[#FFF7FA] transition-colors">
+                                <span class="bg-white text-candy-text text-[11px] font-semibold px-3.5 py-1.5 rounded-full flex items-center gap-1 shadow-2xs border-2 border-[#FFD2E4] hover:bg-[#FFF1F6] transition-colors">
                                     คัดลอก
                                 </span>
                             </div>
@@ -3535,6 +3539,7 @@
             document.getElementById("adm-music-title").value = "";
             document.getElementById("adm-music-url").value = "";
             document.getElementById("adm-id-rules").value = s.idRules || DEFAULT_DATA.store.idRules;
+            document.getElementById("adm-app-rules").value = s.appRules || DEFAULT_DATA.store.appRules;
             document.getElementById("adm-btn1-label").value = s.btn1Label || "ติดต่อด่วน";
             document.getElementById("adm-btn1-url").value = s.btn1Url || "";
             document.getElementById("adm-btn2-label").value = s.btn2Label || "review 𓈒ไอดี";
@@ -3543,7 +3548,7 @@
             document.getElementById("adm-btn3-url").value = s.btn3Url || "";
             document.getElementById("adm-show-sec-title").value = s.showcaseTitle || "";
             document.getElementById("adm-qr-url").value = s.qrCodeImg || "";
-            document.getElementById("adm-qr-preview").src = s.qrCodeImg || "https://placehold.co/150x150/FFF7FA/FF9AB8?text=NO+QR";
+            document.getElementById("adm-qr-preview").src = s.qrCodeImg || "https://placehold.co/150x150/FFF1F6/FF7FA6?text=NO+QR";
 
             const defaultMascotText = (DEFAULT_DATA.store.mascotLines || []).join("\n");
             document.getElementById("adm-mascot-lines").value = (Array.isArray(s.mascotLines) && s.mascotLines.length > 0)
@@ -3566,7 +3571,7 @@
                 const btn = document.getElementById(`atab-${t}`);
                 const panel = document.getElementById(`apanel-${t}`);
                 if (btn) {
-                    btn.className = `admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border-2 shadow-2xs ${t === tab ? 'bg-candy-pinkDark text-white border-white' : 'bg-white text-candy-text border-[#FFE5EF]'}`;
+                    btn.className = `admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border-2 shadow-2xs ${t === tab ? 'bg-candy-pinkDark text-white border-white' : 'bg-white text-candy-text border-[#FFD2E4]'}`;
                 }
                 if (panel) {
                     panel.classList.toggle("hidden", t !== tab);
@@ -3608,6 +3613,7 @@
                 appData.store.musicUrl = activeList[0].url;
             }
             appData.store.idRules = document.getElementById("adm-id-rules").value.trim();
+            appData.store.appRules = document.getElementById("adm-app-rules").value.trim();
             appData.store.btn1Label = document.getElementById("adm-btn1-label").value.trim();
             appData.store.btn1Url = document.getElementById("adm-btn1-url").value.trim();
             appData.store.btn2Label = document.getElementById("adm-btn2-label").value.trim();
@@ -3625,7 +3631,7 @@
 
         function updateAppImgPreview() {
             const url = document.getElementById("adm-app-img").value.trim();
-            document.getElementById("adm-app-img-preview").src = url || "https://placehold.co/100x100/FFF7FA/6D4355?text=PREVIEW";
+            document.getElementById("adm-app-img-preview").src = url || "https://placehold.co/100x100/FFF1F6/64394B?text=PREVIEW";
         }
 
         function captureSimplePackageInputs() {
@@ -3650,7 +3656,7 @@
             }
 
             container.innerHTML = adminSimplePackages.map((pkg, idx) => `
-                <div class="simple-pkg-row bg-gradient-to-r from-[#FFFBFD] via-white to-[#FFF7FA] p-2.5 sm:p-3 rounded-[1.5rem] border-2 border-[#FFE5EF] shadow-2xs flex flex-col sm:flex-row sm:items-center gap-2">
+                <div class="simple-pkg-row bg-gradient-to-r from-[#FFF8FB] via-white to-[#FFF1F6] p-2.5 sm:p-3 rounded-[1.5rem] border-2 border-[#FFD2E4] shadow-2xs flex flex-col sm:flex-row sm:items-center gap-2">
                     <div class="flex-1 min-w-0">
                         <label class="block sm:hidden text-[10px] text-candy-muted mb-0.5 px-1">รูปแบบ / อุปกรณ์</label>
                         <input type="text" value="${(pkg.platform || '').replace(/"/g, '&quot;')}" oninput="captureSimplePackageInputs()" placeholder="เช่น ดูมือถือ, เข้าทีวี, จอส่วนตัว" class="pkg-platform-input w-full px-3.5 py-2 rounded-full candy-input text-xs text-candy-text">
@@ -3664,7 +3670,7 @@
                             <label class="block sm:hidden text-[10px] text-candy-muted mb-0.5 px-1">ราคา (บาท)</label>
                             <input type="number" min="0" value="${(pkg.price || '').replace(/"/g, '&quot;')}" oninput="captureSimplePackageInputs()" placeholder="บาท" class="pkg-price-input w-full px-3 py-2 rounded-full candy-input text-xs font-bold text-candy-pinkDark text-right">
                         </div>
-                        <button type="button" onclick="removeSimplePackageRow(${idx})" title="ลบแถวแพ็กเกจ" class="w-8 h-8 rounded-full bg-[#FFF7FA] hover:bg-[#FFE5EF] text-candy-pinkDark font-bold text-xs border border-[#FFE5EF] shadow-2xs flex items-center justify-center shrink-0 mt-3.5 sm:mt-0 transition-all active:scale-90">
+                        <button type="button" onclick="removeSimplePackageRow(${idx})" title="ลบแถวแพ็กเกจ" class="w-8 h-8 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark font-bold text-xs border border-[#FFD2E4] shadow-2xs flex items-center justify-center shrink-0 mt-3.5 sm:mt-0 transition-all active:scale-90">
                             ✕
                         </button>
                     </div>
@@ -3709,7 +3715,7 @@
             document.getElementById("adm-app-desc").value = "";
             document.getElementById("adm-app-category").value = "ดูหนัง-ซีรีส์";
             document.getElementById("adm-app-img").value = "";
-            document.getElementById("adm-app-img-preview").src = "https://placehold.co/100x100/FFF7FA/6D4355?text=PREVIEW";
+            document.getElementById("adm-app-img-preview").src = "https://placehold.co/100x100/FFF1F6/64394B?text=PREVIEW";
             adminSimplePackages = [
                 { platform: "ดูมือถือ", days: "1 วัน", price: "10" },
                 { platform: "ดูมือถือ", days: "7 วัน", price: "45" },
@@ -3748,7 +3754,7 @@
             const name = document.getElementById("adm-app-name").value.trim();
             const desc = document.getElementById("adm-app-desc").value.trim() || "ใช้งานต่อเนื่อง คุ้มสุดๆ";
             const category = document.getElementById("adm-app-category").value || "ดูหนัง-ซีรีส์";
-            const img = document.getElementById("adm-app-img").value.trim() || "https://placehold.co/400x400/FFF7FA/6D4355?text=APP";
+            const img = document.getElementById("adm-app-img").value.trim() || "https://placehold.co/400x400/FFF1F6/64394B?text=APP";
 
             if (!name) {
                 showToast("กรุณากรอกชื่อแอพพรีเมียมก่อนนะงับ");
@@ -3880,14 +3886,14 @@
         function saveQrCodeImage() {
             const url = document.getElementById("adm-qr-url").value.trim();
             appData.store.qrCodeImg = url;
-            document.getElementById("adm-qr-preview").src = url || "https://placehold.co/150x150/FFF7FA/FF9AB8?text=NO+QR";
+            document.getElementById("adm-qr-preview").src = url || "https://placehold.co/150x150/FFF1F6/FF7FA6?text=NO+QR";
             saveAppData();
             showToast("บันทึกรูป QR Code เรียบร้อย");
         }
 
         function clearQrCodeImage() {
             document.getElementById("adm-qr-url").value = "";
-            document.getElementById("adm-qr-preview").src = "https://placehold.co/150x150/FFF7FA/FF9AB8?text=NO+QR";
+            document.getElementById("adm-qr-preview").src = "https://placehold.co/150x150/FFF1F6/FF7FA6?text=NO+QR";
             appData.store.qrCodeImg = "";
             saveAppData();
             showToast("ลบรูป QR Code แล้ว");
@@ -4030,7 +4036,7 @@
             const item = {
                 code: document.getElementById("adm-id-code").value.trim() || "#ID",
                 name: document.getElementById("adm-id-name").value.trim(),
-                img: document.getElementById("adm-id-img").value.trim() || "https://placehold.co/400x400/FFF7FA/6D4355?text=ID",
+                img: document.getElementById("adm-id-img").value.trim() || "https://placehold.co/400x400/FFF1F6/64394B?text=ID",
                 price: parseFloat(document.getElementById("adm-id-price").value) || 0,
                 downPrice: document.getElementById("adm-id-down").value.trim() || "-",
                 status: document.getElementById("adm-id-status").value
@@ -4080,7 +4086,7 @@
             appData.store.showcaseTitle = document.getElementById("adm-show-sec-title").value.trim() || "สินค้าอื่น ๆ และผลงานของร้าน icaresh";
             const title = document.getElementById("adm-show-title").value.trim();
             const desc = document.getElementById("adm-show-desc").value.trim();
-            const img = document.getElementById("adm-show-img").value.trim() || "https://placehold.co/400x400/FFF7FA/6D4355?text=SHOWCASE";
+            const img = document.getElementById("adm-show-img").value.trim() || "https://placehold.co/400x400/FFF1F6/64394B?text=SHOWCASE";
             if (!appData.showcaseItems) appData.showcaseItems = [];
             if (!title) {
                 saveAppData();
@@ -4111,17 +4117,17 @@
                 playlistListEl.innerHTML = tracks.map((t, i) => {
                     const isThisPlaying = isPlayingMusic && currentTrackIndex === i;
                     return `
-                        <div class="bg-white p-2.5 px-3 rounded-[1.35rem] flex flex-wrap items-center justify-between gap-2 border-2 border-[#FFE5EF] shadow-2xs">
+                        <div class="bg-white p-2.5 px-3 rounded-[1.35rem] flex flex-wrap items-center justify-between gap-2 border-2 border-[#FFD2E4] shadow-2xs">
                             <div class="min-w-0 flex items-center gap-1.5 flex-1">
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${i === 0 ? 'bg-candy-pinkDark text-white' : 'bg-[#FFF7FA] text-candy-pinkDark'}">${i === 0 ? 'เพลงหลัก' : `#${i + 1}`}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${i === 0 ? 'bg-candy-pinkDark text-white' : 'bg-[#FFF1F6] text-candy-pinkDark'}">${i === 0 ? 'เพลงหลัก' : `#${i + 1}`}</span>
                                 <p class="text-xs font-medium text-candy-text truncate">${t.title}</p>
-                                <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-[#FFFBFD] text-candy-muted shrink-0 border border-[#FFE5EF]">${(t.url || '').startsWith('idb://') ? 'ไฟล์เครื่อง' : ((t.url || '').startsWith('builtin://') ? 'ในตัว' : (extractYouTubeVideoId(t.url) ? 'YouTube' : 'ลิงก์'))}</span>
+                                <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-[#FFF8FB] text-candy-muted shrink-0 border border-[#FFD2E4]">${(t.url || '').startsWith('idb://') ? 'ไฟล์เครื่อง' : ((t.url || '').startsWith('builtin://') ? 'ในตัว' : (extractYouTubeVideoId(t.url) ? 'YouTube' : 'ลิงก์'))}</span>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
-                                <button type="button" onclick="previewAdminPlaylistTrack(${i})" class="px-2.5 py-1 rounded-full ${isThisPlaying ? 'bg-candy-pinkDark text-white' : 'bg-[#FFF7FA] text-candy-text'} text-[10px] font-medium border border-[#FFE5EF]">${isThisPlaying ? '❚❚ หยุด' : '▶ ฟัง'}</button>
-                                <button type="button" onclick="editAdminPlaylistTrack(${i})" class="px-2.5 py-1 rounded-full bg-[#FFF7FA] text-candy-pinkDark text-[10px] font-medium border border-[#FFE5EF]">แก้ไข</button>
-                                ${i !== 0 ? `<button type="button" onclick="setAdminDefaultTrack(${i})" class="px-2.5 py-1 rounded-full bg-[#FFF7FA] text-candy-text text-[10px] font-medium border border-[#FFE5EF]">ตั้งเป็นเพลงแรก</button>` : ''}
-                                <button type="button" onclick="deleteAdminPlaylistTrack(${i})" class="px-2.5 py-1 rounded-full bg-[#FFF7FA] text-candy-pinkDark text-[10px] font-medium border border-[#FFE5EF]">ลบ</button>
+                                <button type="button" onclick="previewAdminPlaylistTrack(${i})" class="px-2.5 py-1 rounded-full ${isThisPlaying ? 'bg-candy-pinkDark text-white' : 'bg-[#FFF1F6] text-candy-text'} text-[10px] font-medium border border-[#FFD2E4]">${isThisPlaying ? '❚❚ หยุด' : '▶ ฟัง'}</button>
+                                <button type="button" onclick="editAdminPlaylistTrack(${i})" class="px-2.5 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark text-[10px] font-medium border border-[#FFD2E4]">แก้ไข</button>
+                                ${i !== 0 ? `<button type="button" onclick="setAdminDefaultTrack(${i})" class="px-2.5 py-1 rounded-full bg-[#FFF1F6] text-candy-text text-[10px] font-medium border border-[#FFD2E4]">ตั้งเป็นเพลงแรก</button>` : ''}
+                                <button type="button" onclick="deleteAdminPlaylistTrack(${i})" class="px-2.5 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark text-[10px] font-medium border border-[#FFD2E4]">ลบ</button>
                             </div>
                         </div>
                     `;
@@ -4136,15 +4142,15 @@
                     return `
                         <div class="cute-card p-3 flex items-center justify-between gap-2 rounded-[1.75rem]">
                             <div class="flex items-center gap-2.5 min-w-0">
-                                <img src="${app.img}" class="w-10 h-10 rounded-xl object-contain bg-white border border-[#FFE5EF] shrink-0">
+                                <img src="${app.img}" class="w-10 h-10 rounded-xl object-contain bg-white border border-[#FFD2E4] shrink-0">
                                 <div class="min-w-0">
                                     <p class="font-semibold text-candy-text truncate">${app.name} <span class="text-[10px] font-normal text-candy-pinkDark">[${app.category}]</span></p>
                                     <p class="text-[10px] text-candy-muted truncate">${optCount} ตัวเลือกแพ็กเกจ (${(app.devices || []).join(', ')})</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <button onclick="editPremiumAppItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF7FA] text-candy-pinkDark font-medium border-2 border-[#FFE5EF]">แก้ไข</button>
-                                <button onclick="deletePremiumAppItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF7FA] text-candy-pinkDark font-medium border-2 border-[#FFE5EF]">ลบ</button>
+                                <button onclick="editPremiumAppItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark font-medium border-2 border-[#FFD2E4]">แก้ไข</button>
+                                <button onclick="deletePremiumAppItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark font-medium border-2 border-[#FFD2E4]">ลบ</button>
                             </div>
                         </div>
                     `;
@@ -4160,8 +4166,8 @@
                             <p class="text-[10px] text-candy-muted truncate">${m.url}</p>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button onclick="editMovieItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF7FA] text-candy-pinkDark font-medium border-2 border-[#FFE5EF]">แก้ไข</button>
-                            <button onclick="deleteMovieItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF7FA] text-candy-pinkDark font-medium border-2 border-[#FFE5EF]">ลบ</button>
+                            <button onclick="editMovieItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark font-medium border-2 border-[#FFD2E4]">แก้ไข</button>
+                            <button onclick="deleteMovieItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark font-medium border-2 border-[#FFD2E4]">ลบ</button>
                         </div>
                     </div>
                 `).join("");
@@ -4176,8 +4182,8 @@
                             <p class="text-[11px] text-candy-pinkDark font-bold">${b.accountNumber}</p>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button onclick="editBankAccountItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF7FA] text-candy-pinkDark font-medium border-2 border-[#FFE5EF]">แก้ไข</button>
-                            <button onclick="deleteBankAccountItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF7FA] text-candy-pinkDark font-medium border-2 border-[#FFE5EF]">ลบ</button>
+                            <button onclick="editBankAccountItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark font-medium border-2 border-[#FFD2E4]">แก้ไข</button>
+                            <button onclick="deleteBankAccountItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark font-medium border-2 border-[#FFD2E4]">ลบ</button>
                         </div>
                     </div>
                 `).join("");
@@ -4192,8 +4198,8 @@
                             <p class="text-[10px] text-candy-muted">${item.price} ฿ • ${item.downPrice} • [${item.status}]</p>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button onclick="editGameIdItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF7FA] text-candy-pinkDark font-medium border-2 border-[#FFE5EF]">แก้ไข</button>
-                            <button onclick="deleteGameIdItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF7FA] text-candy-pinkDark font-medium border-2 border-[#FFE5EF]">ลบ</button>
+                            <button onclick="editGameIdItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark font-medium border-2 border-[#FFD2E4]">แก้ไข</button>
+                            <button onclick="deleteGameIdItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark font-medium border-2 border-[#FFD2E4]">ลบ</button>
                         </div>
                     </div>
                 `).join("");
@@ -4208,8 +4214,8 @@
                             ${item.desc ? `<p class="text-[10px] text-candy-muted truncate">${item.desc}</p>` : ''}
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button onclick="editShowcaseItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF7FA] text-candy-pinkDark font-medium border-2 border-[#FFE5EF]">แก้ไข</button>
-                            <button onclick="deleteShowcaseItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF7FA] text-candy-pinkDark font-medium border-2 border-[#FFE5EF]">ลบ</button>
+                            <button onclick="editShowcaseItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark font-medium border-2 border-[#FFD2E4]">แก้ไข</button>
+                            <button onclick="deleteShowcaseItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark font-medium border-2 border-[#FFD2E4]">ลบ</button>
                         </div>
                     </div>
                 `).join("");
@@ -4218,10 +4224,10 @@
             const reviewsListEl = document.getElementById("adm-reviews-list");
             if (reviewsListEl) {
                 reviewsListEl.innerHTML = appData.reviews.map((url, i) => `
-                    <div class="relative aspect-square rounded-[1.75rem] overflow-hidden border-2 border-[#FFE5EF] bg-white flex items-center justify-center shadow-2xs group">
+                    <div class="relative aspect-square rounded-[1.75rem] overflow-hidden border-2 border-[#FFD2E4] bg-white flex items-center justify-center shadow-2xs group">
                         <img src="${url}" class="w-full h-full object-contain">
                         <div class="absolute top-1.5 right-1.5 flex items-center gap-1">
-                            <button onclick="editReviewItem(${i})" class="bg-[#FFF7FA] text-candy-pinkDark font-medium rounded-full px-2.5 py-0.5 text-[10px] border border-[#FFE5EF] shadow-2xs">แก้ไข</button>
+                            <button onclick="editReviewItem(${i})" class="bg-[#FFF1F6] text-candy-pinkDark font-medium rounded-full px-2.5 py-0.5 text-[10px] border border-[#FFD2E4] shadow-2xs">แก้ไข</button>
                             <button onclick="deleteReviewItem(${i})" class="bg-candy-pinkDark text-white rounded-full px-2.5 py-0.5 text-[10px] border border-white shadow-2xs">ลบ</button>
                         </div>
                     </div>
