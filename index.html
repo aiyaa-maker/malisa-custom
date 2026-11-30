@@ -56,17 +56,11 @@
         function getFourLeafCloverSvg(fill = '#A9DF8B', stroke = '#78B159', className = 'w-full h-full') {
             return `
                 <svg viewBox="0 0 64 64" class="${className}" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Stem -->
                     <path d="M32 34 C32 45, 35 53, 41 59" stroke="${stroke}" stroke-width="3.2" stroke-linecap="round"/>
-                    <!-- Top-Left Heart Leaf -->
                     <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 C32 24, 32 28, 32 32 Z" fill="${fill}" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
-                    <!-- Top-Right Heart Leaf -->
                     <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 C40 32, 36 32, 32 32 Z" fill="${fill}" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
-                    <!-- Bottom-Right Heart Leaf -->
                     <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 C32 40, 32 36, 32 32 Z" fill="${fill}" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
-                    <!-- Bottom-Left Heart Leaf -->
                     <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 C24 32, 28 32, 32 32 Z" fill="${fill}" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
-                    <!-- Center Highlight -->
                     <circle cx="32" cy="32" r="3" fill="#FFF2F6" stroke="#FFFFFF" stroke-width="1"/>
                 </svg>
             `;
@@ -146,7 +140,6 @@
             }
         }
 
-        /* Floating 4-Leaf Clover Leaves */
         function spawnCloverLeaf() {
             const layer = document.getElementById('kawaii-clover-layer');
             if (!layer || document.hidden) return;
@@ -283,7 +276,6 @@
             position: relative;
         }
 
-        /* Minimalist Pastel Polka Dot Background Pattern (Background Only, Light & Easy to Read) */
         body::before {
             content: "";
             position: fixed;
@@ -301,7 +293,6 @@
             opacity: 0.32;
         }
 
-        /* Clean White Surface for Section Cards (No Distracting Dots Behind Text) */
         .polka-accent-bg {
             background-color: rgba(255, 255, 255, 0.96);
         }
@@ -314,7 +305,6 @@
             background: linear-gradient(120deg, #EDF8E6 0%, #FFFFFF 55%, #FFF2F6 100%);
         }
 
-        /* Avatar Frame Overlay Styling (Fits Avatar Proportionally) */
         .avatar-frame-wrapper {
             position: relative;
             display: inline-flex;
@@ -373,12 +363,6 @@
             60% { transform: scale(0.96) translateY(0); }
         }
         .heart-bounce { animation: heartBounce 1s infinite ease-in-out; }
-
-        @keyframes vinylSpin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        .vinyl-spinning { animation: vinylSpin 5s linear infinite; }
 
         .virtual-card {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -489,7 +473,6 @@
         .speech-pop {
             animation: bubblePop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
         }
-
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -497,7 +480,6 @@
     <!-- ==================== LOADER ==================== -->
     <div id="page-loader" class="fixed inset-0 z-[200] bg-gradient-to-br from-white via-[#F3FAEE] to-[#FFF2F6] flex flex-col items-center justify-center gap-3 transition-opacity duration-300">
         <div class="w-16 h-16 rounded-full bg-white border-2 border-white flex items-center justify-center shadow-soft heart-bounce p-2.5">
-            <!-- 4-Leaf Clover Loader Icon -->
             <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
                 <path d="M32 34 C32 45, 35 53, 41 59" stroke="#78B159" stroke-width="3.5" stroke-linecap="round"/>
                 <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 C32 24, 32 28, 32 32 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="1.5"/>
@@ -555,20 +537,17 @@
 
     <!-- Audio Player -->
     <audio id="store-audio-player" preload="auto" onended="handleTrackEnded()"></audio>
-    <!-- Hidden YouTube Background Audio Container -->
     <div id="yt-audio-wrapper" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;" aria-hidden="true">
         <div id="yt-audio-player"></div>
     </div>
 
-    <!-- Fixed Top-Left Cute Speaker Button (Mute / Unmute Only) -->
+    <!-- Fixed Top-Left Cute Speaker Button -->
     <button onclick="toggleStoreMusic()" id="floating-music-btn" class="fixed top-4 left-4 z-40 w-12 h-12 rounded-full bg-[#FFFDFB] hover:bg-[#FFF8FA] border-[1.5px] border-[#F8D7E8] shadow-[0_6px_18px_rgba(200,177,163,0.24)] flex items-center justify-center transition-all active:scale-90 hover:scale-105 select-none" title="เปิด/ปิดเสียงเพลง">
-        <!-- Muted / Paused Icon (Speaker + X) -->
         <svg id="audio-icon-muted" class="w-6 h-6 text-[#C8B1A3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <line x1="21" y1="9.5" x2="16" y2="14.5"></line>
             <line x1="16" y1="9.5" x2="21" y2="14.5"></line>
         </svg>
-        <!-- Playing Icon (Speaker + Sound Waves) -->
         <svg id="audio-icon-playing" class="w-6 h-6 text-[#C8B1A3] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -601,16 +580,13 @@
                     </div>
                     
                     <div class="px-5 md:px-8 pb-6 -mt-14 md:-mt-16 relative z-10 flex flex-col items-center text-center">
-                        <!-- Avatar with Custom Frame & NO Checkmark -->
                         <div class="avatar-frame-wrapper w-24 h-24 md:w-28 md:h-28 mb-2">
                             <div class="w-full h-full rounded-full p-1 bg-white shadow-soft overflow-hidden">
                                 <img id="home-avatar" src="https://i.postimg.cc/RhbMCMrL/image.png" alt="Profile" class="w-full h-full rounded-full object-cover cursor-pointer" onclick="openLightbox(this.src)" onerror="this.src='https://placehold.co/200x200/C8E8B3/3D4C3E?text=ICARESH'">
                             </div>
-                            <!-- Profile Frame Overlay -->
-                            <img id="home-avatar-frame" src="https://i.postimg.cc/94KTsRHW/image.png" alt="Profile Frame" class="avatar-frame-overlay" onerror="this.onerror=null; this.src='https://postimg.cc/94KTsRHW';">
+                            <img id="home-avatar-frame" src="https://i.postimg.cc/94KTsRHW/image.png" alt="Profile Frame" class="avatar-frame-overlay" onerror="this.style.display='none'">
                         </div>
                         
-                        <!-- Store Name with 4-Leaf Clover Badges -->
                         <div class="flex flex-wrap items-center justify-center gap-2 mt-2 bg-white px-4 py-1 rounded-full border border-white shadow-2xs">
                             <svg viewBox="0 0 64 64" class="w-4 h-4 shrink-0" fill="none">
                                 <path d="M32 34 C32 45, 35 53, 41 59" stroke="#78B159" stroke-width="3.5" stroke-linecap="round"/>
@@ -655,7 +631,6 @@
                 <div class="bg-white rounded-[2rem] p-4 border-2 border-white shadow-soft">
                     <div class="flex items-start gap-3">
                         <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#EDF8E6] to-[#FFF2F6] text-candy-greenDark flex items-center justify-center shrink-0 mt-0.5 shadow-xs border-2 border-white p-1.5">
-                            <!-- 4-Leaf Clover Notice Icon -->
                             <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
                                 <path d="M32 34 C32 45, 35 53, 41 59" stroke="#78B159" stroke-width="3.5" stroke-linecap="round"/>
                                 <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 C32 24, 32 28, 32 32 Z" fill="#A9DF8B"/>
@@ -760,7 +735,6 @@
                     <p class="text-candy-muted leading-relaxed">วางดาวน์ตามกำหนด แจ้งสลิปในแชทเพื่อรับข้อมูลเปลี่ยนรหัสทันที ผ่อนครบรับไอดีถาวร ปลอดภัย 100%</p>
                 </div>
 
-                <!-- Game ID Filters with Price Range -->
                 <div class="cute-card p-4 space-y-3 mb-4 rounded-[2rem]">
                     <div class="relative">
                         <svg class="w-4 h-4 text-candy-muted absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -931,16 +905,13 @@
 
     <!-- ==================== KAWAII CHIBI MASCOT WIDGET ==================== -->
     <div id="kawaii-mascot-widget" class="fixed bottom-24 right-3 sm:right-6 z-30 flex flex-col items-end gap-1.5 select-none">
-        <!-- Manga Speech Bubble -->
         <div id="mascot-speech-bubble" onclick="interactWithMascot(event)" class="speech-pop cursor-pointer max-w-[185px] bg-white/95 backdrop-blur-md border-2 border-white rounded-[1.35rem] rounded-br-sm px-3 py-2 shadow-pinkGlow relative group transition-transform hover:scale-102">
             <button onclick="toggleMascotMinimize(event)" class="absolute -top-2 -left-2 w-5 h-5 rounded-full bg-[#FFF2F6] hover:bg-[#FADCE6] text-candy-pinkDark text-[10px] font-bold border border-white shadow-2xs flex items-center justify-center opacity-85 hover:opacity-100" title="ซ่อนน้องมาสคอต">✕</button>
             <p id="mascot-speech-text" class="font-cute text-[11px] leading-snug text-candy-text text-center">いらっしゃいませ 🍀<br><span class="text-[10px] text-candy-pinkDark">ยินดีต้อนรับสู่ร้าน icaresh งับ ♡</span></p>
         </div>
 
-        <!-- Chibi Kawaii Bunny-Cat Mascot SVG with 4-Leaf Clover Pin -->
         <div id="mascot-avatar-btn" onclick="interactWithMascot(event)" class="mascot-idle cursor-pointer relative w-16 h-16 sm:w-[70px] sm:h-[70px] flex items-center justify-center drop-shadow-md active:scale-90 transition-transform" title="จิ้มน้องมาสคอตเพื่อทัก LINE icaresh ได้เลยงับ!">
             <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
-                <!-- Soft Pastel Aura -->
                 <circle cx="60" cy="68" r="44" fill="url(#mascotAura)" opacity="0.7"/>
                 <defs>
                     <radialGradient id="mascotAura" cx="50%" cy="50%" r="50%">
@@ -949,13 +920,10 @@
                         <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
                     </radialGradient>
                 </defs>
-                <!-- Left Bunny Ear -->
                 <path d="M40 46 C31 16, 46 10, 52 40 Z" fill="#FFFFFF" stroke="#E57A9B" stroke-width="2.6" stroke-linejoin="round"/>
                 <path d="M42 42 C37 22, 45 19, 49 39 Z" fill="#FADCE6"/>
-                <!-- Right Bunny Ear -->
                 <path d="M80 46 C89 16, 74 10, 68 40 Z" fill="#FFFFFF" stroke="#E57A9B" stroke-width="2.6" stroke-linejoin="round"/>
                 <path d="M78 42 C83 22, 75 19, 71 39 Z" fill="#FADCE6"/>
-                <!-- Cute 4-Leaf Clover Pin on Left Ear -->
                 <g transform="translate(26, 26) scale(0.32)">
                     <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="3"/>
                     <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="3"/>
@@ -963,27 +931,21 @@
                     <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="3"/>
                     <circle cx="32" cy="32" r="4" fill="#FADCE6"/>
                 </g>
-                <!-- Chibi Round Face -->
                 <ellipse cx="60" cy="68" rx="34" ry="29" fill="#FFFFFF" stroke="#E57A9B" stroke-width="2.6"/>
-                <!-- Rosy Kawaii Cheeks -->
                 <ellipse cx="41" cy="73" rx="6.5" ry="3.8" fill="#FADCE6" opacity="0.9"/>
                 <ellipse cx="79" cy="73" rx="6.5" ry="3.8" fill="#FADCE6" opacity="0.9"/>
-                <!-- Cheek Blush Lines -->
                 <line x1="38" y1="73" x2="40" y2="71" stroke="#E57A9B" stroke-width="1.4" stroke-linecap="round"/>
                 <line x1="42" y1="73" x2="44" y2="71" stroke="#E57A9B" stroke-width="1.4" stroke-linecap="round"/>
                 <line x1="76" y1="73" x2="78" y2="71" stroke="#E57A9B" stroke-width="1.4" stroke-linecap="round"/>
                 <line x1="80" y1="73" x2="82" y2="71" stroke="#E57A9B" stroke-width="1.4" stroke-linecap="round"/>
-                <!-- Sparkling Kawaii Eyes -->
                 <circle cx="47" cy="64" r="5" fill="#3D4C3E"/>
                 <circle cx="45.5" cy="62" r="2" fill="#FFFFFF"/>
                 <circle cx="48.5" cy="65.5" r="1" fill="#FFFFFF"/>
                 <circle cx="73" cy="64" r="5" fill="#3D4C3E"/>
                 <circle cx="71.5" cy="62" r="2" fill="#FFFFFF"/>
                 <circle cx="74.5" cy="65.5" r="1" fill="#FFFFFF"/>
-                <!-- Cute Cat/Bunny W Mouth & Nose -->
                 <ellipse cx="60" cy="68.5" rx="2.4" ry="1.6" fill="#E57A9B"/>
                 <path d="M54 72 Q57 76 60 72 Q63 76 66 72" fill="none" stroke="#3D4C3E" stroke-width="2" stroke-linecap="round"/>
-                <!-- Little Paws Holding a Pastel 4-Leaf Clover -->
                 <g transform="translate(46, 73) scale(0.44)">
                     <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="2.5"/>
                     <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="2.5"/>
@@ -993,14 +955,12 @@
                 </g>
                 <ellipse cx="47" cy="86" rx="6.5" ry="5" fill="#FFFFFF" stroke="#E57A9B" stroke-width="2"/>
                 <ellipse cx="73" cy="86" rx="6.5" ry="5" fill="#FFFFFF" stroke="#E57A9B" stroke-width="2"/>
-                <!-- Mini Floating Sparkles -->
                 <text x="88" y="45" font-size="12" fill="#78B159">✦</text>
                 <text x="18" y="55" font-size="11" fill="#E57A9B">✧</text>
             </svg>
         </div>
     </div>
 
-    <!-- Minimized Mascot Restore Pill -->
     <button id="kawaii-mascot-restore" onclick="toggleMascotMinimize(event)" class="hidden fixed bottom-24 right-3 sm:right-6 z-30 w-11 h-11 rounded-full bg-white/95 border-2 border-white shadow-pinkGlow flex items-center justify-center text-base hover:scale-105 active:scale-95 transition-transform" title="เรียกน้องมาสคอตกลับมา">
         🍀
     </button>
@@ -1076,16 +1036,17 @@
         </div>
     </div>
 
-    <!-- App Package Select Bottom Sheet -->
+    <!-- ==================== UNIFIED 1-BUTTON-PER-PACKAGE SELECT SHEET ==================== -->
     <div id="modal-select-app" onclick="closeModal('modal-select-app')" class="fixed inset-0 z-50 hidden bg-black/30 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div onclick="event.stopPropagation()" class="bg-gradient-to-b from-white via-[#F9FDF7] to-[#FFF5F8] w-full max-w-md rounded-t-[2.5rem] sm:rounded-[2.5rem] max-h-[88vh] flex flex-col shadow-2xl border-2 border-white fade-in overflow-hidden">
             <!-- Drag handle bar for mobile -->
             <div class="w-full flex justify-center pt-2.5 pb-0.5 sm:hidden bg-white/90">
                 <span class="w-10 h-1 rounded-full bg-candy-pink/80"></span>
             </div>
+            <!-- Header -->
             <div class="px-5 py-3.5 border-b-2 border-white flex items-center justify-between shrink-0 bg-white/90">
                 <div class="flex items-center gap-3 min-w-0">
-                    <img id="sheet-app-img" src="" onclick="openLightbox(this.src)" class="w-11 h-11 rounded-2xl object-contain bg-white border-2 border-white shadow-soft shrink-0 cursor-pointer">
+                    <img id="sheet-app-img" src="" onclick="openLightbox(this.src)" class="w-12 h-12 rounded-2xl object-contain bg-white border-2 border-white shadow-soft shrink-0 cursor-pointer">
                     <div class="min-w-0">
                         <h3 id="sheet-app-name" class="font-cute font-medium text-sm text-candy-text truncate"></h3>
                         <p id="sheet-app-desc" class="text-[11px] text-candy-muted truncate"></p>
@@ -1094,43 +1055,40 @@
                 <button onclick="closeModal('modal-select-app')" class="w-8 h-8 rounded-full bg-white border-2 border-white text-candy-muted flex items-center justify-center shadow-soft shrink-0">✕</button>
             </div>
 
-            <div class="p-5 overflow-y-auto space-y-4 text-xs">
-                <div class="space-y-2">
-                    <label class="block text-[11px] font-semibold text-candy-text px-1">1. เลือกรูปแบบ / อุปกรณ์ที่ใช้งาน</label>
-                    <div id="sheet-app-devices" class="flex flex-wrap gap-2"></div>
+            <!-- Single-Button Combined Package List -->
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-3 text-xs">
+                <div class="flex items-center justify-between px-1">
+                    <label class="text-[11px] font-semibold text-candy-text flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-candy-greenDark"></span>
+                        <span>เลือกแพ็กเกจที่ต้องการสั่งซื้อ</span>
+                    </label>
+                    <span id="sheet-package-count" class="text-[10px] font-medium text-candy-pinkDark bg-[#FFF2F6] px-2.5 py-0.5 rounded-full border border-white">0 ตัวเลือก</span>
                 </div>
 
-                <div class="space-y-2">
-                    <label class="block text-[11px] font-semibold text-candy-text px-1">2. เลือกระยะเวลา / แพ็กเกจ</label>
-                    <div id="sheet-app-days" class="grid grid-cols-2 gap-2"></div>
-                </div>
-
-                <div class="bg-white/95 p-3.5 rounded-[1.75rem] border-2 border-white shadow-soft flex items-center justify-between">
-                    <div>
-                        <span class="text-[10px] text-candy-muted block">แพ็กเกจที่เลือก</span>
-                        <span id="sheet-app-summary" class="font-semibold text-candy-text text-xs"></span>
-                    </div>
-                    <div class="text-right">
-                        <span class="text-[10px] text-candy-muted block">ราคาสุทธิ</span>
-                        <span id="sheet-app-price" class="text-lg font-extrabold text-candy-greenDark"></span>
-                    </div>
-                </div>
+                <!-- 1 Option = 1 Button Container -->
+                <div id="sheet-combined-options" class="space-y-2"></div>
             </div>
 
-            <div class="p-4 border-t-2 border-white bg-white/90 shrink-0">
-                <button onclick="proceedFromSheetToPayment()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#78B159] to-[#8FC671] hover:opacity-95 text-white font-medium text-xs shadow-float flex items-center justify-center gap-2 transition-all active:scale-98 border-2 border-white">
-                    <span id="sheet-app-submit-label">สั่งซื้อ / ชำระเงิน</span>
+            <!-- Confirm Order Footer -->
+            <div class="p-4 border-t-2 border-white bg-white/95 shrink-0 space-y-2">
+                <div class="flex items-center justify-between px-2 text-[11px]">
+                    <span class="text-candy-muted">รายการที่เลือก: <b id="sheet-app-summary" class="text-candy-text font-semibold"></b></span>
+                    <span id="sheet-app-price" class="font-extrabold text-sm text-candy-greenDark"></span>
+                </div>
+                <button onclick="proceedFromSheetToPayment()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#78B159] to-[#8FC671] hover:opacity-95 text-white font-cute font-medium text-xs shadow-float flex items-center justify-center gap-2 transition-all active:scale-98 border-2 border-white">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    <span id="sheet-app-submit-label">ยืนยันสั่งซื้อ</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- App Order Modal -->
+    <!-- App Order Payment Modal -->
     <div id="modal-order-app" class="fixed inset-0 z-50 hidden bg-black/30 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="bg-gradient-to-b from-white via-[#F9FDF7] to-[#FFF5F8] w-full max-w-md rounded-t-[2.5rem] sm:rounded-[2.5rem] max-h-[92vh] flex flex-col shadow-2xl border-2 border-white fade-in overflow-hidden">
             <div class="px-5 py-4 border-b-2 border-white flex items-center justify-between shrink-0 bg-white/90">
                 <div class="flex items-center gap-2">
-                    <button onclick="closeModal('modal-order-app')" class="w-8 h-8 rounded-full bg-[#FFF2F6] hover:bg-[#FADCE6] border-2 border-white text-candy-pinkDark flex items-center justify-center text-xs shadow-soft transition-all active:scale-95" title="ย้อนกลับ">
+                    <button onclick="backFromPaymentToSheet()" class="w-8 h-8 rounded-full bg-[#FFF2F6] hover:bg-[#FADCE6] border-2 border-white text-candy-pinkDark flex items-center justify-center text-xs shadow-soft transition-all active:scale-95" title="ย้อนกลับ">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
                     </button>
                     <h3 class="font-cute font-medium text-sm text-candy-text">ชำระเงิน (แอพพรีเมียม)</h3>
@@ -1145,13 +1103,13 @@
                 </div>
 
                 <div class="bg-white p-4 rounded-[2rem] border-2 border-white flex items-center justify-between shadow-soft">
-                    <div class="space-y-0.5">
+                    <div class="space-y-0.5 min-w-0 pr-2">
                         <span class="text-[10px] text-candy-muted uppercase tracking-wider">รายการที่เลือก</span>
-                        <h4 id="order-app-name" class="font-semibold text-sm text-candy-text"></h4>
+                        <h4 id="order-app-name" class="font-semibold text-sm text-candy-text truncate"></h4>
                         <p id="order-app-platform" class="text-[11px] text-candy-pinkDark font-medium"></p>
                         <p id="order-app-pkg" class="text-candy-greenDark font-medium"></p>
                     </div>
-                    <div class="text-right">
+                    <div class="text-right shrink-0">
                         <span class="text-[10px] text-candy-muted uppercase tracking-wider">ยอดโอน</span>
                         <p id="order-app-price" class="text-xl font-extrabold text-candy-greenDark"></p>
                     </div>
@@ -1274,7 +1232,7 @@
                         </div>
 
                         <div class="cute-card p-4 space-y-3 rounded-[2rem]">
-                            <h4 class="font-cute font-medium text-sm text-candy-text">ตั้งค่าเพลงพื้นหลังร้าน (แอดมินเลือกและแก้ไขได้เท่านั้น) & กฎไอดีเกม</h4>
+                            <h4 class="font-cute font-medium text-sm text-candy-text">ตั้งค่าเพลงพื้นหลังร้าน & กฎไอดีเกม</h4>
                             <div class="p-3 rounded-[1.5rem] bg-[#FFF2F6]/65 border-2 border-white space-y-2.5">
                                 <div class="flex items-center justify-between">
                                     <p id="adm-music-form-title" class="font-cute text-xs font-medium text-candy-pinkDark">เพิ่มเพลงใหม่เข้าเพลย์ลิสต์ร้าน</p>
@@ -1301,11 +1259,11 @@
                                 <button type="button" id="adm-music-save-btn" onclick="saveAdminPlaylistTrack()" class="w-full py-2.5 rounded-full bg-gradient-to-r from-[#E57A9B] to-[#F3A6C0] text-white font-medium text-xs border-2 border-white shadow-pinkGlow">+ เพิ่มเพลงนี้เข้าเพลย์ลิสต์</button>
                             </div>
                             <div class="space-y-1.5">
-                                <label class="block text-candy-muted">รายการเพลงของร้าน (เล่นอัตโนมัติเมื่อลูกค้ากดปุ่มต้อนรับ)</label>
+                                <label class="block text-candy-muted">รายการเพลงของร้าน</label>
                                 <div id="adm-playlist-list" class="space-y-1.5"></div>
                             </div>
                             <div class="pt-2 border-t-2 border-white">
-                                <label class="block text-candy-muted mb-1">กฎการซื้อ-ผ่อนไอดีเกม (เด้งให้อ่านเมื่อกดเข้าหน้าไอดีเกม)</label>
+                                <label class="block text-candy-muted mb-1">กฎการซื้อ-ผ่อนไอดีเกม</label>
                                 <textarea id="adm-id-rules" rows="3" placeholder="ระบุกฎการซื้อขาย / ผ่อนไอดีเกม..." class="w-full px-4 py-2.5 rounded-[1.5rem] candy-input"></textarea>
                             </div>
                         </div>
@@ -1351,7 +1309,7 @@
                                         <textarea id="adm-mascot-lines" rows="4" placeholder="ยินดีต้อนรับสู่ร้าน icaresh งับ 🍀 | จิ้มน้องทัก LINE ได้เลย ♡" class="w-full px-3.5 py-2 rounded-2xl candy-input text-xs text-candy-text leading-relaxed"></textarea>
                                     </div>
                                     <div>
-                                        <label class="block text-[11px] text-candy-muted mb-1">ลิงก์ LINE เมื่อจิ้มมาสคอต (เว้นว่างไว้จะดึงจากลิงก์ "ติดต่อด่วน" ให้อัตโนมัติ)</label>
+                                        <label class="block text-[11px] text-candy-muted mb-1">ลิงก์ LINE เมื่อจิ้มมาสคอต</label>
                                         <input type="url" id="adm-mascot-line-url" placeholder="https://line.me/ti/p/~ไอดีไลน์ของคุณ" class="w-full px-3.5 py-2 rounded-full candy-input text-xs text-candy-text">
                                     </div>
                                 </div>
@@ -1406,22 +1364,22 @@
 
                             <div class="space-y-2 pt-2 border-t-2 border-white">
                                 <div class="flex items-center justify-between">
-                                    <label class="font-medium text-candy-text">1. กำหนดจำนวนวัน (ทุกอุปกรณ์ใช้ตัวเลือกวันชุดเดียวกัน)</label>
+                                    <label class="font-medium text-candy-text">1. กำหนดจำนวนวัน (เช่น 1 วัน, 7 วัน, 30 วัน)</label>
                                 </div>
                                 <div id="adm-app-days-list" class="flex flex-wrap gap-1.5"></div>
                                 <div class="flex gap-2">
-                                    <input type="text" id="adm-new-day-input" placeholder="เพิ่มวัน เช่น 7 วัน, 30 วัน..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addCustomDayTag();}" class="flex-1 px-4 py-2 rounded-full candy-input text-xs">
+                                    <input type="text" id="adm-new-day-input" placeholder="เพิ่มวัน เช่น 1 วัน, 7 วัน, 30 วัน..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addCustomDayTag();}" class="flex-1 px-4 py-2 rounded-full candy-input text-xs">
                                     <button type="button" onclick="addCustomDayTag()" class="px-4 py-2 rounded-full bg-[#EDF8E6] hover:bg-[#C8E8B3] text-candy-greenDark font-medium border-2 border-white shadow-2xs shrink-0">+ เพิ่มวัน</button>
                                 </div>
                             </div>
 
                             <div class="space-y-2 pt-2 border-t-2 border-white">
                                 <div class="flex items-center justify-between">
-                                    <label class="font-medium text-candy-text">2. กำหนดอุปกรณ์ & ใส่ราคาแยกตามอุปกรณ์/จำนวนวัน</label>
+                                    <label class="font-medium text-candy-text">2. กำหนดรูปแบบ/อุปกรณ์ & ใส่ราคา (จะสร้างปุ่มเลือกให้ลูกค้าอัตโนมัติ)</label>
                                 </div>
                                 <div class="flex gap-2">
-                                    <input type="text" id="adm-new-device-input" placeholder="เพิ่มอุปกรณ์ เช่น เข้ามือถือ, ไอแพด..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addCustomDeviceTag();}" class="flex-1 px-4 py-2 rounded-full candy-input text-xs">
-                                    <button type="button" onclick="addCustomDeviceTag()" class="px-4 py-2 rounded-full bg-[#FFF2F6] hover:bg-[#FADCE6] text-candy-pinkDark font-medium border-2 border-white shadow-2xs shrink-0">+ เพิ่มอุปกรณ์</button>
+                                    <input type="text" id="adm-new-device-input" placeholder="เพิ่มรูปแบบ เช่น ดูมือถือ, ไอแพด, เข้าทีวี..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addCustomDeviceTag();}" class="flex-1 px-4 py-2 rounded-full candy-input text-xs">
+                                    <button type="button" onclick="addCustomDeviceTag()" class="px-4 py-2 rounded-full bg-[#FFF2F6] hover:bg-[#FADCE6] text-candy-pinkDark font-medium border-2 border-white shadow-2xs shrink-0">+ เพิ่มรูปแบบ</button>
                                 </div>
                                 <div id="adm-app-matrix-container" class="space-y-2.5 pt-1"></div>
                             </div>
@@ -1717,9 +1675,10 @@
                     category: "ดูหนัง-ซีรีส์",
                     img: "https://placehold.co/400x400/18181B/E50914?text=NETFLIX",
                     desc: "จอไม่ชนไม่เต็ม แนะนำซื้อจอเสริม",
-                    devices: ["เข้ามือถือ ไอแพด คอม", "เข้าทีวี - โปรเจคเตอร์", "ทุกอุปกรณ์ - จอเสริม"],
+                    devices: ["ดูมือถือ", "เข้ามือถือ ไอแพด คอม", "เข้าทีวี - โปรเจคเตอร์", "ทุกอุปกรณ์ - จอเสริม"],
                     daysList: ["1 วัน", "7 วัน", "30 วัน"],
                     priceMatrix: {
+                        "ดูมือถือ": { "1 วัน": "10", "7 วัน": "45", "30 วัน": "99" },
                         "เข้ามือถือ ไอแพด คอม": { "1 วัน": "15", "7 วัน": "49", "30 วัน": "110" },
                         "เข้าทีวี - โปรเจคเตอร์": { "1 วัน": "25", "7 วัน": "59", "30 วัน": "180" },
                         "ทุกอุปกรณ์ - จอเสริม": { "1 วัน": "35", "7 วัน": "79", "30 วัน": "220" }
@@ -1730,13 +1689,13 @@
                     category: "ดูหนัง-ซีรีส์",
                     img: "https://placehold.co/400x400/FFF2F6/FF0000?text=YouTube",
                     desc: "ต่อยาวเมลเดิมไม่มีเปลี่ยน มีหลุดฟรีเคลมตลอด",
-                    devices: ["1 เดือน ไม่ต่อ เมลลูกค้า", "1 เดือน ไม่ต่อ เมลร้าน", "1 เดือน แบบต่อ เมลลูกค้า", "1 เดือน แบบต่อ เมลร้าน"],
+                    devices: ["ไม่ต่อ เมลลูกค้า", "ไม่ต่อ เมลร้าน", "แบบต่อ เมลลูกค้า", "แบบต่อ เมลร้าน"],
                     daysList: ["30 วัน"],
                     priceMatrix: {
-                        "1 เดือน ไม่ต่อ เมลลูกค้า": { "30 วัน": "35" },
-                        "1 เดือน ไม่ต่อ เมลร้าน": { "30 วัน": "59" },
-                        "1 เดือน แบบต่อ เมลลูกค้า": { "30 วัน": "99" },
-                        "1 เดือน แบบต่อ เมลร้าน": { "30 วัน": "119" }
+                        "ไม่ต่อ เมลลูกค้า": { "30 วัน": "35" },
+                        "ไม่ต่อ เมลร้าน": { "30 วัน": "59" },
+                        "แบบต่อ เมลลูกค้า": { "30 วัน": "99" },
+                        "แบบต่อ เมลร้าน": { "30 วัน": "119" }
                     }
                 },
                 {
@@ -1997,17 +1956,16 @@
             ]
         };
 
-        const STORAGE_KEY = "icaresh_storefront_clover_polka_v1";
+        const STORAGE_KEY = "icaresh_storefront_clover_polka_v2";
         let selectedAppCategory = "ทั้งหมด";
         let appData = loadAppData();
-        let selectedDayIndex = {};
-        let selectedPlatforms = {};
+        let selectedOptionIndex = {};
         let currentTab = "home";
         let isAdminAuthenticated = false;
         let isPlayingMusic = false;
 
-        let adminAppDays = ["7 วัน", "30 วัน", "90 วัน"];
-        let adminAppDevices = ["เข้ามือถือ", "ไอแพด", "เข้าทีวี"];
+        let adminAppDays = ["1 วัน", "7 วัน", "30 วัน"];
+        let adminAppDevices = ["ดูมือถือ", "ไอแพด", "เข้าทีวี"];
         let adminAppPrices = {};
 
         function inferAppCategory(app) {
@@ -2024,7 +1982,7 @@
             if (app.daysList && app.priceMatrix) {
                 return { ...app, category: cat };
             }
-            const devices = (app.devices && app.devices.length > 0) ? app.devices : ["เข้ามือถือ", "ไอแพด", "เข้าทีวี"];
+            const devices = (app.devices && app.devices.length > 0) ? app.devices : ["ดูมือถือ", "ไอแพด", "เข้าทีวี"];
             const daysSet = new Set();
             (app.packages || []).forEach(p => { if (p.days) daysSet.add(p.days); });
             const daysList = daysSet.size > 0 ? Array.from(daysSet) : ["30 วัน"];
@@ -2037,6 +1995,38 @@
                 });
             });
             return { ...app, category: cat, devices, daysList, priceMatrix };
+        }
+
+        function getCombinedAppOptions(rawApp) {
+            const app = normalizePremiumApp(rawApp);
+            const devices = app.devices || ["ดูมือถือ"];
+            const daysList = app.daysList || ["30 วัน"];
+            const options = [];
+            devices.forEach(dev => {
+                const dayMap = (app.priceMatrix && app.priceMatrix[dev]) ? app.priceMatrix[dev] : {};
+                daysList.forEach(dayStr => {
+                    const rawPrice = dayMap[dayStr];
+                    if (rawPrice !== undefined && rawPrice !== null && String(rawPrice).trim() !== "" && Number(rawPrice) > 0) {
+                        const isGeneric = dev === "แพ็กเกจมาตรฐาน";
+                        const label = isGeneric ? `${dayStr} — ${rawPrice} บาท` : `${dev} ${dayStr} ${rawPrice} บาท`;
+                        options.push({
+                            platform: dev,
+                            days: dayStr,
+                            price: String(rawPrice).trim(),
+                            label
+                        });
+                    }
+                });
+            });
+            if (options.length === 0) {
+                options.push({
+                    platform: devices[0] || "มาตรฐาน",
+                    days: daysList[0] || "30 วัน",
+                    price: "0",
+                    label: `${devices[0] || "มาตรฐาน"} ${daysList[0] || "30 วัน"} 0 บาท`
+                });
+            }
+            return options;
         }
 
         function loadAppData() {
@@ -2235,7 +2225,6 @@
             } catch (e) {}
         }
 
-        // ==================== URL NORMALIZER & YOUTUBE DETECTOR ====================
         function extractYouTubeVideoId(url) {
             if (!url || typeof url !== "string") return null;
             const trimmed = url.trim();
@@ -2291,7 +2280,6 @@
             return normalizeExternalAudioUrl(rawUrl);
         }
 
-        // ==================== BUILT-IN PASTEL MUSIC BOX (WEB AUDIO) ====================
         const BuiltinMusicBox = (function() {
             let ctx = null;
             let timerId = null;
@@ -2387,7 +2375,6 @@
             return { start, stop, isRunning: () => running };
         })();
 
-        // ==================== YOUTUBE BACKGROUND AUDIO ENGINE ====================
         let ytPlayer = null;
         let ytApiLoading = false;
         let ytPlayerReady = false;
@@ -3014,17 +3001,18 @@
                         <div class="relative aspect-square bg-gradient-to-br from-[#EDF8E6]/60 via-white to-[#FFF2F6]/60 border-b-2 border-white flex items-center justify-center overflow-hidden">
                             <img src="${app.img}" class="w-full h-full object-contain group-hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/400x400/FFF2F6/3D4C3E?text=APP'">
                             <span class="absolute top-2.5 left-2.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/95 text-candy-pinkDark border-2 border-white shadow-2xs">APP</span>
+                            <span class="absolute bottom-2 right-2 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/95 text-candy-greenDark border-2 border-white shadow-2xs">เริ่ม ${minPrice} ฿</span>
                         </div>
-                        <div class="p-3 pb-1.5 text-center">
+                        <div class="p-3 pb-1 text-center">
                             <h3 class="text-xs font-semibold text-candy-text line-clamp-1">${app.name}</h3>
                             <p class="text-[10px] text-candy-muted line-clamp-1 mt-0.5">${app.desc || 'พร้อมส่ง ใช้งานได้ทันที'}</p>
                         </div>
                     </div>
-                    <div class="p-3 pt-1">
-                        <div class="w-full py-2 px-3 rounded-full bg-gradient-to-r from-[#EDF8E6] to-[#FFF2F6] group-hover:from-[#78B159] group-hover:to-[#8FC671] text-candy-text group-hover:text-white border-2 border-white shadow-2xs flex items-center justify-between transition-all">
-                            <span class="text-[10px] font-medium opacity-85">เริ่มต้น <b class="text-xs font-extrabold">${minPrice}.-</b></span>
-                            <span class="text-[10px] font-semibold">เลือกแพ็กเกจ ›</span>
-                        </div>
+                    <div class="p-3 pt-1.5">
+                        <button type="button" onclick="event.stopPropagation(); openAppSelectSheet(${appIdx})" class="w-full py-2.5 px-3 rounded-full bg-gradient-to-r from-[#78B159] to-[#8FC671] hover:opacity-95 text-white font-cute text-xs font-medium border-2 border-white shadow-float flex items-center justify-center gap-1.5 transition-all active:scale-95">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                            <span>กดสั่งซื้อ</span>
+                        </button>
                     </div>
                 </div>
             `;
@@ -3087,31 +3075,18 @@
             document.getElementById("apps-grid-list").innerHTML = filtered.map(app => createPremiumAppCardHtml(app, app.originalIdx)).join("");
         }
 
+        /* ==================== UNIFIED 1-BUTTON-PER-PACKAGE SHEET LOGIC ==================== */
         let currentSheetAppIdx = null;
-
-        function getAvailableDaysForPlatform(app, platform) {
-            const daysList = app.daysList || ["30 วัน"];
-            const platMap = (app.priceMatrix && app.priceMatrix[platform]) ? app.priceMatrix[platform] : {};
-            const valid = daysList
-                .map((dayStr, dIdx) => ({ dayStr, dIdx, price: platMap[dayStr] }))
-                .filter(item => item.price !== undefined && item.price !== null && String(item.price).trim() !== "" && Number(item.price) > 0);
-            if (valid.length > 0) return valid;
-            return daysList.map((dayStr, dIdx) => ({ dayStr, dIdx, price: platMap[dayStr] || "0" }));
-        }
 
         function openAppSelectSheet(appIdx) {
             const rawApp = appData.premiumApps[appIdx];
             if (!rawApp) return;
             currentSheetAppIdx = appIdx;
             const app = normalizePremiumApp(rawApp);
-            const devices = app.devices || ["เข้ามือถือ"];
+            const options = getCombinedAppOptions(app);
 
-            if (!selectedPlatforms[appIdx] || !devices.includes(selectedPlatforms[appIdx])) {
-                selectedPlatforms[appIdx] = devices[0];
-            }
-            const avail = getAvailableDaysForPlatform(app, selectedPlatforms[appIdx]);
-            if (selectedDayIndex[appIdx] === undefined || !avail.some(a => a.dIdx === selectedDayIndex[appIdx])) {
-                selectedDayIndex[appIdx] = avail[0].dIdx;
+            if (selectedOptionIndex[appIdx] === undefined || selectedOptionIndex[appIdx] >= options.length) {
+                selectedOptionIndex[appIdx] = 0;
             }
 
             document.getElementById("sheet-app-img").src = app.img;
@@ -3122,41 +3097,54 @@
             document.getElementById("modal-select-app").classList.remove("hidden");
         }
 
+        function selectCombinedAppOption(appIdx, optIdx) {
+            selectedOptionIndex[appIdx] = optIdx;
+            if (currentSheetAppIdx === appIdx) {
+                renderAppSelectSheetContent();
+            }
+        }
+
         function renderAppSelectSheetContent() {
             if (currentSheetAppIdx === null) return;
             const app = normalizePremiumApp(appData.premiumApps[currentSheetAppIdx]);
-            const devices = app.devices || ["เข้ามือถือ"];
-            const daysList = app.daysList || ["30 วัน"];
-            const activePlatform = selectedPlatforms[currentSheetAppIdx] || devices[0];
-            const availDays = getAvailableDaysForPlatform(app, activePlatform);
-
-            if (!availDays.some(a => a.dIdx === selectedDayIndex[currentSheetAppIdx])) {
-                selectedDayIndex[currentSheetAppIdx] = availDays[0].dIdx;
+            const options = getCombinedAppOptions(app);
+            let activeOptIdx = selectedOptionIndex[currentSheetAppIdx] || 0;
+            if (activeOptIdx >= options.length) {
+                activeOptIdx = 0;
+                selectedOptionIndex[currentSheetAppIdx] = 0;
             }
-            const activeDayIdx = selectedDayIndex[currentSheetAppIdx];
-            const activeDay = daysList[activeDayIdx] || availDays[0].dayStr;
+            const activeOpt = options[activeOptIdx];
 
-            const activePrice = (app.priceMatrix && app.priceMatrix[activePlatform] && app.priceMatrix[activePlatform][activeDay] !== undefined)
-                ? app.priceMatrix[activePlatform][activeDay]
-                : "0";
+            document.getElementById("sheet-package-count").innerText = `${options.length} ตัวเลือก`;
 
-            document.getElementById("sheet-app-devices").innerHTML = devices.map((plat, pIdx) => `
-                <button type="button" onclick="selectAppPlatformByIdx(${currentSheetAppIdx}, ${pIdx})" class="px-3.5 py-2 rounded-full text-xs font-medium border-2 border-white transition-all ${activePlatform === plat ? 'bg-gradient-to-r from-[#E57A9B] to-[#F3A6C0] text-white shadow-pinkGlow' : 'bg-white text-candy-text hover:bg-[#FFF2F6] shadow-2xs'}">${plat}</button>
-            `).join("");
+            document.getElementById("sheet-combined-options").innerHTML = options.map((opt, idx) => {
+                const isSelected = idx === activeOptIdx;
+                const isGeneric = opt.platform === "แพ็กเกจมาตรฐาน";
+                const titleLine = isGeneric
+                    ? `${app.name} (${opt.days})`
+                    : `${opt.platform} ${opt.days}`;
 
-            document.getElementById("sheet-app-days").innerHTML = availDays.map(({ dayStr, dIdx, price }) => {
-                const isSelected = dIdx === activeDayIdx;
                 return `
-                    <button type="button" onclick="selectAppDay(${currentSheetAppIdx}, ${dIdx})" class="p-3 rounded-2xl text-left border-2 border-white transition-all flex items-center justify-between ${isSelected ? 'bg-candy-greenDark text-white shadow-soft' : 'bg-white text-candy-text hover:bg-[#EDF8E6]/70 shadow-2xs'}">
-                        <span class="font-semibold text-xs">${dayStr}</span>
-                        <span class="font-bold text-xs ${isSelected ? 'text-white' : 'text-candy-greenDark'}">${price} ฿</span>
+                    <button type="button" onclick="selectCombinedAppOption(${currentSheetAppIdx}, ${idx})" class="w-full p-3.5 rounded-[1.5rem] text-left border-2 transition-all flex items-center justify-between gap-3 ${isSelected ? 'bg-gradient-to-r from-[#EDF8E6] via-white to-[#FFF2F6] border-[#78B159] shadow-soft scale-[1.01]' : 'bg-white border-white hover:bg-[#F9FDF7] shadow-2xs'}">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-5 h-5 rounded-full flex items-center justify-center shrink-0 border-2 transition-all ${isSelected ? 'bg-candy-greenDark border-candy-greenDark text-white' : 'bg-white border-[#C8E8B3] text-transparent'}">
+                                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="font-semibold text-xs text-candy-text leading-snug">${titleLine}</p>
+                                ${!isGeneric ? `<span class="inline-block text-[10px] text-candy-muted mt-0.5">ระยะเวลาใช้งาน: ${opt.days}</span>` : ''}
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold shrink-0 border border-white ${isSelected ? 'bg-candy-greenDark text-white shadow-2xs' : 'bg-[#EDF8E6] text-candy-greenDark'}">
+                            ${opt.price} บาท
+                        </span>
                     </button>
                 `;
             }).join("");
 
-            document.getElementById("sheet-app-summary").innerText = `${activePlatform} • ${activeDay}`;
-            document.getElementById("sheet-app-price").innerText = `${activePrice} ฿`;
-            document.getElementById("sheet-app-submit-label").innerText = `สั่งซื้อแพ็กเกจนี้ (${activePrice} ฿)`;
+            document.getElementById("sheet-app-summary").innerText = `${activeOpt.platform} • ${activeOpt.days}`;
+            document.getElementById("sheet-app-price").innerText = `${activeOpt.price} ฿`;
+            document.getElementById("sheet-app-submit-label").innerText = `ยืนยันสั่งซื้อ (${activeOpt.price} บาท)`;
         }
 
         function proceedFromSheetToPayment() {
@@ -3164,23 +3152,6 @@
             const idx = currentSheetAppIdx;
             closeModal("modal-select-app");
             openAppOrderModal(idx);
-        }
-
-        function selectAppDay(appIdx, dayIdx) {
-            selectedDayIndex[appIdx] = dayIdx;
-            if (currentSheetAppIdx === appIdx) renderAppSelectSheetContent();
-        }
-
-        function selectAppPlatformByIdx(appIdx, platIdx) {
-            const app = normalizePremiumApp(appData.premiumApps[appIdx]);
-            const devices = app.devices || ["เข้ามือถือ"];
-            const platform = devices[platIdx] || devices[0];
-            selectedPlatforms[appIdx] = platform;
-            const avail = getAvailableDaysForPlatform(app, platform);
-            if (avail.length > 0 && !avail.some(a => a.dIdx === selectedDayIndex[appIdx])) {
-                selectedDayIndex[appIdx] = avail[0].dIdx;
-            }
-            if (currentSheetAppIdx === appIdx) renderAppSelectSheetContent();
         }
 
         function renderShowcaseSection() {
@@ -3290,21 +3261,21 @@
 
         function openAppOrderModal(appIdx) {
             const app = normalizePremiumApp(appData.premiumApps[appIdx]);
-            const devices = app.devices || ["เข้ามือถือ"];
-            const daysList = app.daysList || ["30 วัน"];
-            const platform = selectedPlatforms[appIdx] || devices[0];
-            const dayIdx = selectedDayIndex[appIdx] || 0;
-            const dayStr = daysList[dayIdx] || daysList[0];
-            const price = (app.priceMatrix && app.priceMatrix[platform] && app.priceMatrix[platform][dayStr] !== undefined)
-                ? app.priceMatrix[platform][dayStr]
-                : "0";
+            const options = getCombinedAppOptions(app);
+            const optIdx = selectedOptionIndex[appIdx] || 0;
+            const chosen = options[optIdx] || options[0];
 
-            currentOrderingApp = { app, days: dayStr, price, platform };
+            currentOrderingApp = {
+                app,
+                days: chosen.days,
+                price: chosen.price,
+                platform: chosen.platform
+            };
 
             document.getElementById("order-app-name").innerText = app.name;
-            document.getElementById("order-app-platform").innerText = `อุปกรณ์: ${platform}`;
-            document.getElementById("order-app-pkg").innerText = `ระยะเวลา: ${dayStr}`;
-            document.getElementById("order-app-price").innerText = `${price} ฿`;
+            document.getElementById("order-app-platform").innerText = `รูปแบบ: ${chosen.platform}`;
+            document.getElementById("order-app-pkg").innerText = `ระยะเวลา: ${chosen.days}`;
+            document.getElementById("order-app-price").innerText = `${chosen.price} ฿`;
 
             renderBankSection();
             document.getElementById("modal-order-app").classList.remove("hidden");
@@ -3501,8 +3472,8 @@
                     return `
                         <div class="bg-gradient-to-r from-[#FFF2F6]/70 via-white to-[#EDF8E6]/60 p-3 rounded-[1.5rem] border-2 border-white shadow-2xs space-y-2">
                             <div class="flex items-center justify-between px-1">
-                                <span class="font-semibold text-xs text-candy-pinkDark">อุปกรณ์: ${dev}</span>
-                                <button type="button" onclick="removeAdminDeviceTag(${devIdx})" class="text-[10px] bg-white text-candy-pinkDark px-2.5 py-0.5 rounded-full border border-white shadow-2xs">ลบอุปกรณ์</button>
+                                <span class="font-semibold text-xs text-candy-pinkDark">รูปแบบ: ${dev}</span>
+                                <button type="button" onclick="removeAdminDeviceTag(${devIdx})" class="text-[10px] bg-white text-candy-pinkDark px-2.5 py-0.5 rounded-full border border-white shadow-2xs">ลบรูปแบบ</button>
                             </div>
                             <div class="grid grid-cols-1 gap-2">
                                 ${dayInputsHtml}
@@ -3549,7 +3520,7 @@
 
         function removeAdminDeviceTag(idx) {
             if (adminAppDevices.length <= 1) {
-                showToast("ต้องมีอุปกรณ์อย่างน้อย 1 รายการ");
+                showToast("ต้องมีรูปแบบอย่างน้อย 1 รายการ");
                 return;
             }
             captureCurrentMatrixInputs();
@@ -3569,12 +3540,12 @@
             document.getElementById("adm-app-category").value = "ดูหนัง-ซีรีส์";
             document.getElementById("adm-app-img").value = "";
             document.getElementById("adm-app-img-preview").src = "https://placehold.co/100x100/EDF8E6/3D4C3E?text=PREVIEW";
-            adminAppDays = ["7 วัน", "30 วัน", "90 วัน"];
-            adminAppDevices = ["เข้ามือถือ", "ไอแพด", "เข้าทีวี"];
+            adminAppDays = ["1 วัน", "7 วัน", "30 วัน"];
+            adminAppDevices = ["ดูมือถือ", "ไอแพด", "เข้าทีวี"];
             adminAppPrices = {
-                "เข้ามือถือ": { "7 วัน": "45", "30 วัน": "129", "90 วัน": "350" },
-                "ไอแพด": { "7 วัน": "49", "30 วัน": "139", "90 วัน": "380" },
-                "เข้าทีวี": { "7 วัน": "59", "30 วัน": "169", "90 วัน": "450" }
+                "ดูมือถือ": { "1 วัน": "10", "7 วัน": "45", "30 วัน": "99" },
+                "ไอแพด": { "1 วัน": "15", "7 วัน": "49", "30 วัน": "129" },
+                "เข้าทีวี": { "1 วัน": "25", "7 วัน": "59", "30 วัน": "169" }
             };
             renderAdminAppMatrix();
         }
@@ -3594,7 +3565,7 @@
             updateAppImgPreview();
 
             adminAppDays = [...(app.daysList || ["30 วัน"])];
-            adminAppDevices = [...(app.devices || ["เข้ามือถือ"])];
+            adminAppDevices = [...(app.devices || ["ดูมือถือ"])];
             adminAppPrices = JSON.parse(JSON.stringify(app.priceMatrix || {}));
             renderAdminAppMatrix();
             document.getElementById("apanel-apps").scrollIntoView({ behavior: "smooth" });
@@ -3609,7 +3580,7 @@
             const img = document.getElementById("adm-app-img").value.trim() || "https://placehold.co/400x400/FFF2F6/3D4C3E?text=APP";
 
             if (!name || adminAppDevices.length === 0 || adminAppDays.length === 0) {
-                showToast("กรุณากรอกชื่อแอพ อุปกรณ์ และจำนวนวันให้ครบ");
+                showToast("กรุณากรอกชื่อแอพ รูปแบบ และจำนวนวันให้ครบ");
                 return;
             }
 
@@ -3872,13 +3843,14 @@
             if (appsListEl) {
                 appsListEl.innerHTML = appData.premiumApps.map((rawApp, i) => {
                     const app = normalizePremiumApp(rawApp);
+                    const optCount = getCombinedAppOptions(app).length;
                     return `
                         <div class="cute-card p-3 flex items-center justify-between gap-2 rounded-[1.75rem]">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <img src="${app.img}" class="w-10 h-10 rounded-xl object-contain bg-white border border-white shrink-0">
                                 <div class="min-w-0">
                                     <p class="font-semibold text-candy-text truncate">${app.name} <span class="text-[10px] font-normal text-candy-pinkDark">[${app.category}]</span></p>
-                                    <p class="text-[10px] text-candy-muted truncate">${(app.devices || []).join(', ')} / ${(app.daysList || []).join(' / ')}</p>
+                                    <p class="text-[10px] text-candy-muted truncate">${optCount} ตัวเลือกแพ็กเกจ (${(app.devices || []).join(', ')})</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
