@@ -16,7 +16,7 @@
     <!-- Google Fonts: Prompt & Mitr -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -25,28 +25,28 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Prompt', 'sans-serif'],
+                        sans: ['Prompt', 'Mitr', 'sans-serif'],
                         display: ['Mitr', 'Prompt', 'sans-serif'],
                     },
                     colors: {
                         candy: {
                             white: '#FFFFFF',
                             bg: '#FFF9FB',
-                            greenLight: '#FFF2F6',
-                            green: '#FADCE6',
-                            greenDark: '#D9648A',
-                            pinkLight: '#FFF2F6',
-                            pink: '#FADCE6',
-                            pinkDark: '#D9648A',
-                            text: '#5A3442',
-                            muted: '#9A7280'
+                            greenLight: '#FFF3F7',
+                            green: '#FBDCE6',
+                            greenDark: '#D87596',
+                            pinkLight: '#FFF4F8',
+                            pink: '#FBDCE6',
+                            pinkDark: '#D87596',
+                            text: '#61414D',
+                            muted: '#9E7B88'
                         }
                     },
                     boxShadow: {
-                        'soft': '0 8px 26px -6px rgba(217, 100, 138, 0.14), 0 4px 12px -2px rgba(250, 220, 230, 0.45)',
-                        'float': '0 10px 24px -5px rgba(217, 100, 138, 0.25)',
-                        'pinkGlow': '0 8px 24px -5px rgba(229, 122, 155, 0.22)',
-                        'island': '0 12px 30px -6px rgba(217, 100, 138, 0.22), 0 0 0 2px #FFFFFF',
+                        'soft': '0 8px 26px -6px rgba(216, 117, 150, 0.12), 0 4px 12px -2px rgba(251, 220, 230, 0.45)',
+                        'float': '0 10px 24px -5px rgba(216, 117, 150, 0.22)',
+                        'pinkGlow': '0 8px 24px -5px rgba(216, 117, 150, 0.18)',
+                        'island': '0 12px 30px -6px rgba(216, 117, 150, 0.18), 0 0 0 2px #FFFFFF',
                     }
                 }
             }
@@ -294,21 +294,21 @@
         :root {
             --bg-main: #FFF9FB;
             --bg-card: #FFFFFF;
-            --green-soft: #FFF2F6;
-            --green-pastel: #FADCE6;
-            --green-dark: #D9648A;
-            --pink-soft: #FFF2F6;
-            --pink-pastel: #FADCE6;
-            --pink-dark: #D9648A;
-            --text-main: #5A3442;
-            --text-muted: #9A7280;
+            --green-soft: #FFF3F7;
+            --green-pastel: #FBDCE6;
+            --green-dark: #D87596;
+            --pink-soft: #FFF4F8;
+            --pink-pastel: #FBDCE6;
+            --pink-dark: #D87596;
+            --text-main: #61414D;
+            --text-muted: #9E7B88;
         }
 
-        body {
-            background: linear-gradient(155deg, #FFFFFF 0%, #FFF5F8 52%, #FCE8F0 100%);
+        html, body {
+            background: linear-gradient(155deg, #FFFFFF 0%, #FFF7FA 55%, #FDECF2 100%);
             background-attachment: fixed;
             color: var(--text-main);
-            font-family: 'Prompt', sans-serif;
+            font-family: 'Prompt', 'Mitr', sans-serif;
             -webkit-tap-highlight-color: transparent;
             overflow-x: hidden;
             position: relative;
@@ -321,8 +321,8 @@
             width: 200%;
             height: 200%;
             background-image: 
-                radial-gradient(#F8CEDC 2px, transparent 2px),
-                radial-gradient(#FADCE6 2px, transparent 2px);
+                radial-gradient(#F8D5E1 2px, transparent 2px),
+                radial-gradient(#FDE5EE 2px, transparent 2px);
             background-size: 72px 72px, 72px 72px;
             background-position: 0 0, 36px 36px;
             transform: rotate(22deg);
@@ -340,7 +340,7 @@
         }
 
         .banner-pattern {
-            background: linear-gradient(125deg, #FFF2F6 0%, #FFFFFF 55%, #FCE8F0 100%);
+            background: linear-gradient(125deg, #FFF4F8 0%, #FFFFFF 55%, #FDEBF2 100%);
         }
 
         /* Pasted sticker PNG styling: full opacity, no fade, no filter/dimming */
@@ -356,7 +356,7 @@
 
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #F6C6D6; border-radius: 999px; border: 1px solid #FFFFFF; }
+        ::-webkit-scrollbar-thumb { background: #F7CDDC; border-radius: 999px; border: 1px solid #FFFFFF; }
 
         .fade-in { animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
         @keyframes fadeIn {
@@ -366,89 +366,21 @@
 
         .cute-card {
             background: #FFFFFF;
-            border: 2px solid #FCE8F0;
+            border: 2px solid #FDE6EE;
             border-radius: 2rem;
-            box-shadow: 0 8px 24px -6px rgba(217, 100, 138, 0.12), 0 2px 10px -2px rgba(250, 220, 230, 0.35);
+            box-shadow: 0 8px 24px -6px rgba(216, 117, 150, 0.11), 0 2px 10px -2px rgba(251, 220, 230, 0.35);
         }
 
         .candy-input {
             background-color: #FFFFFF;
-            border: 2px solid #FADCE6;
-            box-shadow: 0 4px 12px -3px rgba(217, 100, 138, 0.1);
+            border: 2px solid #FBDCE6;
+            box-shadow: 0 4px 12px -3px rgba(216, 117, 150, 0.09);
             transition: all 0.2s ease;
         }
         .candy-input:focus {
             outline: none;
-            border-color: #E57A9B;
-            box-shadow: 0 6px 16px -3px rgba(217, 100, 138, 0.22);
-        }
-
-        body {
-            background: linear-gradient(135deg, #FFFFFF 0%, #F1F9EC 48%, #FFF3F7 100%);
-            background-attachment: fixed;
-            color: var(--text-main);
-            font-family: 'Prompt', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: -50%;
-            width: 200%;
-            height: 200%;
-            background-image: 
-                radial-gradient(#B9E39E 2.2px, transparent 2.2px),
-                radial-gradient(#F7C8D8 2.2px, transparent 2.2px);
-            background-size: 72px 72px, 72px 72px;
-            background-position: 0 0, 36px 36px;
-            transform: rotate(22deg);
-            z-index: -1;
-            pointer-events: none;
-            opacity: 0.32;
-        }
-
-        .polka-accent-bg {
-            background-color: rgba(255, 255, 255, 0.96);
-        }
-
-        .font-cute {
-            font-family: 'Mitr', 'Prompt', sans-serif;
-        }
-
-        .banner-pattern {
-            background: linear-gradient(120deg, #EDF8E6 0%, #FFFFFF 55%, #FFF2F6 100%);
-        }
-
-        ::-webkit-scrollbar { width: 5px; height: 5px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #C8E8B3; border-radius: 999px; border: 1px solid #FFFFFF; }
-
-        .fade-in { animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .cute-card {
-            background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(252,254,251,0.96) 100%);
-            backdrop-filter: blur(8px);
-            border: 2px solid #FFFFFF;
-            border-radius: 2rem;
-            box-shadow: 0 8px 26px -6px rgba(120, 177, 89, 0.15), 0 2px 10px -2px rgba(229, 122, 155, 0.08);
-        }
-
-        .candy-input {
-            background-color: #FFFFFF;
-            border: 2px solid #FFFFFF;
-            box-shadow: 0 4px 14px -3px rgba(120, 177, 89, 0.14), inset 0 0 0 1px rgba(200, 232, 179, 0.35);
-            transition: all 0.2s ease;
-        }
-        .candy-input:focus {
-            outline: none;
-            box-shadow: 0 6px 18px -3px rgba(120, 177, 89, 0.25), inset 0 0 0 1.5px #78B159;
+            border-color: #E288A6;
+            box-shadow: 0 6px 16px -3px rgba(216, 117, 150, 0.18);
         }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
