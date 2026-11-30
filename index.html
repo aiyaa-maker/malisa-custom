@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Care Official Store - Candy Soft Minimalist</title>
+    <title>icaresh - Clover & Polka Dot Minimalist</title>
     
     <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#C8E8B3">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Care Store">
+    <meta name="apple-mobile-web-app-title" content="icaresh">
     <link id="pwa-manifest" rel="manifest" href="">
     <link rel="apple-touch-icon" href="https://i.postimg.cc/RhbMCMrL/image.png">
     
@@ -52,13 +52,33 @@
             }
         }
 
-        /* ==================== KAWAII SAKURA, SPARKLES & MASCOT ENGINE ==================== */
+        /* ==================== 4-LEAF CLOVER SVG HELPER ==================== */
+        function getFourLeafCloverSvg(fill = '#A9DF8B', stroke = '#78B159', className = 'w-full h-full') {
+            return `
+                <svg viewBox="0 0 64 64" class="${className}" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Stem -->
+                    <path d="M32 34 C32 45, 35 53, 41 59" stroke="${stroke}" stroke-width="3.2" stroke-linecap="round"/>
+                    <!-- Top-Left Heart Leaf -->
+                    <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 C32 24, 32 28, 32 32 Z" fill="${fill}" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+                    <!-- Top-Right Heart Leaf -->
+                    <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 C40 32, 36 32, 32 32 Z" fill="${fill}" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+                    <!-- Bottom-Right Heart Leaf -->
+                    <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 C32 40, 32 36, 32 32 Z" fill="${fill}" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+                    <!-- Bottom-Left Heart Leaf -->
+                    <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 C24 32, 28 32, 32 32 Z" fill="${fill}" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+                    <!-- Center Highlight -->
+                    <circle cx="32" cy="32" r="3" fill="#FFF2F6" stroke="#FFFFFF" stroke-width="1"/>
+                </svg>
+            `;
+        }
+
+        /* ==================== KAWAII 4-LEAF CLOVER, SPARKLES & MASCOT ENGINE ==================== */
         const KAWAII_MASCOT_LINES = [
-            'いらっしゃいませ ✿<br><span class="text-[10px] text-candy-pinkDark">ยินดีต้อนรับสู่ร้านแคร์งับ ♡</span>',
-            'かわいくてあんしん ✧<br><span class="text-[10px] text-candy-greenDark">เช็คเครดิตก่อนซื้อได้เลยน้า</span>',
+            'いらっしゃいませ 🍀<br><span class="text-[10px] text-candy-pinkDark">ยินดีต้อนรับสู่ร้าน icaresh งับ ♡</span>',
+            'かわいくてあんしん ✧<br><span class="text-[10px] text-candy-greenDark">เช็คเครดิต icaresh ก่อนซื้อได้เลยน้า</span>',
             'おすすめアプリ ♪<br><span class="text-[10px] text-candy-pinkDark">แอพพรีราคาประหยัดพร้อมส่ง!</span>',
-            'ゲームIDもあるよ ✿<br><span class="text-[10px] text-candy-greenDark">ไอดีเกมผ่อนได้ วางดาวน์ได้เลย</span>',
-            'ありがとう〜 ♡<br><span class="text-[10px] text-candy-pinkDark">จิ้มน้องทักแชท LINE ได้เลยงับ</span>'
+            'ゲームIDもあるよ 🍀<br><span class="text-[10px] text-candy-greenDark">ไอดีเกมผ่อนได้ วางดาวน์ได้เลย</span>',
+            'ありがとう〜 ♡<br><span class="text-[10px] text-candy-pinkDark">จิ้มน้องทักแชท icaresh ได้เลยงับ</span>'
         ];
 
         function escapeMascotHtml(str) {
@@ -100,8 +120,8 @@
         let mascotAutoTimer = null;
 
         function spawnTapSparkles(x, y, count = 6) {
-            const symbols = ['✦', '✧', '♡', '✿', '⋆'];
-            const colors = ['#E57A9B', '#78B159', '#F49AC1', '#95C976', '#F6B8D0'];
+            const symbols = ['✦', '✧', '♡', '🍀', '⋆'];
+            const colors = ['#78B159', '#E57A9B', '#95C976', '#F49AC1', '#68A347'];
             for (let i = 0; i < count; i++) {
                 const el = document.createElement('span');
                 el.className = 'tap-sparkle-particle';
@@ -126,44 +146,45 @@
             }
         }
 
-        function spawnSakuraPetal() {
-            const layer = document.getElementById('kawaii-sakura-layer');
+        /* Floating 4-Leaf Clover Leaves (Replaces Sakura Petals) */
+        function spawnCloverLeaf() {
+            const layer = document.getElementById('kawaii-clover-layer');
             if (!layer || document.hidden) return;
-            if (layer.querySelectorAll('.sakura-petal').length > 16) return;
+            if (layer.querySelectorAll('.clover-leaf').length > 16) return;
 
-            const petal = document.createElement('div');
-            petal.className = 'sakura-petal';
-            const size = 12 + Math.floor(Math.random() * 10);
+            const leaf = document.createElement('div');
+            leaf.className = 'clover-leaf';
+            const size = 16 + Math.floor(Math.random() * 11);
             const leftPct = Math.random() * 98;
-            const dur = (9.5 + Math.random() * 6).toFixed(1) + 's';
+            const dur = (10 + Math.random() * 6).toFixed(1) + 's';
             const swayMid = Math.round((Math.random() - 0.5) * 90) + 'px';
             const swayEnd = Math.round((Math.random() - 0.5) * 110) + 'px';
-            const petalColors = ['#FADCE6', '#F8C4D8', '#FFE4EE', '#F5B5CE'];
-            const fill = petalColors[Math.floor(Math.random() * petalColors.length)];
+            const cloverColors = ['#C8E8B3', '#A9DF8B', '#DDF3CE', '#95C976'];
+            const fill = cloverColors[Math.floor(Math.random() * cloverColors.length)];
 
-            petal.style.left = leftPct + 'vw';
-            petal.style.width = size + 'px';
-            petal.style.height = size + 'px';
-            petal.style.setProperty('--dur', dur);
-            petal.style.setProperty('--sway-mid', swayMid);
-            petal.style.setProperty('--sway-end', swayEnd);
+            leaf.style.left = leftPct + 'vw';
+            leaf.style.width = size + 'px';
+            leaf.style.height = size + 'px';
+            leaf.style.setProperty('--dur', dur);
+            leaf.style.setProperty('--sway-mid', swayMid);
+            leaf.style.setProperty('--sway-end', swayEnd);
 
-            petal.innerHTML = `<svg viewBox="0 0 24 24" class="w-full h-full"><path d="M12 2 C16 6, 20 11, 17 17 C15 20, 13 21, 12 19 C11 21, 9 20, 7 17 C4 11, 8 6, 12 2 Z" fill="${fill}" stroke="#FFFFFF" stroke-width="1.2"/></svg>`;
-            layer.appendChild(petal);
+            leaf.innerHTML = getFourLeafCloverSvg(fill, '#78B159', 'w-full h-full');
+            layer.appendChild(leaf);
 
-            setTimeout(() => petal.remove(), parseFloat(dur) * 1000 + 200);
+            setTimeout(() => leaf.remove(), parseFloat(dur) * 1000 + 200);
         }
 
         function initAmbientKiraStars() {
-            const layer = document.getElementById('kawaii-sakura-layer');
+            const layer = document.getElementById('kawaii-clover-layer');
             if (!layer) return;
             const starCoords = [
-                { top: '12%', left: '8%', sym: '✦', color: '#E57A9B', dur: '2.8s' },
-                { top: '20%', left: '91%', sym: '✧', color: '#78B159', dur: '3.4s' },
-                { top: '42%', left: '5%', sym: '✧', color: '#F29BB8', dur: '3.1s' },
-                { top: '55%', left: '94%', sym: '✦', color: '#94C973', dur: '2.6s' },
-                { top: '74%', left: '7%', sym: '✦', color: '#E57A9B', dur: '3.7s' },
-                { top: '30%', left: '86%', sym: '⋆', color: '#78B159', dur: '2.9s' }
+                { top: '12%', left: '8%', sym: '✦', color: '#78B159', dur: '2.8s' },
+                { top: '20%', left: '91%', sym: '✧', color: '#E57A9B', dur: '3.4s' },
+                { top: '42%', left: '5%', sym: '✧', color: '#94C973', dur: '3.1s' },
+                { top: '55%', left: '94%', sym: '✦', color: '#F29BB8', dur: '2.6s' },
+                { top: '74%', left: '7%', sym: '✦', color: '#78B159', dur: '3.7s' },
+                { top: '30%', left: '86%', sym: '⋆', color: '#E57A9B', dur: '2.9s' }
             ];
             starCoords.forEach(st => {
                 const s = document.createElement('span');
@@ -217,9 +238,9 @@
 
             initAmbientKiraStars();
             for (let i = 0; i < 4; i++) {
-                setTimeout(spawnSakuraPetal, i * 650);
+                setTimeout(spawnCloverLeaf, i * 650);
             }
-            setInterval(spawnSakuraPetal, 1450);
+            setInterval(spawnCloverLeaf, 1500);
 
             mascotAutoTimer = setInterval(() => {
                 const widget = document.getElementById('kawaii-mascot-widget');
@@ -253,7 +274,7 @@
         }
 
         body {
-            background: linear-gradient(135deg, #FFFFFF 0%, #F3FAEE 48%, #FFF4F8 100%);
+            background: linear-gradient(135deg, #FFFFFF 0%, #F1F9EC 48%, #FFF3F7 100%);
             background-attachment: fixed;
             color: var(--text-main);
             font-family: 'Prompt', sans-serif;
@@ -262,6 +283,7 @@
             position: relative;
         }
 
+        /* Pastel Polka Dot Background Pattern */
         body::before {
             content: "";
             position: fixed;
@@ -269,14 +291,25 @@
             width: 200%;
             height: 200%;
             background-image: 
-                radial-gradient(#C8E8B3 1.4px, transparent 1.4px),
-                radial-gradient(#FADCE6 1.4px, transparent 1.4px);
-            background-size: 32px 32px;
-            background-position: 0 0, 16px 16px;
-            transform: rotate(35deg);
+                radial-gradient(#B9E39E 3.2px, transparent 3.2px),
+                radial-gradient(#F7C8D8 3.2px, transparent 3.2px),
+                radial-gradient(#DDF3CE 2px, transparent 2px);
+            background-size: 46px 46px, 46px 46px, 23px 23px;
+            background-position: 0 0, 23px 23px, 11.5px 11.5px;
+            transform: rotate(22deg);
             z-index: -1;
             pointer-events: none;
-            opacity: 0.45;
+            opacity: 0.58;
+        }
+
+        /* Soft Polka Dot Accent Strip for Section Cards */
+        .polka-accent-bg {
+            background-color: #FFFFFF;
+            background-image:
+                radial-gradient(rgba(200, 232, 179, 0.5) 2.2px, transparent 2.2px),
+                radial-gradient(rgba(250, 220, 230, 0.55) 2.2px, transparent 2.2px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
         }
 
         .font-cute {
@@ -285,6 +318,27 @@
 
         .banner-pattern {
             background: linear-gradient(120deg, #EDF8E6 0%, #FFFFFF 55%, #FFF2F6 100%);
+        }
+
+        /* Avatar Frame Overlay Styling (Fits Avatar Proportionally) */
+        .avatar-frame-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-frame-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 132%;
+            height: 132%;
+            max-width: none;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 20;
+            object-fit: contain;
         }
 
         ::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -298,7 +352,7 @@
         }
 
         .cute-card {
-            background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(252,254,251,0.92) 100%);
+            background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(252,254,251,0.94) 100%);
             backdrop-filter: blur(8px);
             border: 2px solid #FFFFFF;
             border-radius: 2rem;
@@ -342,34 +396,34 @@
             transform: translateY(1px) scale(0.98);
         }
 
-        /* ==================== JAPAN KAWAII SAKURA, SPARKLES & MASCOT ==================== */
-        @keyframes sakuraDrift {
+        /* ==================== KAWAII 4-LEAF CLOVER, SPARKLES & MASCOT ==================== */
+        @keyframes cloverDrift {
             0% {
                 transform: translate3d(0, -40px, 0) rotate(0deg) scale(0.85);
                 opacity: 0;
             }
             12% {
-                opacity: 0.92;
+                opacity: 0.94;
             }
             50% {
-                transform: translate3d(var(--sway-mid, 28px), 50vh, 0) rotate(190deg) scale(1);
+                transform: translate3d(var(--sway-mid, 28px), 50vh, 0) rotate(175deg) scale(1);
             }
             88% {
-                opacity: 0.85;
+                opacity: 0.88;
             }
             100% {
-                transform: translate3d(var(--sway-end, -18px), 105vh, 0) rotate(380deg) scale(0.8);
+                transform: translate3d(var(--sway-end, -18px), 105vh, 0) rotate(350deg) scale(0.8);
                 opacity: 0;
             }
         }
-        .sakura-petal {
+        .clover-leaf {
             position: fixed;
-            top: -30px;
+            top: -32px;
             pointer-events: none;
             z-index: 35;
             will-change: transform, opacity;
-            animation: sakuraDrift var(--dur, 11s) linear forwards;
-            filter: drop-shadow(0 2px 4px rgba(229, 122, 155, 0.22));
+            animation: cloverDrift var(--dur, 11s) linear forwards;
+            filter: drop-shadow(0 2px 4px rgba(120, 177, 89, 0.24));
         }
 
         @keyframes kiraTwinkle {
@@ -387,7 +441,7 @@
             pointer-events: none;
             z-index: 35;
             animation: kiraTwinkle var(--twinkle-dur, 3.2s) ease-in-out infinite;
-            text-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 0 12px rgba(229, 122, 155, 0.45);
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 0 12px rgba(120, 177, 89, 0.45);
             user-select: none;
         }
 
@@ -448,23 +502,34 @@
 
     <!-- ==================== LOADER ==================== -->
     <div id="page-loader" class="fixed inset-0 z-[200] bg-gradient-to-br from-white via-[#F3FAEE] to-[#FFF2F6] flex flex-col items-center justify-center gap-3 transition-opacity duration-300">
-        <div class="w-16 h-16 rounded-full bg-white border-2 border-white flex items-center justify-center shadow-soft heart-bounce">
-            <svg class="w-8 h-8 text-candy-pinkDark" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        <div class="w-16 h-16 rounded-full bg-white border-2 border-white flex items-center justify-center shadow-soft heart-bounce p-2.5">
+            <!-- 4-Leaf Clover Loader Icon -->
+            <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+                <path d="M32 34 C32 45, 35 53, 41 59" stroke="#78B159" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 C32 24, 32 28, 32 32 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="1.5"/>
+                <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 C40 32, 36 32, 32 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="1.5"/>
+                <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 C32 40, 32 36, 32 32 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="1.5"/>
+                <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 C24 32, 28 32, 32 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="1.5"/>
+                <circle cx="32" cy="32" r="3" fill="#FADCE6"/>
             </svg>
         </div>
-        <p class="font-cute text-xs font-medium text-candy-text tracking-wide">กำลังโหลดหน้าร้าน...</p>
+        <p class="font-cute text-xs font-medium text-candy-text tracking-wide">กำลังโหลดหน้าร้าน icaresh...</p>
     </div>
 
     <!-- ==================== WELCOME POPUP ==================== -->
     <div id="modal-welcome" onclick="closeWelcomeModal()" class="fixed inset-0 z-[150] hidden bg-black/25 backdrop-blur-xs flex items-center justify-center p-4">
-        <div onclick="event.stopPropagation()" class="bg-gradient-to-b from-white via-white to-[#F6FBF2] w-full max-w-sm rounded-[2.5rem] p-6 text-center space-y-4 border-2 border-white shadow-2xl fade-in">
-            <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-tr from-[#EDF8E6] to-[#FFF2F6] border-2 border-white flex items-center justify-center shadow-soft">
-                <svg class="w-7 h-7 text-candy-pinkDark" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        <div onclick="event.stopPropagation()" class="polka-accent-bg w-full max-w-sm rounded-[2.5rem] p-6 text-center space-y-4 border-2 border-white shadow-2xl fade-in">
+            <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-tr from-[#EDF8E6] to-[#FFF2F6] border-2 border-white flex items-center justify-center shadow-soft p-2.5">
+                <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+                    <path d="M32 34 C32 45, 35 53, 41 59" stroke="#78B159" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 C32 24, 32 28, 32 32 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="1.5"/>
+                    <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 C40 32, 36 32, 32 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="1.5"/>
+                    <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 C32 40, 32 36, 32 32 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="1.5"/>
+                    <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 C24 32, 28 32, 32 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="1.5"/>
+                    <circle cx="32" cy="32" r="3" fill="#E57A9B"/>
                 </svg>
             </div>
-            <div class="space-y-1.5">
+            <div class="space-y-1.5 bg-white/90 rounded-2xl p-3 border border-white">
                 <h3 id="welcome-popup-title" class="font-cute text-base font-medium text-candy-text">ยินดีต้อนรับสู่ icaresh</h3>
                 <p id="welcome-popup-text" class="text-xs text-candy-muted leading-relaxed whitespace-pre-line"></p>
             </div>
@@ -484,8 +549,8 @@
                         ติดต่อ
                     </a>
                 </div>
-                <button onclick="closeWelcomeModal()" class="w-full py-2.5 rounded-full bg-white/80 hover:bg-white text-candy-muted font-medium text-[11px] border-2 border-white transition-all active:scale-98 mt-1">
-                    เข้าชมหน้าหลักร้าน
+                <button onclick="closeWelcomeModal()" class="w-full py-2.5 rounded-full bg-white/90 hover:bg-white text-candy-muted font-medium text-[11px] border-2 border-white transition-all active:scale-98 mt-1">
+                    เข้าชมหน้าหลักร้าน icaresh
                 </button>
             </div>
         </div>
@@ -518,7 +583,7 @@
     </button>
 
     <!-- Main Container -->
-    <div class="w-full max-w-lg md:max-w-3xl lg:max-w-5xl mx-auto flex-1 min-h-screen md:min-h-[calc(100vh-2.5rem)] bg-white/85 relative md:my-5 md:rounded-[2.75rem] shadow-soft border-0 md:border-2 md:border-white pb-28">
+    <div class="w-full max-w-lg md:max-w-3xl lg:max-w-5xl mx-auto flex-1 min-h-screen md:min-h-[calc(100vh-2.5rem)] bg-white/88 relative md:my-5 md:rounded-[2.75rem] shadow-soft border-0 md:border-2 md:border-white pb-28">
 
         <!-- Top Controls Bar -->
         <div class="px-4 md:px-6 pt-4 pb-2 z-30 flex items-center justify-end gap-2">
@@ -531,8 +596,8 @@
         <div id="view-home" class="view-section space-y-6 pb-24 fade-in">
             
             <section class="px-3 md:px-6 pt-1">
-                <div class="bg-white/95 rounded-[2.5rem] border-2 border-white shadow-soft overflow-hidden">
-                    <div class="w-full h-40 md:h-52 banner-pattern relative border-b-2 border-white">
+                <div class="polka-accent-bg rounded-[2.5rem] border-2 border-white shadow-soft overflow-hidden">
+                    <div class="w-full h-44 md:h-56 banner-pattern relative border-b-2 border-white">
                         <img id="home-banner" src="https://i.postimg.cc/BvDthPrR/dawn-hold.jpg" alt="Banner" class="w-full h-full object-cover cursor-pointer" onclick="openLightbox(this.src)" onerror="this.style.display='none'">
                         
                         <div id="store-status-badge" class="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-medium border-2 border-white bg-white/95 backdrop-blur-xs shadow-soft">
@@ -541,21 +606,38 @@
                         </div>
                     </div>
                     
-                    <div class="px-5 md:px-8 pb-6 -mt-12 md:-mt-14 relative z-10 flex flex-col items-center text-center">
-                        <div class="w-24 h-24 md:w-28 md:h-28 rounded-full p-1 bg-gradient-to-tr from-[#C8E8B3] via-white to-[#FADCE6] shadow-soft border-2 border-white relative">
-                            <span class="absolute -top-1.5 -left-1.5 text-sm text-candy-pinkDark animate-pulse select-none pointer-events-none drop-shadow-2xs">✦</span>
-                            <span class="absolute -top-1 right-0 text-xs text-candy-greenDark animate-bounce select-none pointer-events-none drop-shadow-2xs">✧</span>
-                            <img id="home-avatar" src="https://i.postimg.cc/RhbMCMrL/image.png" alt="Profile" class="w-full h-full rounded-full object-cover cursor-pointer" onclick="openLightbox(this.src)" onerror="this.src='https://placehold.co/200x200/C8E8B3/3D4C3E?text=CARE'">
-                            <span class="absolute bottom-0.5 right-0.5 w-6 h-6 rounded-full bg-candy-greenDark text-white flex items-center justify-center text-[11px] font-bold border-2 border-white shadow-xs">✓</span>
+                    <div class="px-5 md:px-8 pb-6 -mt-14 md:-mt-16 relative z-10 flex flex-col items-center text-center">
+                        <!-- Avatar with Custom Frame (https://postimg.cc/94KTsRHW) & NO Checkmark -->
+                        <div class="avatar-frame-wrapper w-24 h-24 md:w-28 md:h-28 mb-2">
+                            <div class="w-full h-full rounded-full p-1 bg-white shadow-soft overflow-hidden">
+                                <img id="home-avatar" src="https://i.postimg.cc/RhbMCMrL/image.png" alt="Profile" class="w-full h-full rounded-full object-cover cursor-pointer" onclick="openLightbox(this.src)" onerror="this.src='https://placehold.co/200x200/C8E8B3/3D4C3E?text=ICARESH'">
+                            </div>
+                            <!-- Profile Frame Overlay -->
+                            <img id="home-avatar-frame" src="https://i.postimg.cc/94KTsRHW/image.png" alt="Profile Frame" class="avatar-frame-overlay" onerror="this.onerror=null; this.src='https://postimg.cc/94KTsRHW';">
                         </div>
                         
-                        <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
-                            <h1 id="home-store-name" class="font-cute text-lg md:text-xl font-medium text-candy-text">Care Official Store</h1>
+                        <!-- Store Name with 4-Leaf Clover Badges -->
+                        <div class="flex flex-wrap items-center justify-center gap-2 mt-2 bg-white/90 px-4 py-1 rounded-full border border-white shadow-2xs">
+                            <svg viewBox="0 0 64 64" class="w-4 h-4 shrink-0" fill="none">
+                                <path d="M32 34 C32 45, 35 53, 41 59" stroke="#78B159" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 C32 24, 32 28, 32 32 Z" fill="#A9DF8B"/>
+                                <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 C40 32, 36 32, 32 32 Z" fill="#78B159"/>
+                                <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 C32 40, 32 36, 32 32 Z" fill="#A9DF8B"/>
+                                <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 C24 32, 28 32, 32 32 Z" fill="#78B159"/>
+                            </svg>
+                            <h1 id="home-store-name" class="font-cute text-lg md:text-xl font-medium text-candy-text">icaresh</h1>
+                            <svg viewBox="0 0 64 64" class="w-4 h-4 shrink-0" fill="none">
+                                <path d="M32 34 C32 45, 35 53, 41 59" stroke="#78B159" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 C32 24, 32 28, 32 32 Z" fill="#A9DF8B"/>
+                                <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 C40 32, 36 32, 32 32 Z" fill="#78B159"/>
+                                <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 C32 40, 32 36, 32 32 Z" fill="#A9DF8B"/>
+                                <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 C24 32, 28 32, 32 32 Z" fill="#78B159"/>
+                            </svg>
                         </div>
 
-                        <p id="home-store-desc" class="text-xs text-candy-muted mt-1 leading-relaxed whitespace-pre-line"></p>
+                        <p id="home-store-desc" class="text-xs text-candy-muted mt-1.5 leading-relaxed whitespace-pre-line bg-white/80 px-3 py-0.5 rounded-full"></p>
                         
-                        <div class="w-full max-w-xl mt-3.5 bg-gradient-to-r from-[#EDF8E6]/90 via-white to-[#FFF2F6]/90 border-2 border-white rounded-[2rem] p-4 shadow-soft">
+                        <div class="w-full max-w-xl mt-3.5 bg-gradient-to-r from-[#EDF8E6]/95 via-white to-[#FFF2F6]/95 border-2 border-white rounded-[2rem] p-4 shadow-soft">
                             <p id="home-highlight-desc" class="text-xs md:text-sm font-medium text-candy-text leading-relaxed whitespace-pre-line"></p>
                         </div>
 
@@ -578,8 +660,15 @@
             <section class="px-4 md:px-6">
                 <div class="bg-white/95 rounded-[2rem] p-4 border-2 border-white shadow-soft">
                     <div class="flex items-start gap-3">
-                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#EDF8E6] to-[#FFF2F6] text-candy-greenDark flex items-center justify-center shrink-0 mt-0.5 shadow-xs border-2 border-white">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#EDF8E6] to-[#FFF2F6] text-candy-greenDark flex items-center justify-center shrink-0 mt-0.5 shadow-xs border-2 border-white p-1.5">
+                            <!-- 4-Leaf Clover Notice Icon -->
+                            <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+                                <path d="M32 34 C32 45, 35 53, 41 59" stroke="#78B159" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 C32 24, 32 28, 32 32 Z" fill="#A9DF8B"/>
+                                <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 C40 32, 36 32, 32 32 Z" fill="#78B159"/>
+                                <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 C32 40, 32 36, 32 32 Z" fill="#A9DF8B"/>
+                                <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 C24 32, 28 32, 32 32 Z" fill="#78B159"/>
+                            </svg>
                         </div>
                         <p id="home-notice" class="text-xs leading-relaxed text-candy-text font-normal whitespace-pre-line"></p>
                     </div>
@@ -591,7 +680,7 @@
                 <div class="flex items-center justify-between px-1">
                     <div class="flex items-center gap-2">
                         <span class="w-2.5 h-5 rounded-full bg-gradient-to-b from-[#78B159] to-[#C8E8B3] border border-white"></span>
-                        <h2 class="font-cute text-sm font-medium text-candy-text">รีวิวการขายจริง</h2>
+                        <h2 class="font-cute text-sm font-medium text-candy-text">รีวิวการขายจริง icaresh</h2>
                     </div>
                     <button onclick="openAllReviewsModal()" class="text-xs font-medium text-candy-text bg-white hover:bg-[#EDF8E6] px-4 py-1.5 rounded-full transition-all border-2 border-white shadow-soft">
                         ดูทั้งหมด (<span id="review-count-badge">0</span>)
@@ -632,7 +721,7 @@
 
             <!-- Movie Guide Section -->
             <section class="px-4 md:px-6">
-                <div class="cute-card p-4 bg-gradient-to-r from-[#FFF2F6]/80 via-white to-[#EDF8E6]/80 flex items-center justify-between rounded-[2.25rem]">
+                <div class="cute-card polka-accent-bg p-4 flex items-center justify-between rounded-[2.25rem]">
                     <div class="flex items-center gap-3">
                         <div class="w-11 h-11 rounded-full bg-white border-2 border-white flex items-center justify-center text-lg shadow-soft shrink-0">
                             <svg class="w-5 h-5 text-candy-pinkDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 7.5h4"/><path d="M3 12h4"/><path d="M3 16.5h4"/><path d="M17 7.5h4"/><path d="M17 12h4"/><path d="M17 16.5h4"/></svg>
@@ -706,7 +795,7 @@
             <div class="px-4 md:px-6 space-y-4">
                 
                 <!-- Movie Guide Link Box -->
-                <div class="cute-card p-4 bg-gradient-to-r from-[#EDF8E6]/80 via-white to-[#FFF2F6]/80 flex items-center justify-between rounded-[2.25rem]">
+                <div class="cute-card polka-accent-bg p-4 flex items-center justify-between rounded-[2.25rem]">
                     <div class="flex items-center gap-2.5">
                         <div class="w-10 h-10 rounded-full bg-white border-2 border-white flex items-center justify-center shadow-soft text-candy-pinkDark shrink-0">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 7.5h4"/><path d="M3 12h4"/><path d="M3 16.5h4"/><path d="M17 7.5h4"/><path d="M17 12h4"/><path d="M17 16.5h4"/></svg>
@@ -752,17 +841,17 @@
             <div class="px-4 md:px-6 max-w-lg mx-auto space-y-4">
                 <div class="text-center pt-2 pb-1 relative">
                     <h1 class="text-xl font-bold tracking-tight text-candy-text flex items-center justify-center gap-2 font-cute">
-                        <span class="text-candy-pinkDark">/</span> care payment <span class="text-candy-greenDark">\</span>
+                        <span class="text-candy-pinkDark">/</span> icaresh payment <span class="text-candy-greenDark">\</span>
                     </h1>
-                    <p class="text-[11px] font-medium text-candy-muted uppercase tracking-widest mt-0.5">ช่องทางชำระเงินของร้าน</p>
+                    <p class="text-[11px] font-medium text-candy-muted uppercase tracking-widest mt-0.5">ช่องทางชำระเงินของร้าน icaresh</p>
                 </div>
 
-                <div class="bg-gradient-to-b from-white via-[#F9FDF7] to-[#FFF6F9] backdrop-blur-md rounded-[2.5rem] p-5 border-2 border-white shadow-soft relative overflow-hidden space-y-4 text-center">
+                <div class="polka-accent-bg backdrop-blur-md rounded-[2.5rem] p-5 border-2 border-white shadow-soft relative overflow-hidden space-y-4 text-center">
                     
                     <div id="payment-qr-wrapper" class="flex flex-col items-center justify-center"></div>
 
                     <div class="space-y-4 text-center">
-                        <p class="text-xs font-medium leading-relaxed text-candy-text">
+                        <p class="text-xs font-medium leading-relaxed text-candy-text bg-white/90 py-2 px-3 rounded-2xl border border-white">
                             โอนเข้าบัญชีด้านล่างได้เลยงับ<br>
                             <span class="text-[11px] text-candy-muted">กดที่การ์ดบัญชีเพื่อคัดลอกเลขบัญชีได้ทันที</span>
                         </p>
@@ -817,7 +906,7 @@
                     <button onclick="closeModal('modal-all-reviews')" class="w-8 h-8 rounded-full bg-[#FFF2F6] hover:bg-[#FADCE6] border-2 border-white text-candy-pinkDark flex items-center justify-center text-xs shadow-soft transition-all active:scale-95" title="ย้อนกลับ">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
                     </button>
-                    <h3 class="font-cute font-medium text-sm text-candy-text">รีวิวการขายทั้งหมด</h3>
+                    <h3 class="font-cute font-medium text-sm text-candy-text">รีวิวการขายทั้งหมด (icaresh)</h3>
                 </div>
                 <button onclick="closeModal('modal-all-reviews')" class="w-8 h-8 rounded-full bg-white border-2 border-white text-candy-muted flex items-center justify-center shadow-soft">✕</button>
             </div>
@@ -843,26 +932,26 @@
         </div>
     </div>
 
-    <!-- ==================== KAWAII SAKURA & KIRA-KIRA LAYER ==================== -->
-    <div id="kawaii-sakura-layer" class="fixed inset-0 pointer-events-none z-[35] overflow-hidden"></div>
+    <!-- ==================== KAWAII 4-LEAF CLOVER & KIRA-KIRA LAYER ==================== -->
+    <div id="kawaii-clover-layer" class="fixed inset-0 pointer-events-none z-[35] overflow-hidden"></div>
 
     <!-- ==================== KAWAII CHIBI MASCOT WIDGET ==================== -->
     <div id="kawaii-mascot-widget" class="fixed bottom-24 right-3 sm:right-6 z-30 flex flex-col items-end gap-1.5 select-none">
         <!-- Manga Speech Bubble -->
-        <div id="mascot-speech-bubble" onclick="interactWithMascot(event)" class="speech-pop cursor-pointer max-w-[175px] bg-white/95 backdrop-blur-md border-2 border-white rounded-[1.35rem] rounded-br-sm px-3 py-2 shadow-pinkGlow relative group transition-transform hover:scale-102">
+        <div id="mascot-speech-bubble" onclick="interactWithMascot(event)" class="speech-pop cursor-pointer max-w-[185px] bg-white/95 backdrop-blur-md border-2 border-white rounded-[1.35rem] rounded-br-sm px-3 py-2 shadow-pinkGlow relative group transition-transform hover:scale-102">
             <button onclick="toggleMascotMinimize(event)" class="absolute -top-2 -left-2 w-5 h-5 rounded-full bg-[#FFF2F6] hover:bg-[#FADCE6] text-candy-pinkDark text-[10px] font-bold border border-white shadow-2xs flex items-center justify-center opacity-85 hover:opacity-100" title="ซ่อนน้องมาสคอต">✕</button>
-            <p id="mascot-speech-text" class="font-cute text-[11px] leading-snug text-candy-text text-center">いらっしゃいませ ✿<br><span class="text-[10px] text-candy-pinkDark">ยินดีต้อนรับสู่ร้านแคร์งับ ♡</span></p>
+            <p id="mascot-speech-text" class="font-cute text-[11px] leading-snug text-candy-text text-center">いらっしゃいませ 🍀<br><span class="text-[10px] text-candy-pinkDark">ยินดีต้อนรับสู่ร้าน icaresh งับ ♡</span></p>
         </div>
 
-        <!-- Chibi Kawaii Bunny-Cat Mascot SVG -->
-        <div id="mascot-avatar-btn" onclick="interactWithMascot(event)" class="mascot-idle cursor-pointer relative w-16 h-16 sm:w-[70px] sm:h-[70px] flex items-center justify-center drop-shadow-md active:scale-90 transition-transform" title="จิ้มน้องมาสคอตเพื่อทัก LINE ได้เลยงับ!">
+        <!-- Chibi Kawaii Bunny-Cat Mascot SVG with 4-Leaf Clover Pin -->
+        <div id="mascot-avatar-btn" onclick="interactWithMascot(event)" class="mascot-idle cursor-pointer relative w-16 h-16 sm:w-[70px] sm:h-[70px] flex items-center justify-center drop-shadow-md active:scale-90 transition-transform" title="จิ้มน้องมาสคอตเพื่อทัก LINE icaresh ได้เลยงับ!">
             <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
                 <!-- Soft Pastel Aura -->
                 <circle cx="60" cy="68" r="44" fill="url(#mascotAura)" opacity="0.7"/>
                 <defs>
                     <radialGradient id="mascotAura" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#FFF2F6"/>
-                        <stop offset="70%" stop-color="#EDF8E6"/>
+                        <stop offset="0%" stop-color="#EDF8E6"/>
+                        <stop offset="70%" stop-color="#FFF2F6"/>
                         <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
                     </radialGradient>
                 </defs>
@@ -872,10 +961,14 @@
                 <!-- Right Bunny Ear -->
                 <path d="M80 46 C89 16, 74 10, 68 40 Z" fill="#FFFFFF" stroke="#E57A9B" stroke-width="2.6" stroke-linejoin="round"/>
                 <path d="M78 42 C83 22, 75 19, 71 39 Z" fill="#FADCE6"/>
-                <!-- Cute Mint-Pink Ribbon Bow on Left Ear -->
-                <path d="M35 36 L25 30 L27 42 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M35 36 L43 29 L42 41 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="1.8" stroke-linejoin="round"/>
-                <circle cx="35" cy="36" r="3.5" fill="#FADCE6" stroke="#E57A9B" stroke-width="1.6"/>
+                <!-- Cute 4-Leaf Clover Pin on Left Ear -->
+                <g transform="translate(26, 26) scale(0.32)">
+                    <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="3"/>
+                    <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="3"/>
+                    <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="3"/>
+                    <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="3"/>
+                    <circle cx="32" cy="32" r="4" fill="#FADCE6"/>
+                </g>
                 <!-- Chibi Round Face -->
                 <ellipse cx="60" cy="68" rx="34" ry="29" fill="#FFFFFF" stroke="#E57A9B" stroke-width="2.6"/>
                 <!-- Rosy Kawaii Cheeks -->
@@ -896,20 +989,26 @@
                 <!-- Cute Cat/Bunny W Mouth & Nose -->
                 <ellipse cx="60" cy="68.5" rx="2.4" ry="1.6" fill="#E57A9B"/>
                 <path d="M54 72 Q57 76 60 72 Q63 76 66 72" fill="none" stroke="#3D4C3E" stroke-width="2" stroke-linecap="round"/>
-                <!-- Little Paws Holding a Pastel Heart -->
-                <path d="M60 95 C52 88, 46 82, 51 77 C54 74, 58 76, 60 79 C62 76, 66 74, 69 77 C74 82, 68 88, 60 95 Z" fill="#FADCE6" stroke="#E57A9B" stroke-width="1.8"/>
+                <!-- Little Paws Holding a Pastel 4-Leaf Clover -->
+                <g transform="translate(46, 73) scale(0.44)">
+                    <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="2.5"/>
+                    <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="2.5"/>
+                    <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="2.5"/>
+                    <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="2.5"/>
+                    <circle cx="32" cy="32" r="4" fill="#FADCE6"/>
+                </g>
                 <ellipse cx="47" cy="86" rx="6.5" ry="5" fill="#FFFFFF" stroke="#E57A9B" stroke-width="2"/>
                 <ellipse cx="73" cy="86" rx="6.5" ry="5" fill="#FFFFFF" stroke="#E57A9B" stroke-width="2"/>
                 <!-- Mini Floating Sparkles -->
-                <text x="88" y="45" font-size="12" fill="#E57A9B">✦</text>
-                <text x="18" y="55" font-size="11" fill="#78B159">✧</text>
+                <text x="88" y="45" font-size="12" fill="#78B159">✦</text>
+                <text x="18" y="55" font-size="11" fill="#E57A9B">✧</text>
             </svg>
         </div>
     </div>
 
     <!-- Minimized Mascot Restore Pill -->
     <button id="kawaii-mascot-restore" onclick="toggleMascotMinimize(event)" class="hidden fixed bottom-24 right-3 sm:right-6 z-30 w-11 h-11 rounded-full bg-white/95 border-2 border-white shadow-pinkGlow flex items-center justify-center text-base hover:scale-105 active:scale-95 transition-transform" title="เรียกน้องมาสคอตกลับมา">
-        🐰
+        🍀
     </button>
 
     <!-- ==================== FLOATING ISLAND NAVIGATION BAR ==================== -->
@@ -942,7 +1041,7 @@
                     <button onclick="closeModal('modal-order-id')" class="w-8 h-8 rounded-full bg-[#FFF2F6] hover:bg-[#FADCE6] border-2 border-white text-candy-pinkDark flex items-center justify-center text-xs shadow-soft transition-all active:scale-95" title="ย้อนกลับ">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
                     </button>
-                    <h3 class="font-cute font-medium text-sm text-candy-text">สอบถามสั่งซื้อไอดีเกม</h3>
+                    <h3 class="font-cute font-medium text-sm text-candy-text">สอบถามสั่งซื้อไอดีเกม (icaresh)</h3>
                 </div>
                 <button onclick="closeModal('modal-order-id')" class="w-8 h-8 rounded-full bg-white border-2 border-white text-candy-muted flex items-center justify-center shadow-soft">✕</button>
             </div>
@@ -977,7 +1076,7 @@
                     <span>คัดลอกแบบฟอร์มสั่งซื้อ</span>
                 </button>
                 <a id="modal-id-contact-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-full bg-white hover:bg-[#FFF2F6] text-candy-text font-medium text-xs flex items-center justify-center gap-2 transition-all border-2 border-white shadow-soft">
-                    <span>ทักแชทเพื่อส่งฟอร์ม</span>
+                    <span>ทักแชท icaresh เพื่อส่งฟอร์ม</span>
                 </a>
             </div>
         </div>
@@ -1047,7 +1146,7 @@
             <div class="p-5 overflow-y-auto space-y-4 text-xs">
                 <div class="text-center pb-1">
                     <h1 class="text-lg font-bold tracking-tight text-candy-text flex items-center justify-center gap-2 font-cute">
-                        <span class="text-candy-pinkDark">/</span> care payment <span class="text-candy-greenDark">\</span>
+                        <span class="text-candy-pinkDark">/</span> icaresh payment <span class="text-candy-greenDark">\</span>
                     </h1>
                 </div>
 
@@ -1079,7 +1178,7 @@
                     <ol class="list-decimal list-inside space-y-1 text-[11px] text-candy-text leading-relaxed">
                         <li>สแกน QR Code หรือคัดลอกเลขบัญชีด้านบนเพื่อโอนเงินตามยอด</li>
                         <li>กดปุ่ม <b class="text-candy-greenDark">"คัดลอกข้อมูลสั่งซื้อพร้อมโน๊ตสลิป"</b> ด้านล่าง</li>
-                        <li>ส่งสลิปโอนเงินพร้อมวางข้อความที่คัดลอกในแชทร้านเพื่อรับแอพทันที</li>
+                        <li>ส่งสลิปโอนเงินพร้อมวางข้อความที่คัดลอกในแชทร้าน icaresh เพื่อรับแอพทันที</li>
                     </ol>
                 </div>
 
@@ -1119,7 +1218,7 @@
             <div class="bg-white/90 px-5 py-3.5 border-b-2 border-white flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2">
                     <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-[#78B159] to-[#E57A9B] border border-white"></span>
-                    <h2 class="font-cute font-medium text-sm text-candy-text">ระบบหลังบ้าน (Admin Panel)</h2>
+                    <h2 class="font-cute font-medium text-sm text-candy-text">ระบบหลังบ้าน icaresh (Admin Panel)</h2>
                 </div>
                 <div class="flex items-center gap-2">
                     <button id="admin-logout-btn" onclick="adminLogout()" class="hidden text-[11px] text-candy-pinkDark hover:bg-[#FFF2F6] px-3 py-1 rounded-full bg-white border-2 border-white shadow-2xs">ล็อกเอาท์</button>
@@ -1133,7 +1232,7 @@
                     <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 </div>
                 <div>
-                    <h3 class="font-cute font-medium text-base text-candy-text">เข้าสู่ระบบจัดการร้านค้า</h3>
+                    <h3 class="font-cute font-medium text-base text-candy-text">เข้าสู่ระบบจัดการร้าน icaresh</h3>
                     <p class="text-xs text-candy-muted mt-1">รหัสผ่านเริ่มต้น: <span class="font-semibold text-candy-greenDark">1234</span></p>
                 </div>
                 <div class="w-full max-w-xs space-y-3">
@@ -1255,7 +1354,7 @@
                                     <p class="font-cute text-xs font-medium text-candy-pinkDark">ตั้งค่าน้องมาสคอต & ลิงก์ LINE</p>
                                     <div>
                                         <label class="block text-[11px] text-candy-muted mb-1">ข้อความกล่องคำพูดมาสคอต (1 บรรทัด = 1 ข้อความสลับอัตโนมัติ | ใช้เครื่องหมาย | เพื่อแบ่งบรรทัดบน-ล่าง)</label>
-                                        <textarea id="adm-mascot-lines" rows="4" placeholder="ยินดีต้อนรับงับ ✿ | จิ้มน้องทัก LINE ได้เลย ♡" class="w-full px-3.5 py-2 rounded-2xl candy-input text-xs text-candy-text leading-relaxed"></textarea>
+                                        <textarea id="adm-mascot-lines" rows="4" placeholder="ยินดีต้อนรับสู่ร้าน icaresh งับ 🍀 | จิ้มน้องทัก LINE ได้เลย ♡" class="w-full px-3.5 py-2 rounded-2xl candy-input text-xs text-candy-text leading-relaxed"></textarea>
                                     </div>
                                     <div>
                                         <label class="block text-[11px] text-candy-muted mb-1">ลิงก์ LINE เมื่อจิ้มมาสคอต (เว้นว่างไว้จะดึงจากลิงก์ "ติดต่อด่วน" ให้อัตโนมัติ)</label>
@@ -1508,13 +1607,13 @@
     <script>
         (function initManifest() {
             const manifest = {
-                name: "Care Official Store",
-                short_name: "Care Store",
+                name: "icaresh",
+                short_name: "icaresh",
                 start_url: ".",
                 display: "standalone",
                 background_color: "#FDFDFB",
                 theme_color: "#C8E8B3",
-                icons: [{ src: "https://placehold.co/192x192/C8E8B3/3D4C3E.png?text=CS", sizes: "192x192", type: "image/png" }]
+                icons: [{ src: "https://placehold.co/192x192/C8E8B3/3D4C3E.png?text=IC", sizes: "192x192", type: "image/png" }]
             };
             const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
             document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(blob));
@@ -1522,22 +1621,22 @@
 
         const DEFAULT_DATA = {
             store: {
-                name: "Care Official Store",
+                name: "icaresh",
                 isOpen: true,
                 banner: "https://i.postimg.cc/BvDthPrR/dawn-hold.jpg",
                 avatar: "https://i.postimg.cc/RhbMCMrL/image.png",
-                desc: "ยินดีต้อนรับลูกค้าทุกท่านนะครับ ร้านแคร์ยินดีให้บริการ",
-                highlightDesc: "รับซื้อ-ขายไอดีเกม และแอพพรีเมียมราคาประหยัด เช็คเครดิตมั่นใจก่อนซื้อ ปลอดภัย ยินดีผ่านกลาง",
-                notice: "ส่องหน้าร้านแคร์ เช็คเครดิตมั่นใจแล้ว เลือกซื้อสินค้า สั่งซื้อ ต้องทักหาแคร์ เพื่อรับสินค้ากับแคร์ส่วนตัวทั้งหมดนะคะ\nหากตอบช้ากดโทรตามได้เลยค่ะ",
-                idRules: "1. วางดาวน์ตามกำหนด แจ้งสลิปในแชทเพื่อรับข้อมูลเปลี่ยนรหัสทันที\n2. ผ่อนครบตามงวดรับไอดีถาวร ปลอดภัย 100%\n3. หากผิดนัดชำระเกินกำหนด ขออนุญาตยึดเงินดาวน์และนำไอดีลงขายใหม่โดยไม่คืนเงินทุกกรณี\n4. ซื้อสดเปลี่ยนรหัสและผูกเมล/เบอร์ใหม่ได้ทันทีหลังโอน",
+                desc: "ยินดีต้อนรับลูกค้าทุกท่านนะครับ ร้าน icaresh ยินดีให้บริการ",
+                highlightDesc: "รับซื้อ-ขายไอดีเกม และแอพพรีเมียมราคาประหยัด เช็คเครดิต icaresh มั่นใจก่อนซื้อ ปลอดภัย ยินดีผ่านกลาง",
+                notice: "ส่องหน้าร้าน icaresh เช็คเครดิตมั่นใจแล้ว เลือกซื้อสินค้า สั่งซื้อ ต้องทักหา icaresh เพื่อรับสินค้ากับ icaresh ส่วนตัวทั้งหมดนะคะ\nหากตอบช้ากดโทรตามได้เลยค่ะ",
+                idRules: "1. วางดาวน์ตามกำหนด แจ้งสลิปในแชท icaresh เพื่อรับข้อมูลเปลี่ยนรหัสทันที\n2. ผ่อนครบตามงวดรับไอดีถาวร ปลอดภัย 100%\n3. หากผิดนัดชำระเกินกำหนด ขออนุญาตยึดเงินดาวน์และนำไอดีลงขายใหม่โดยไม่คืนเงินทุกกรณี\n4. ซื้อสดเปลี่ยนรหัสและผูกเมล/เบอร์ใหม่ได้ทันทีหลังโอน",
                 welcomeEnabled: true,
                 welcomeTitle: "ยินดีต้อนรับสู่ icaresh",
-                welcomeText: "hi hi หวัดดีค่ะ เว็บรวมสินค้า เช็คเครดิตก่อนซื้อ\nกดจิ้มเลือกซื้อได้เลย แคร์รวมมาให้แล้วงับ",
-                musicTitle: "Pastel Music Box (เพลงร้านแคร์)",
+                welcomeText: "hi hi หวัดดีค่ะ เว็บรวมสินค้า เช็คเครดิตก่อนซื้อ\nกดจิ้มเลือกซื้อได้เลย icaresh รวมมาให้แล้วงับ",
+                musicTitle: "Pastel Clover Box (เพลงร้าน icaresh)",
                 musicUrl: "builtin://pastel-music-box",
                 playlist: [
                     {
-                        title: "Pastel Music Box (เพลงร้านแคร์)",
+                        title: "Pastel Clover Box (เพลงร้าน icaresh)",
                         url: "builtin://pastel-music-box"
                     },
                     {
@@ -1551,26 +1650,26 @@
                 btn2Url: "https://facebook.com",
                 btn3Label: "เครดิตแอพพรี",
                 btn3Url: "https://instagram.com",
-                showcaseTitle: "สินค้าอื่น ๆ และผลงานของร้าน",
-                qrCodeImg: "https://placehold.co/320x320/FFFFFF/78B159?text=SCAN+QR+CODE",
+                showcaseTitle: "สินค้าอื่น ๆ และผลงานของร้าน icaresh",
+                qrCodeImg: "https://placehold.co/320x320/FFFFFF/78B159?text=ICARESH+QR",
                 mascotLines: [
-                    "いらっしゃいませ ✿ | ยินดีต้อนรับสู่ร้านแคร์งับ ♡",
-                    "かわいくてあんしん ✧ | เช็คเครดิตก่อนซื้อได้เลยน้า",
+                    "いらっしゃいませ 🍀 | ยินดีต้อนรับสู่ร้าน icaresh งับ ♡",
+                    "かわいくてあんしん ✧ | เช็คเครดิต icaresh ก่อนซื้อได้เลยน้า",
                     "おすすめアプリ ♪ | แอพพรีราคาประหยัดพร้อมส่ง!",
-                    "ゲームIDもあるよ ✿ | ไอดีเกมผ่อนได้ วางดาวน์ได้เลย",
-                    "ありがとう〜 ♡ | จิ้มน้องทักแชท LINE ได้เลยงับ"
+                    "ゲームIDもあるよ 🍀 | ไอดีเกมผ่อนได้ วางดาวน์ได้เลย",
+                    "ありがとう〜 ♡ | จิ้มน้องทักแชท icaresh ได้เลยงับ"
                 ],
                 mascotLineUrl: ""
             },
             banks: [
                 {
                     bankTitle: "กสิกรไทย",
-                    accountName: "สมชาย ใจดีงาม",
+                    accountName: "icaresh store",
                     accountNumber: "123-4-56789-0"
                 },
                 {
                     bankTitle: "ทรูมันนี่ วอลเล็ท",
-                    accountName: "สมชาย ใจดีงาม",
+                    accountName: "icaresh store",
                     accountNumber: "081-234-5678"
                 }
             ],
@@ -1904,7 +2003,7 @@
             ]
         };
 
-        const STORAGE_KEY = "care_storefront_candy_soft_v10";
+        const STORAGE_KEY = "icaresh_storefront_clover_polka_v1";
         let selectedAppCategory = "ทั้งหมด";
         let appData = loadAppData();
         let selectedDayIndex = {};
@@ -2081,7 +2180,7 @@
         let currentTrackIndex = 0;
         let hasAutoStartedMusic = false;
         let userExplicitlyMuted = false;
-        let activeAudioMode = "none"; // "html5" | "youtube" | "builtin" | "none"
+        let activeAudioMode = "none";
         const resolvedBlobUrls = {};
 
         // ==================== INDEXEDDB AUDIO STORAGE ====================
@@ -2162,7 +2261,6 @@
             if (url.startsWith("idb://") || url.startsWith("builtin://") || url.startsWith("data:") || url.startsWith("blob:")) {
                 return url;
             }
-            // Google Drive share link -> direct download/stream link
             const gdriveFileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
             if (gdriveFileMatch && gdriveFileMatch[1]) {
                 return `https://docs.google.com/uc?export=download&id=${gdriveFileMatch[1]}`;
@@ -2171,13 +2269,11 @@
             if (gdriveOpenMatch && gdriveOpenMatch[1]) {
                 return `https://docs.google.com/uc?export=download&id=${gdriveOpenMatch[1]}`;
             }
-            // Dropbox link -> raw=1
             if (url.includes("dropbox.com/")) {
                 if (url.includes("dl=0")) return url.replace("dl=0", "raw=1");
                 if (url.includes("dl=1")) return url.replace("dl=1", "raw=1");
                 if (!url.includes("raw=1")) return url + (url.includes("?") ? "&raw=1" : "?raw=1");
             }
-            // GitHub blob -> raw.githubusercontent.com
             if (url.includes("github.com/") && url.includes("/blob/")) {
                 return url.replace("github.com/", "raw.githubusercontent.com/").replace("/blob/", "/");
             }
@@ -2448,7 +2544,6 @@
             const rawUrl = track.url.trim();
             const ytId = extractYouTubeVideoId(rawUrl);
 
-            // 1) YouTube Track
             if (ytId) {
                 activeAudioMode = "youtube";
                 pendingYtVideoId = ytId;
@@ -2467,7 +2562,6 @@
                 return;
             }
 
-            // 2) Built-in Music Box Track
             if (rawUrl.startsWith("builtin://")) {
                 activeAudioMode = "builtin";
                 if (autoPlay) {
@@ -2483,7 +2577,6 @@
                 return;
             }
 
-            // 3) HTML5 Audio (Uploaded IDB Blob / Direct MP3 / Google Drive / Dropbox)
             activeAudioMode = "html5";
             const audio = document.getElementById("store-audio-player");
             if (!audio) return;
@@ -2500,7 +2593,6 @@
                 }
                 audio.loop = (list.length === 1);
                 audio.onerror = function() {
-                    // Fallback retry for Google Drive links if export=download fails
                     if (audio.src.includes("docs.google.com/uc?export=download&id=")) {
                         const fallbackDrive = audio.src.replace("docs.google.com/uc?export=download&id=", "drive.google.com/uc?export=open&id=");
                         if (audio.src !== fallbackDrive) {
@@ -2534,7 +2626,6 @@
                 }
             };
 
-            // Fast synchronous path if already cached in resolvedBlobUrls or normal URL
             if (rawUrl.startsWith("idb://") && resolvedBlobUrls[rawUrl]) {
                 startHtml5Audio(resolvedBlobUrls[rawUrl]);
             } else if (!rawUrl.startsWith("idb://")) {
@@ -2660,7 +2751,6 @@
                 showToast(`แก้ไขเพลง "${trackTitle}" เรียบร้อย`);
             } else {
                 const trackTitle = title || `เพลงที่ ${appData.store.playlist.length + 1}`;
-                // Insert newly added track at #1 (main track) so it plays immediately!
                 appData.store.playlist.unshift({ title: trackTitle, url });
                 targetIdx = 0;
                 showToast(`เพิ่ม "${trackTitle}" เป็นเพลงหลักและเริ่มเล่นแล้ว`);
@@ -2742,7 +2832,6 @@
             }
         }
 
-        // Auto-start music on ANY first real user interaction (click / touchend / pointerdown)
         function handleFirstUserGestureForMusic(e) {
             if (userExplicitlyMuted || hasAutoStartedMusic || isPlayingMusic) return;
             if (e.target && e.target.closest("#floating-music-btn")) return;
@@ -3101,11 +3190,11 @@
         }
 
         function renderShowcaseSection() {
-            document.getElementById("showcase-section-title").innerText = appData.store.showcaseTitle || "สินค้าอื่น ๆ และผลงานของร้าน";
+            document.getElementById("showcase-section-title").innerText = appData.store.showcaseTitle || "สินค้าอื่น ๆ และผลงานของร้าน icaresh";
             const items = appData.showcaseItems || [];
             const grid = document.getElementById("home-showcase-grid");
             if (items.length === 0) {
-                grid.innerHTML = `<div class="col-span-full cute-card py-8 px-4 text-center text-xs text-candy-muted rounded-[2rem]">กำลังอัปเดตผลงานและสินค้าเพิ่มเติม...</div>`;
+                grid.innerHTML = `<div class="col-span-full cute-card py-8 px-4 text-center text-xs text-candy-muted rounded-[2rem]">กำลังอัปเดตผลงานและสินค้าเพิ่มเติมของร้าน icaresh...</div>`;
                 return;
             }
             grid.innerHTML = items.map(item => `
@@ -3124,7 +3213,7 @@
             const qrHtml = qrUrl ? `
                 <div class="p-4 bg-white rounded-[2rem] border-2 border-white shadow-soft inline-flex flex-col items-center gap-2">
                     <div class="w-44 h-44 rounded-2xl overflow-hidden bg-white border-2 border-white shadow-2xs flex items-center justify-center">
-                        <img src="${qrUrl}" alt="QR Code รับเงิน" onclick="openLightbox('${qrUrl}')" class="w-full h-full object-contain cursor-pointer" onerror="this.src='https://placehold.co/300x300/EDF8E6/78B159?text=QR+CODE'">
+                        <img src="${qrUrl}" alt="QR Code รับเงิน" onclick="openLightbox('${qrUrl}')" class="w-full h-full object-contain cursor-pointer" onerror="this.src='https://placehold.co/300x300/EDF8E6/78B159?text=ICARESH+QR'">
                     </div>
                     <span class="text-[11px] font-medium text-candy-greenDark bg-[#EDF8E6] px-3 py-0.5 rounded-full border border-white">แตะที่รูปเพื่อขยาย QR Code</span>
                 </div>
@@ -3193,7 +3282,7 @@
             const cust = document.getElementById("form-id-customer").value.trim() || "-";
             const type = document.getElementById("form-id-type").value;
             const contact = document.getElementById("form-id-contact").value.trim() || "-";
-            const text = `แบบฟอร์มสั่งซื้อ/สอบถามไอดีเกม\nรหัส: ${currentOrderingGameId.code} | ${currentOrderingGameId.name}\nราคา: ${currentOrderingGameId.price} ฿ (${type})\nชื่อลูกค้า: ${cust}\nติดต่อ: ${contact}`;
+            const text = `แบบฟอร์มสั่งซื้อ/สอบถามไอดีเกม (ร้าน icaresh)\nรหัส: ${currentOrderingGameId.code} | ${currentOrderingGameId.name}\nราคา: ${currentOrderingGameId.price} ฿ (${type})\nชื่อลูกค้า: ${cust}\nติดต่อ: ${contact}`;
             copyStringToClipboard(text, "คัดลอกแบบฟอร์มสำเร็จแล้ว");
         }
 
@@ -3230,7 +3319,7 @@
         function copyAppOrderSummary() {
             if (!currentOrderingApp) return;
             const { app, days, price, platform } = currentOrderingApp;
-            const text = `*โน๊ตสลิปกำกับ * ซื้อขายกับแคร์ : ${app.name} (${platform} / ${days})\nยอดโอน: ${price} ฿`;
+            const text = `*โน๊ตสลิปกำกับ * ซื้อขายกับ icaresh : ${app.name} (${platform} / ${days})\nยอดโอน: ${price} ฿`;
             copyStringToClipboard(text, "คัดลอกข้อมูลสั่งซื้อพร้อมโน๊ตสลิปเรียบร้อย");
         }
 
@@ -3258,7 +3347,7 @@
         function verifyAdminLogin() {
             if (document.getElementById("admin-password-input").value === "1234") {
                 isAdminAuthenticated = true;
-                showToast("เข้าสู่ระบบหลังบ้านสำเร็จ");
+                showToast("เข้าสู่ระบบหลังบ้าน icaresh สำเร็จ");
                 showAdminDashboard();
             } else {
                 showToast("รหัสผ่านไม่ถูกต้อง (1234)");
@@ -3371,7 +3460,7 @@
                 .filter(line => line !== "");
             appData.store.mascotLineUrl = document.getElementById("adm-mascot-line-url").value.trim();
             saveAppData();
-            showToast("บันทึกข้อมูลร้านสำเร็จ");
+            showToast("บันทึกข้อมูลร้าน icaresh สำเร็จ");
         }
 
         function updateAppImgPreview() {
@@ -3746,7 +3835,7 @@
         }
 
         function saveShowcaseItem() {
-            appData.store.showcaseTitle = document.getElementById("adm-show-sec-title").value.trim() || "สินค้าอื่น ๆ และผลงานของร้าน";
+            appData.store.showcaseTitle = document.getElementById("adm-show-sec-title").value.trim() || "สินค้าอื่น ๆ และผลงานของร้าน icaresh";
             const title = document.getElementById("adm-show-title").value.trim();
             const desc = document.getElementById("adm-show-desc").value.trim();
             const img = document.getElementById("adm-show-img").value.trim() || "";
