@@ -78,6 +78,27 @@
             `;
         }
 
+        /* ==================== FULL SAKURA BLOSSOM ICON SVG HELPER ==================== */
+        function getSakuraBlossomSvg(fill = '#F7B7CC', accent = '#E57A9B', className = 'w-full h-full') {
+            return `
+                <svg viewBox="0 0 64 64" class="${className}" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="translate(32, 32)">
+                        <path d="M0 -5 C-5 -15, -11 -24, 0 -27 C11 -24, 5 -15, 0 -5 Z" fill="${fill}" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path d="M0 -5 C-5 -15, -11 -24, 0 -27 C11 -24, 5 -15, 0 -5 Z" transform="rotate(72)" fill="${fill}" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path d="M0 -5 C-5 -15, -11 -24, 0 -27 C11 -24, 5 -15, 0 -5 Z" transform="rotate(144)" fill="${fill}" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path d="M0 -5 C-5 -15, -11 -24, 0 -27 C11 -24, 5 -15, 0 -5 Z" transform="rotate(216)" fill="${fill}" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path d="M0 -5 C-5 -15, -11 -24, 0 -27 C11 -24, 5 -15, 0 -5 Z" transform="rotate(288)" fill="${fill}" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/>
+                        <circle cx="0" cy="0" r="4.5" fill="#FFF2F6" stroke="${accent}" stroke-width="1.6"/>
+                        <circle cx="0" cy="-2" r="1.2" fill="${accent}"/>
+                        <circle cx="2" cy="-0.6" r="1.2" fill="${accent}"/>
+                        <circle cx="1.2" cy="1.8" r="1.2" fill="${accent}"/>
+                        <circle cx="-1.2" cy="1.8" r="1.2" fill="${accent}"/>
+                        <circle cx="-2" cy="-0.6" r="1.2" fill="${accent}"/>
+                    </g>
+                </svg>
+            `;
+        }
+
         /* ==================== KAWAII SAKURA PETALS, SPARKLES & MASCOT ENGINE ==================== */
         const KAWAII_MASCOT_LINES = [
             'いらっしゃいませ 🌸<br><span class="text-[10px] text-candy-pinkDark">ยินดีต้อนรับสู่ร้าน icaresh งับ ♡</span>',
@@ -320,26 +341,6 @@
 
         .banner-pattern {
             background: linear-gradient(120deg, #EDF8E6 0%, #FFFFFF 55%, #FFF2F6 100%);
-        }
-
-        .avatar-frame-wrapper {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .avatar-frame-overlay {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 132%;
-            height: 132%;
-            max-width: none;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            z-index: 20;
-            object-fit: contain;
         }
 
         ::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -638,30 +639,17 @@
                         </div>
                     </div>
                     
+                    <!-- Clean circular avatar without frame overlay -->
                     <div class="px-5 md:px-8 pb-6 -mt-14 md:-mt-16 relative z-10 flex flex-col items-center text-center">
-                        <div class="avatar-frame-wrapper w-24 h-24 md:w-28 md:h-28 mb-2">
-                            <div class="w-full h-full rounded-full p-1 bg-white shadow-soft overflow-hidden">
-                                <img id="home-avatar" src="https://i.postimg.cc/RhbMCMrL/image.png" alt="Profile" class="w-full h-full rounded-full object-cover cursor-pointer" onclick="openLightbox(this.src)" onerror="this.src='https://placehold.co/200x200/C8E8B3/3D4C3E?text=ICARESH'">
-                            </div>
-                            <img id="home-avatar-frame" src="https://i.postimg.cc/94KTsRHW/image.png" alt="Profile Frame" class="avatar-frame-overlay" onerror="this.style.display='none'">
+                        <div class="w-24 h-24 md:w-28 md:h-28 mb-2 rounded-full p-1 bg-white border-2 border-white shadow-soft overflow-hidden flex items-center justify-center">
+                            <img id="home-avatar" src="https://i.postimg.cc/RhbMCMrL/image.png" alt="Profile" class="w-full h-full rounded-full object-cover cursor-pointer" onclick="openLightbox(this.src)" onerror="this.src='https://placehold.co/200x200/C8E8B3/3D4C3E?text=ICARESH'">
                         </div>
                         
+                        <!-- Store name flanked by the exact 🌸 icon from tap sparkles -->
                         <div class="flex flex-wrap items-center justify-center gap-2 mt-2 bg-white px-4 py-1 rounded-full border border-white shadow-2xs">
-                            <svg viewBox="0 0 64 64" class="w-4 h-4 shrink-0" fill="none">
-                                <path d="M32 34 C32 45, 35 53, 41 59" stroke="#78B159" stroke-width="3.5" stroke-linecap="round"/>
-                                <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 C32 24, 32 28, 32 32 Z" fill="#A9DF8B"/>
-                                <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 C40 32, 36 32, 32 32 Z" fill="#78B159"/>
-                                <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 C32 40, 32 36, 32 32 Z" fill="#A9DF8B"/>
-                                <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 C24 32, 28 32, 32 32 Z" fill="#78B159"/>
-                            </svg>
+                            <span aria-hidden="true" class="text-base md:text-lg leading-none select-none shrink-0 inline-flex items-center justify-center">🌸</span>
                             <h1 id="home-store-name" class="font-cute text-lg md:text-xl font-medium text-candy-text">icaresh</h1>
-                            <svg viewBox="0 0 64 64" class="w-4 h-4 shrink-0" fill="none">
-                                <path d="M32 34 C32 45, 35 53, 41 59" stroke="#78B159" stroke-width="3.5" stroke-linecap="round"/>
-                                <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 C32 24, 32 28, 32 32 Z" fill="#A9DF8B"/>
-                                <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 C40 32, 36 32, 32 32 Z" fill="#78B159"/>
-                                <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 C32 40, 32 36, 32 32 Z" fill="#A9DF8B"/>
-                                <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 C24 32, 28 32, 32 32 Z" fill="#78B159"/>
-                            </svg>
+                            <span aria-hidden="true" class="text-base md:text-lg leading-none select-none shrink-0 inline-flex items-center justify-center">🌸</span>
                         </div>
 
                         <p id="home-store-desc" class="text-xs text-candy-muted mt-1.5 leading-relaxed whitespace-pre-line bg-white px-3 py-0.5 rounded-full"></p>
