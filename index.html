@@ -66,12 +66,24 @@
             `;
         }
 
-        /* ==================== KAWAII 4-LEAF CLOVER, SPARKLES & MASCOT ENGINE ==================== */
+        /* ==================== DELICATE 5-PETAL SAKURA SVG HELPER ==================== */
+        function getSakuraPetalSvg(fill = '#F9C5D5', stroke = '#E57A9B', className = 'w-full h-full') {
+            return `
+                <svg viewBox="0 0 64 64" class="${className}" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M32 10 C27.5 10, 22 14.5, 19.5 21 C17 27.5, 19.5 36.5, 25 43.5 C28.5 48, 30.8 52, 32 54.5 C33.2 52, 35.5 48, 39 43.5 C44.5 36.5, 47 27.5, 44.5 21 C42 14.5, 36.5 10, 32 10 C32 11.8, 32.8 13.8, 32 15.2 C31.2 13.8, 32 11.8, 32 10 Z" fill="${fill}" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M32 15.2 C31.8 25, 32 37, 32 49" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+                    <path d="M32 28 C28.5 25.5, 26 24.5, 23.5 24.5" stroke="${stroke}" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+                    <path d="M32 28 C35.5 25.5, 38 24.5, 40.5 24.5" stroke="${stroke}" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+                </svg>
+            `;
+        }
+
+        /* ==================== KAWAII SAKURA PETALS, SPARKLES & MASCOT ENGINE ==================== */
         const KAWAII_MASCOT_LINES = [
-            'いらっしゃいませ 🍀<br><span class="text-[10px] text-candy-pinkDark">ยินดีต้อนรับสู่ร้าน icaresh งับ ♡</span>',
+            'いらっしゃいませ 🌸<br><span class="text-[10px] text-candy-pinkDark">ยินดีต้อนรับสู่ร้าน icaresh งับ ♡</span>',
             'かわいくてあんしん ✧<br><span class="text-[10px] text-candy-greenDark">เช็คเครดิต icaresh ก่อนซื้อได้เลยน้า</span>',
             'おすすめアプリ ♪<br><span class="text-[10px] text-candy-pinkDark">แอพพรีราคาประหยัดพร้อมส่ง!</span>',
-            'ゲームIDもあるよ 🍀<br><span class="text-[10px] text-candy-greenDark">ไอดีเกมผ่อนได้ วางดาวน์ได้เลย</span>',
+            'ゲームIDもあるよ 🌸<br><span class="text-[10px] text-candy-greenDark">ไอดีเกมผ่อนได้ วางดาวน์ได้เลย</span>',
             'ありがとう〜 ♡<br><span class="text-[10px] text-candy-pinkDark">จิ้มน้องทักแชท icaresh ได้เลยงับ</span>'
         ];
 
@@ -114,8 +126,8 @@
         let mascotAutoTimer = null;
 
         function spawnTapSparkles(x, y, count = 6) {
-            const symbols = ['✦', '✧', '♡', '🍀', '⋆'];
-            const colors = ['#78B159', '#E57A9B', '#95C976', '#F49AC1', '#68A347'];
+            const symbols = ['✦', '✧', '♡', '🌸', '⋆'];
+            const colors = ['#78B159', '#E57A9B', '#95C976', '#F49AC1', '#F9A8C9'];
             for (let i = 0; i < count; i++) {
                 const el = document.createElement('span');
                 el.className = 'tap-sparkle-particle';
@@ -140,36 +152,41 @@
             }
         }
 
-        function spawnCloverLeaf() {
-            const layer = document.getElementById('kawaii-clover-layer');
+        function spawnSakuraPetal() {
+            const layer = document.getElementById('kawaii-sakura-layer');
             if (!layer || document.hidden) return;
-            if (layer.querySelectorAll('.clover-leaf').length > 16) return;
+            if (layer.querySelectorAll('.sakura-petal').length > 16) return;
 
-            const leaf = document.createElement('div');
-            leaf.className = 'clover-leaf';
+            const petal = document.createElement('div');
+            petal.className = 'sakura-petal';
             const size = 16 + Math.floor(Math.random() * 11);
             const leftPct = Math.random() * 98;
             const dur = (10 + Math.random() * 6).toFixed(1) + 's';
             const swayMid = Math.round((Math.random() - 0.5) * 90) + 'px';
             const swayEnd = Math.round((Math.random() - 0.5) * 110) + 'px';
-            const cloverColors = ['#C8E8B3', '#A9DF8B', '#DDF3CE', '#95C976'];
-            const fill = cloverColors[Math.floor(Math.random() * cloverColors.length)];
+            const sakuraColors = [
+                { fill: '#F9C5D5', stroke: '#E57A9B' },
+                { fill: '#FADCE6', stroke: '#E57A9B' },
+                { fill: '#F49AC1', stroke: '#D8638A' },
+                { fill: '#FFE4EC', stroke: '#E57A9B' }
+            ];
+            const chosen = sakuraColors[Math.floor(Math.random() * sakuraColors.length)];
 
-            leaf.style.left = leftPct + 'vw';
-            leaf.style.width = size + 'px';
-            leaf.style.height = size + 'px';
-            leaf.style.setProperty('--dur', dur);
-            leaf.style.setProperty('--sway-mid', swayMid);
-            leaf.style.setProperty('--sway-end', swayEnd);
+            petal.style.left = leftPct + 'vw';
+            petal.style.width = size + 'px';
+            petal.style.height = size + 'px';
+            petal.style.setProperty('--dur', dur);
+            petal.style.setProperty('--sway-mid', swayMid);
+            petal.style.setProperty('--sway-end', swayEnd);
 
-            leaf.innerHTML = getFourLeafCloverSvg(fill, '#78B159', 'w-full h-full');
-            layer.appendChild(leaf);
+            petal.innerHTML = getSakuraPetalSvg(chosen.fill, chosen.stroke, 'w-full h-full');
+            layer.appendChild(petal);
 
-            setTimeout(() => leaf.remove(), parseFloat(dur) * 1000 + 200);
+            setTimeout(() => petal.remove(), parseFloat(dur) * 1000 + 200);
         }
 
         function initAmbientKiraStars() {
-            const layer = document.getElementById('kawaii-clover-layer');
+            const layer = document.getElementById('kawaii-sakura-layer');
             if (!layer) return;
             const starCoords = [
                 { top: '12%', left: '8%', sym: '✦', color: '#78B159', dur: '2.8s' },
@@ -231,9 +248,9 @@
 
             initAmbientKiraStars();
             for (let i = 0; i < 4; i++) {
-                setTimeout(spawnCloverLeaf, i * 650);
+                setTimeout(spawnSakuraPetal, i * 650);
             }
-            setInterval(spawnCloverLeaf, 1500);
+            setInterval(spawnSakuraPetal, 1500);
 
             mascotAutoTimer = setInterval(() => {
                 const widget = document.getElementById('kawaii-mascot-widget');
@@ -374,34 +391,34 @@
             transform: translateY(1px) scale(0.98);
         }
 
-        /* ==================== KAWAII 4-LEAF CLOVER, SPARKLES & MASCOT ==================== */
-        @keyframes cloverDrift {
+        /* ==================== KAWAII SAKURA PETALS, SPARKLES & MASCOT ==================== */
+        @keyframes sakuraDrift {
             0% {
                 transform: translate3d(0, -40px, 0) rotate(0deg) scale(0.85);
                 opacity: 0;
             }
             12% {
-                opacity: 0.94;
+                opacity: 0.95;
             }
             50% {
                 transform: translate3d(var(--sway-mid, 28px), 50vh, 0) rotate(175deg) scale(1);
             }
             88% {
-                opacity: 0.88;
+                opacity: 0.9;
             }
             100% {
                 transform: translate3d(var(--sway-end, -18px), 105vh, 0) rotate(350deg) scale(0.8);
                 opacity: 0;
             }
         }
-        .clover-leaf {
+        .sakura-petal {
             position: fixed;
             top: -32px;
             pointer-events: none;
             z-index: 35;
             will-change: transform, opacity;
-            animation: cloverDrift var(--dur, 11s) linear forwards;
-            filter: drop-shadow(0 2px 4px rgba(120, 177, 89, 0.24));
+            animation: sakuraDrift var(--dur, 11s) linear forwards;
+            filter: drop-shadow(0 2px 5px rgba(229, 122, 155, 0.25));
         }
 
         @keyframes kiraTwinkle {
@@ -942,14 +959,14 @@
         </div>
     </div>
 
-    <!-- ==================== KAWAII 4-LEAF CLOVER & KIRA-KIRA LAYER ==================== -->
-    <div id="kawaii-clover-layer" class="fixed inset-0 pointer-events-none z-[35] overflow-hidden"></div>
+    <!-- ==================== KAWAII SAKURA PETALS & KIRA-KIRA LAYER ==================== -->
+    <div id="kawaii-sakura-layer" class="fixed inset-0 pointer-events-none z-[35] overflow-hidden"></div>
 
     <!-- ==================== KAWAII CHIBI MASCOT WIDGET ==================== -->
     <div id="kawaii-mascot-widget" class="fixed bottom-24 right-3 sm:right-6 z-30 flex flex-col items-end gap-1.5 select-none">
         <div id="mascot-speech-bubble" onclick="interactWithMascot(event)" class="speech-pop cursor-pointer max-w-[185px] bg-white/95 backdrop-blur-md border-2 border-white rounded-[1.35rem] rounded-br-sm px-3 py-2 shadow-pinkGlow relative group transition-transform hover:scale-102">
             <button onclick="toggleMascotMinimize(event)" class="absolute -top-2 -left-2 w-5 h-5 rounded-full bg-[#FFF2F6] hover:bg-[#FADCE6] text-candy-pinkDark text-[10px] font-bold border border-white shadow-2xs flex items-center justify-center opacity-85 hover:opacity-100" title="ซ่อนน้องมาสคอต">✕</button>
-            <p id="mascot-speech-text" class="font-cute text-[11px] leading-snug text-candy-text text-center">いらっしゃいませ 🍀<br><span class="text-[10px] text-candy-pinkDark">ยินดีต้อนรับสู่ร้าน icaresh งับ ♡</span></p>
+            <p id="mascot-speech-text" class="font-cute text-[11px] leading-snug text-candy-text text-center">いらっしゃいませ 🌸<br><span class="text-[10px] text-candy-pinkDark">ยินดีต้อนรับสู่ร้าน icaresh งับ ♡</span></p>
         </div>
 
         <div id="mascot-avatar-btn" onclick="interactWithMascot(event)" class="mascot-idle cursor-pointer relative w-16 h-16 sm:w-[70px] sm:h-[70px] flex items-center justify-center drop-shadow-md active:scale-90 transition-transform" title="จิ้มน้องมาสคอตเพื่อทัก LINE icaresh ได้เลยงับ!">
@@ -1004,7 +1021,7 @@
     </div>
 
     <button id="kawaii-mascot-restore" onclick="toggleMascotMinimize(event)" class="hidden fixed bottom-24 right-3 sm:right-6 z-30 w-11 h-11 rounded-full bg-white/95 border-2 border-white shadow-pinkGlow flex items-center justify-center text-base hover:scale-105 active:scale-95 transition-transform" title="เรียกน้องมาสคอตกลับมา">
-        🍀
+        🌸
     </button>
 
     <!-- ==================== FLOATING ISLAND NAVIGATION BAR ==================== -->
@@ -1348,7 +1365,7 @@
                                     <p class="font-cute text-xs font-medium text-candy-pinkDark">ตั้งค่าน้องมาสคอต & ลิงก์ LINE</p>
                                     <div>
                                         <label class="block text-[11px] text-candy-muted mb-1">ข้อความกล่องคำพูดมาสคอต (1 บรรทัด = 1 ข้อความสลับอัตโนมัติ | ใช้เครื่องหมาย | เพื่อแบ่งบรรทัดบน-ล่าง)</label>
-                                        <textarea id="adm-mascot-lines" rows="4" placeholder="ยินดีต้อนรับสู่ร้าน icaresh งับ 🍀 | จิ้มน้องทัก LINE ได้เลย ♡" class="w-full px-3.5 py-2 rounded-2xl candy-input text-xs text-candy-text leading-relaxed"></textarea>
+                                        <textarea id="adm-mascot-lines" rows="4" placeholder="ยินดีต้อนรับสู่ร้าน icaresh งับ 🌸 | จิ้มน้องทัก LINE ได้เลย ♡" class="w-full px-3.5 py-2 rounded-2xl candy-input text-xs text-candy-text leading-relaxed"></textarea>
                                     </div>
                                     <div>
                                         <label class="block text-[11px] text-candy-muted mb-1">ลิงก์ LINE เมื่อจิ้มมาสคอต</label>
@@ -1654,10 +1671,10 @@
                 showcaseTitle: "สินค้าอื่น ๆ และผลงานของร้าน icaresh",
                 qrCodeImg: "https://placehold.co/320x320/FFFFFF/78B159?text=ICARESH+QR",
                 mascotLines: [
-                    "いらっしゃいませ 🍀 | ยินดีต้อนรับสู่ร้าน icaresh งับ ♡",
+                    "いらっしゃいませ 🌸 | ยินดีต้อนรับสู่ร้าน icaresh งับ ♡",
                     "かわいくてあんしん ✧ | เช็คเครดิต icaresh ก่อนซื้อได้เลยน้า",
                     "おすすめアプリ ♪ | แอพพรีราคาประหยัดพร้อมส่ง!",
-                    "ゲームIDもあるよ 🍀 | ไอดีเกมผ่อนได้ วางดาวน์ได้เลย",
+                    "ゲームIDもあるよ 🌸 | ไอดีเกมผ่อนได้ วางดาวน์ได้เลย",
                     "ありがとう〜 ♡ | จิ้มน้องทักแชท icaresh ได้เลยงับ"
                 ],
                 mascotLineUrl: ""
@@ -1978,12 +1995,12 @@
                     category: "ดูหนัง-ซีรีส์",
                     img: "https://placehold.co/400x400/18181B/22C55E?text=oneD",
                     desc: "ดูละครช่องวัน ซีรีส์ย้อนหลังครบ",
-                    devices: ["หาร 4 จอชนค้าบ", "หาร 2 ไม่ชนค้าบ", "ยกแอคไม่หารคับ"],
+                    devices: ["หาร 4 จอชนค้าบ", "หาร 2 ไม่ชนค้าบ", "ยกแอคไม่หารค้าบ"],
                     daysList: ["7 วัน", "30 วัน"],
                     priceMatrix: {
                         "หาร 4 จอชนค้าบ": { "7 วัน": "35", "30 วัน": "55" },
                         "หาร 2 ไม่ชนค้าบ": { "30 วัน": "70" },
-                        "ยกแอคไม่หารคับ": { "30 วัน": "110" }
+                        "ยกแอคไม่หารค้าบ": { "30 วัน": "110" }
                     }
                 },
                 {
