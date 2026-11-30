@@ -1081,11 +1081,9 @@
     <!-- ==================== UNIFIED 1-BUTTON-PER-PACKAGE SELECT SHEET ==================== -->
     <div id="modal-select-app" onclick="closeModal('modal-select-app')" class="fixed inset-0 z-50 hidden bg-black/30 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div onclick="event.stopPropagation()" class="bg-gradient-to-b from-white via-[#F9FDF7] to-[#FFF5F8] w-full max-w-md rounded-t-[2.5rem] sm:rounded-[2.5rem] max-h-[88vh] flex flex-col shadow-2xl border-2 border-white fade-in overflow-hidden">
-            <!-- Drag handle bar for mobile -->
             <div class="w-full flex justify-center pt-2.5 pb-0.5 sm:hidden bg-white/90">
                 <span class="w-10 h-1 rounded-full bg-candy-pink/80"></span>
             </div>
-            <!-- Header -->
             <div class="px-5 py-3.5 border-b-2 border-white flex items-center justify-between shrink-0 bg-white/90">
                 <div class="flex items-center gap-3 min-w-0">
                     <img id="sheet-app-img" src="" onclick="openLightbox(this.src)" class="w-12 h-12 rounded-2xl object-contain bg-white border-2 border-white shadow-soft shrink-0 cursor-pointer">
@@ -1097,7 +1095,6 @@
                 <button onclick="closeModal('modal-select-app')" class="w-8 h-8 rounded-full bg-white border-2 border-white text-candy-muted flex items-center justify-center shadow-soft shrink-0">✕</button>
             </div>
 
-            <!-- Single-Button Combined Package List -->
             <div class="p-4 sm:p-5 overflow-y-auto space-y-3 text-xs">
                 <div class="flex items-center justify-between px-1">
                     <label class="text-[11px] font-semibold text-candy-text flex items-center gap-1.5">
@@ -1107,11 +1104,9 @@
                     <span id="sheet-package-count" class="text-[10px] font-medium text-candy-pinkDark bg-[#FFF2F6] px-2.5 py-0.5 rounded-full border border-white">0 ตัวเลือก</span>
                 </div>
 
-                <!-- 1 Option = 1 Button Container -->
                 <div id="sheet-combined-options" class="space-y-2"></div>
             </div>
 
-            <!-- Confirm Order Footer -->
             <div class="p-4 border-t-2 border-white bg-white/95 shrink-0 space-y-2">
                 <div class="flex items-center justify-between px-2 text-[11px]">
                     <span class="text-candy-muted">รายการที่เลือก: <b id="sheet-app-summary" class="text-candy-text font-semibold"></b></span>
@@ -1252,7 +1247,12 @@
                     <!-- TAB 1: STORE SETTINGS -->
                     <div id="apanel-store" class="admin-panel space-y-3">
                         <div class="cute-card p-4 space-y-3 rounded-[2rem]">
-                            <h4 class="font-cute font-medium text-sm text-candy-text">สถานะร้าน & Pop-up ต้อนรับ</h4>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-cute font-medium text-sm text-candy-text">สถานะร้าน & Pop-up ต้อนรับ</h4>
+                                <button type="button" onclick="closeModal('modal-admin')" class="px-3 py-1 rounded-full bg-[#EDF8E6] hover:bg-[#C8E8B3] text-candy-greenDark font-medium text-[11px] border border-white shadow-2xs">
+                                    ดูพรีวิวหน้าร้านสด
+                                </button>
+                            </div>
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
                                     <label class="block text-candy-muted mb-1">สถานะร้าน</label>
@@ -1404,11 +1404,6 @@
                                 </div>
                             </div>
 
-                            <div class="space-y-2 pt-2 border-t-2 border-white">
-                                <div class="flex items-center justify-between">
-                                    <label class="font-medium text-candy-text">1. กำหนดจำนวนวัน (เช่น 1 วัน, 7 วัน, 30 วัน)</label>
-                                </div>
-                                <div id="adm-app-days-list" class="flex flex-wrap gap-1.5"></div>
                             <div class="space-y-2.5 pt-2 border-t-2 border-white">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <label class="font-semibold text-candy-text">รายการแพ็กเกจราคา (1 แถว = 1 ปุ่มกดสั่งซื้อให้ลูกค้า)</label>
@@ -1526,7 +1521,11 @@
                     <!-- TAB 5: GAME IDS -->
                     <div id="apanel-ids" class="admin-panel hidden space-y-3">
                         <div class="cute-card p-4 space-y-2.5 rounded-[2rem]">
-                            <h4 class="font-cute font-medium text-sm text-candy-text">เพิ่มไอดีเกม</h4>
+                            <div class="flex items-center justify-between">
+                                <h4 id="adm-id-form-title" class="font-cute font-medium text-sm text-candy-text">เพิ่มไอดีเกม</h4>
+                                <button type="button" id="adm-id-cancel-btn" onclick="resetGameIdForm()" class="hidden text-[11px] bg-[#FFF2F6] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-white">ยกเลิกแก้ไข</button>
+                            </div>
+                            <input type="hidden" id="adm-id-edit-index" value="-1">
                             <div class="grid grid-cols-3 gap-2">
                                 <div><label class="block text-candy-muted mb-1">รหัสไอดี</label><input type="text" id="adm-id-code" placeholder="#ID-01" class="w-full px-3.5 py-2.5 rounded-full candy-input"></div>
                                 <div class="col-span-2"><label class="block text-candy-muted mb-1">รายละเอียด</label><input type="text" id="adm-id-name" placeholder="ROV คอน..." class="w-full px-3.5 py-2.5 rounded-full candy-input"></div>
@@ -1546,7 +1545,7 @@
                                 <div><label class="block text-candy-muted mb-1">ราคาดาวน์</label><input type="text" id="adm-id-down" class="w-full px-3.5 py-2.5 rounded-full candy-input"></div>
                             </div>
                             <div><label class="block text-candy-muted mb-1">สถานะ</label><select id="adm-id-status" class="w-full px-3.5 py-2.5 rounded-full candy-input"><option value="ว่าง">ว่าง</option><option value="ติดจอง">ติดจอง</option><option value="ขายแล้ว">ขายแล้ว</option></select></div>
-                            <button onclick="saveGameIdItem()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#78B159] to-[#8FC671] text-white font-medium shadow-float border-2 border-white">บันทึกไอดีเกม</button>
+                            <button onclick="saveGameIdItem()" id="adm-id-save-btn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#78B159] to-[#8FC671] text-white font-medium shadow-float border-2 border-white">บันทึกไอดีเกม</button>
                         </div>
                         <div id="adm-ids-list" class="space-y-2"></div>
                     </div>
@@ -1554,26 +1553,34 @@
                     <!-- TAB 6: REVIEWS -->
                     <div id="apanel-reviews" class="admin-panel hidden space-y-3">
                         <div class="cute-card p-4 space-y-3 rounded-[2rem]">
-                            <h4 class="font-cute font-medium text-sm text-candy-text">เพิ่มรูปรีวิว</h4>
+                            <div class="flex items-center justify-between">
+                                <h4 id="adm-review-form-title" class="font-cute font-medium text-sm text-candy-text">เพิ่มรูปรีวิว</h4>
+                                <button type="button" id="adm-review-cancel-btn" onclick="resetReviewForm()" class="hidden text-[11px] bg-[#FFF2F6] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-white">ยกเลิกแก้ไข</button>
+                            </div>
+                            <input type="hidden" id="adm-review-edit-index" value="-1">
                             <div class="flex flex-col sm:flex-row gap-2">
                                 <input type="text" id="adm-review-url" placeholder="วางลิงก์รูป https://..." class="flex-1 px-4 py-2.5 rounded-full candy-input">
-                                <button onclick="addReviewByUrl()" class="px-4 py-2.5 rounded-full bg-candy-greenDark text-white font-medium shrink-0 border-2 border-white shadow-soft">เพิ่มลิงก์</button>
+                                <button type="button" id="adm-review-save-btn" onclick="saveReviewUrl()" class="px-4 py-2.5 rounded-full bg-candy-greenDark text-white font-medium shrink-0 border-2 border-white shadow-soft">เพิ่มลิงก์</button>
                             </div>
                             <label class="w-full py-3 px-4 rounded-full bg-[#FFF2F6] hover:bg-[#FADCE6] text-candy-pinkDark font-medium cursor-pointer border-2 border-white shadow-soft flex items-center justify-center gap-2">
-                                <span>เลือกรูปรีวิวจากอัลบั้ม (เลือกได้หลายรูปพร้อมกัน)</span>
+                                <span id="adm-review-album-label">เลือกรูปรีวิวจากอัลบั้ม (เลือกได้หลายรูปพร้อมกัน)</span>
                                 <input type="file" accept="image/*" multiple onchange="handleMultipleReviewsUpload(this)" class="hidden">
                             </label>
                         </div>
                         <div class="cute-card p-4 space-y-2.5 rounded-[2rem]">
                             <h4 class="font-cute font-medium text-sm text-candy-text">รายการรูปรีวิวทั้งหมด</h4>
-                            <div id="adm-reviews-list" class="grid grid-cols-3 gap-2"></div>
+                            <div id="adm-reviews-list" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
                         </div>
                     </div>
 
                     <!-- TAB 7: SHOWCASE -->
                     <div id="apanel-showcase" class="admin-panel hidden space-y-3">
                         <div class="cute-card p-4 space-y-2.5 rounded-[2rem]">
-                            <h4 class="font-cute font-medium text-sm text-candy-text">เพิ่มสินค้าอื่น</h4>
+                            <div class="flex items-center justify-between">
+                                <h4 id="adm-show-form-title" class="font-cute font-medium text-sm text-candy-text">เพิ่มสินค้าอื่น</h4>
+                                <button type="button" id="adm-show-cancel-btn" onclick="resetShowcaseForm()" class="hidden text-[11px] bg-[#FFF2F6] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-white">ยกเลิกแก้ไข</button>
+                            </div>
+                            <input type="hidden" id="adm-show-edit-index" value="-1">
                             <div><label class="block text-candy-muted mb-1">ชื่อหัวข้อโซน</label><input type="text" id="adm-show-sec-title" class="w-full px-4 py-2.5 rounded-full candy-input"></div>
                             <div><label class="block text-candy-muted mb-1">ชื่อรายการ</label><input type="text" id="adm-show-title" class="w-full px-4 py-2.5 rounded-full candy-input"></div>
                             <div><label class="block text-candy-muted mb-1">รายละเอียด / ป้าย</label><input type="text" id="adm-show-desc" class="w-full px-4 py-2.5 rounded-full candy-input"></div>
@@ -1587,7 +1594,7 @@
                                     </label>
                                 </div>
                             </div>
-                            <button onclick="saveShowcaseItem()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#78B159] to-[#8FC671] text-white font-medium shadow-float border-2 border-white">บันทึกรายการ</button>
+                            <button onclick="saveShowcaseItem()" id="adm-show-save-btn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#78B159] to-[#8FC671] text-white font-medium shadow-float border-2 border-white">บันทึกรายการ</button>
                         </div>
                         <div id="adm-showcase-list" class="space-y-2"></div>
                     </div>
@@ -1991,7 +1998,13 @@
                     }
                 }
             ],
-            showcaseItems: [],
+            showcaseItems: [
+                {
+                    title: "บริการรับผ่านกลางปลอดภัย",
+                    desc: "เครดิต icaresh",
+                    img: "https://placehold.co/400x400/EDF8E6/3D4C3E?text=MIDDLEMAN"
+                }
+            ],
             reviews: [
                 "https://placehold.co/400x400/EDF8E6/3D4C3E?text=REVIEW+01",
                 "https://placehold.co/400x400/FFF2F6/3D4C3E?text=REVIEW+02"
@@ -2088,7 +2101,8 @@
                             avatar: (parsed.store && parsed.store.avatar && parsed.store.avatar.trim() !== "") ? parsed.store.avatar : DEFAULT_DATA.store.avatar
                         },
                         movies: parsed.movies || DEFAULT_DATA.movies,
-                        banks: parsed.banks || DEFAULT_DATA.banks
+                        banks: parsed.banks || DEFAULT_DATA.banks,
+                        showcaseItems: parsed.showcaseItems || DEFAULT_DATA.showcaseItems
                     };
                     merged.premiumApps = (merged.premiumApps || []).map(normalizePremiumApp);
                     const isBrokenPixabayUrl = (u) => typeof u === "string" && u.includes("cdn.pixabay.com/download/audio/2022/");
@@ -2192,6 +2206,17 @@
         function handleMultipleReviewsUpload(inputEl) {
             const files = Array.from(inputEl.files || []);
             if (files.length === 0) return;
+            const editIdx = parseInt(document.getElementById("adm-review-edit-index")?.value || "-1");
+            if (editIdx >= 0 && editIdx < appData.reviews.length) {
+                compressImageFile(files[0], (dataUrl) => {
+                    appData.reviews[editIdx] = dataUrl;
+                    resetReviewForm();
+                    saveAppData();
+                    showToast("อัปเดตรูปรีวิวจากอัลบั้มเรียบร้อย");
+                    inputEl.value = "";
+                });
+                return;
+            }
             let processed = 0;
             files.forEach(file => {
                 compressImageFile(file, (dataUrl) => {
@@ -3206,7 +3231,7 @@
             grid.innerHTML = items.map(item => `
                 <div class="cute-card overflow-hidden flex flex-col justify-between rounded-[2.25rem]">
                     <div class="relative aspect-square bg-[#FFF2F6]/40 border-b-2 border-white flex items-center justify-center overflow-hidden">
-                        <img src="${item.img}" onclick="openLightbox('${item.img}')" class="w-full h-full object-contain cursor-pointer">
+                        <img src="${item.img}" onclick="openLightbox('${item.img}')" class="w-full h-full object-contain cursor-pointer" onerror="this.src='https://placehold.co/400x400/EDF8E6/3D4C3E?text=SHOWCASE'">
                         ${item.desc ? `<span class="absolute top-2.5 right-2.5 text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-white text-candy-text border-2 border-white shadow-2xs">${item.desc}</span>` : ''}
                     </div>
                     <div class="p-3 text-center"><h3 class="text-xs font-medium text-candy-text line-clamp-1">${item.title}</h3></div>
@@ -3399,6 +3424,9 @@
             resetAppForm();
             resetMovieForm();
             resetBankForm();
+            resetGameIdForm();
+            resetReviewForm();
+            resetShowcaseForm();
             renderAdminLists();
         }
 
@@ -3784,9 +3812,45 @@
             showToast("ลบบัญชีธนาคารแล้ว");
         }
 
-        function addReviewByUrl() {
+        function resetReviewForm() {
+            const editEl = document.getElementById("adm-review-edit-index");
+            const titleEl = document.getElementById("adm-review-form-title");
+            const saveBtn = document.getElementById("adm-review-save-btn");
+            const cancelBtn = document.getElementById("adm-review-cancel-btn");
+            const urlInput = document.getElementById("adm-review-url");
+            const albumLabel = document.getElementById("adm-review-album-label");
+            if (editEl) editEl.value = "-1";
+            if (titleEl) titleEl.innerText = "เพิ่มรูปรีวิว";
+            if (saveBtn) saveBtn.innerText = "เพิ่มลิงก์";
+            if (cancelBtn) cancelBtn.classList.add("hidden");
+            if (urlInput) urlInput.value = "";
+            if (albumLabel) albumLabel.innerText = "เลือกรูปรีวิวจากอัลบั้ม (เลือกได้หลายรูปพร้อมกัน)";
+        }
+
+        function editReviewItem(idx) {
+            const url = appData.reviews[idx];
+            if (!url) return;
+            document.getElementById("adm-review-edit-index").value = idx;
+            document.getElementById("adm-review-form-title").innerText = `แก้ไขรูปรีวิว #${idx + 1}`;
+            document.getElementById("adm-review-save-btn").innerText = "บันทึกรูป";
+            document.getElementById("adm-review-cancel-btn").classList.remove("hidden");
+            document.getElementById("adm-review-url").value = url;
+            document.getElementById("adm-review-album-label").innerText = `เลือกรูปใหม่จากอัลบั้มเพื่อแทนที่รีวิว #${idx + 1}`;
+        }
+
+        function saveReviewUrl() {
+            const editIdx = parseInt(document.getElementById("adm-review-edit-index").value);
             const url = document.getElementById("adm-review-url").value.trim();
-            if (url) {
+            if (!url) {
+                showToast("กรุณาวางลิงก์รูปรีวิวหรือเลือกรูปจากอัลบั้ม");
+                return;
+            }
+            if (editIdx >= 0 && editIdx < appData.reviews.length) {
+                appData.reviews[editIdx] = url;
+                resetReviewForm();
+                saveAppData();
+                showToast("อัปเดตรูปรีวิวเรียบร้อย");
+            } else {
                 appData.reviews.unshift(url);
                 document.getElementById("adm-review-url").value = "";
                 saveAppData();
@@ -3795,11 +3859,43 @@
         }
 
         function deleteReviewItem(i) {
+            const editIdx = parseInt(document.getElementById("adm-review-edit-index").value);
             appData.reviews.splice(i, 1);
+            if (editIdx === i) resetReviewForm();
             saveAppData();
         }
 
+        function resetGameIdForm() {
+            document.getElementById("adm-id-edit-index").value = "-1";
+            document.getElementById("adm-id-form-title").innerText = "เพิ่มไอดีเกม";
+            document.getElementById("adm-id-save-btn").innerText = "บันทึกไอดีเกม";
+            document.getElementById("adm-id-cancel-btn").classList.add("hidden");
+            document.getElementById("adm-id-code").value = "";
+            document.getElementById("adm-id-name").value = "";
+            document.getElementById("adm-id-img").value = "";
+            document.getElementById("adm-id-price").value = "";
+            document.getElementById("adm-id-down").value = "";
+            document.getElementById("adm-id-status").value = "ว่าง";
+        }
+
+        function editGameIdItem(idx) {
+            const item = appData.gameIds[idx];
+            if (!item) return;
+            document.getElementById("adm-id-edit-index").value = idx;
+            document.getElementById("adm-id-form-title").innerText = `แก้ไขไอดีเกม: ${item.code || ''} ${item.name || ''}`;
+            document.getElementById("adm-id-save-btn").innerText = "บันทึกการแก้ไขไอดีเกม";
+            document.getElementById("adm-id-cancel-btn").classList.remove("hidden");
+
+            document.getElementById("adm-id-code").value = item.code || "";
+            document.getElementById("adm-id-name").value = item.name || "";
+            document.getElementById("adm-id-img").value = item.img || "";
+            document.getElementById("adm-id-price").value = item.price || "";
+            document.getElementById("adm-id-down").value = item.downPrice || "";
+            document.getElementById("adm-id-status").value = item.status || "ว่าง";
+        }
+
         function saveGameIdItem() {
+            const editIdx = parseInt(document.getElementById("adm-id-edit-index").value);
             const item = {
                 code: document.getElementById("adm-id-code").value.trim() || "#ID",
                 name: document.getElementById("adm-id-name").value.trim(),
@@ -3809,9 +3905,15 @@
                 status: document.getElementById("adm-id-status").value
             };
             if (!item.name) { showToast("กรุณากรอกรายละเอียด"); return; }
-            appData.gameIds.unshift(item);
+            if (editIdx >= 0 && editIdx < appData.gameIds.length) {
+                appData.gameIds[editIdx] = item;
+                showToast("อัปเดตไอดีเกมสำเร็จ");
+            } else {
+                appData.gameIds.unshift(item);
+                showToast("เพิ่มไอดีเกมสำเร็จ");
+            }
+            resetGameIdForm();
             saveAppData();
-            showToast("เพิ่มไอดีเกมสำเร็จ");
         }
 
         function deleteGameIdItem(i) {
@@ -3819,15 +3921,51 @@
             saveAppData();
         }
 
+        function resetShowcaseForm() {
+            document.getElementById("adm-show-edit-index").value = "-1";
+            document.getElementById("adm-show-form-title").innerText = "เพิ่มสินค้าอื่น";
+            document.getElementById("adm-show-save-btn").innerText = "บันทึกรายการ";
+            document.getElementById("adm-show-cancel-btn").classList.add("hidden");
+            document.getElementById("adm-show-title").value = "";
+            document.getElementById("adm-show-desc").value = "";
+            document.getElementById("adm-show-img").value = "";
+        }
+
+        function editShowcaseItem(idx) {
+            const item = (appData.showcaseItems || [])[idx];
+            if (!item) return;
+            document.getElementById("adm-show-edit-index").value = idx;
+            document.getElementById("adm-show-form-title").innerText = `แก้ไขรายการ: ${item.title}`;
+            document.getElementById("adm-show-save-btn").innerText = "บันทึกการแก้ไขรายการ";
+            document.getElementById("adm-show-cancel-btn").classList.remove("hidden");
+            document.getElementById("adm-show-sec-title").value = appData.store.showcaseTitle || "";
+            document.getElementById("adm-show-title").value = item.title || "";
+            document.getElementById("adm-show-desc").value = item.desc || "";
+            document.getElementById("adm-show-img").value = item.img || "";
+        }
+
         function saveShowcaseItem() {
+            const editIdx = parseInt(document.getElementById("adm-show-edit-index").value);
             appData.store.showcaseTitle = document.getElementById("adm-show-sec-title").value.trim() || "สินค้าอื่น ๆ และผลงานของร้าน icaresh";
             const title = document.getElementById("adm-show-title").value.trim();
             const desc = document.getElementById("adm-show-desc").value.trim();
-            const img = document.getElementById("adm-show-img").value.trim() || "";
+            const img = document.getElementById("adm-show-img").value.trim() || "https://placehold.co/400x400/EDF8E6/3D4C3E?text=SHOWCASE";
             if (!appData.showcaseItems) appData.showcaseItems = [];
-            if (title) appData.showcaseItems.push({ title, desc, img });
+            if (!title) {
+                saveAppData();
+                showToast("บันทึกชื่อหัวข้อโซนสำเร็จ");
+                return;
+            }
+            const showObj = { title, desc, img };
+            if (editIdx >= 0 && editIdx < appData.showcaseItems.length) {
+                appData.showcaseItems[editIdx] = showObj;
+                showToast("อัปเดตรายการสินค้าอื่นสำเร็จ");
+            } else {
+                appData.showcaseItems.push(showObj);
+                showToast("บันทึกผลงานสำเร็จ");
+            }
+            resetShowcaseForm();
             saveAppData();
-            showToast("บันทึกผลงานสำเร็จ");
         }
 
         function deleteShowcaseItem(i) {
@@ -3917,9 +4055,15 @@
             const idsListEl = document.getElementById("adm-ids-list");
             if (idsListEl) {
                 idsListEl.innerHTML = appData.gameIds.map((item, i) => `
-                    <div class="cute-card p-3 flex items-center justify-between rounded-[1.75rem]">
-                        <div><p class="font-medium"><b>${item.code}</b> ${item.name}</p></div>
-                        <button onclick="deleteGameIdItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF2F6] text-candy-pinkDark border-2 border-white">ลบ</button>
+                    <div class="cute-card p-3 flex items-center justify-between gap-2 rounded-[1.75rem]">
+                        <div class="min-w-0">
+                            <p class="font-medium text-candy-text truncate"><b>${item.code}</b> ${item.name}</p>
+                            <p class="text-[10px] text-candy-muted">${item.price} ฿ • ${item.downPrice} • [${item.status}]</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="editGameIdItem(${i})" class="px-3 py-1 rounded-full bg-[#EDF8E6] text-candy-greenDark font-medium border-2 border-white">แก้ไข</button>
+                            <button onclick="deleteGameIdItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF2F6] text-candy-pinkDark font-medium border-2 border-white">ลบ</button>
+                        </div>
                     </div>
                 `).join("");
             }
@@ -3927,9 +4071,15 @@
             const showcaseListEl = document.getElementById("adm-showcase-list");
             if (showcaseListEl) {
                 showcaseListEl.innerHTML = (appData.showcaseItems || []).map((item, i) => `
-                    <div class="cute-card p-3 flex items-center justify-between rounded-[1.75rem]">
-                        <div><p class="font-medium">${item.title}</p></div>
-                        <button onclick="deleteShowcaseItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF2F6] text-candy-pinkDark border-2 border-white">ลบ</button>
+                    <div class="cute-card p-3 flex items-center justify-between gap-2 rounded-[1.75rem]">
+                        <div class="min-w-0">
+                            <p class="font-medium text-candy-text truncate">${item.title}</p>
+                            ${item.desc ? `<p class="text-[10px] text-candy-muted truncate">${item.desc}</p>` : ''}
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="editShowcaseItem(${i})" class="px-3 py-1 rounded-full bg-[#EDF8E6] text-candy-greenDark font-medium border-2 border-white">แก้ไข</button>
+                            <button onclick="deleteShowcaseItem(${i})" class="px-3 py-1 rounded-full bg-[#FFF2F6] text-candy-pinkDark font-medium border-2 border-white">ลบ</button>
+                        </div>
                     </div>
                 `).join("");
             }
@@ -3937,9 +4087,12 @@
             const reviewsListEl = document.getElementById("adm-reviews-list");
             if (reviewsListEl) {
                 reviewsListEl.innerHTML = appData.reviews.map((url, i) => `
-                    <div class="relative aspect-square rounded-[1.75rem] overflow-hidden border-2 border-white bg-white flex items-center justify-center shadow-2xs">
+                    <div class="relative aspect-square rounded-[1.75rem] overflow-hidden border-2 border-white bg-white flex items-center justify-center shadow-2xs group">
                         <img src="${url}" class="w-full h-full object-contain">
-                        <button onclick="deleteReviewItem(${i})" class="absolute top-1.5 right-1.5 bg-candy-pinkDark text-white rounded-full px-2.5 py-0.5 text-[10px] border border-white">ลบ</button>
+                        <div class="absolute top-1.5 right-1.5 flex items-center gap-1">
+                            <button onclick="editReviewItem(${i})" class="bg-[#EDF8E6] text-candy-greenDark font-medium rounded-full px-2.5 py-0.5 text-[10px] border border-white shadow-2xs">แก้ไข</button>
+                            <button onclick="deleteReviewItem(${i})" class="bg-candy-pinkDark text-white rounded-full px-2.5 py-0.5 text-[10px] border border-white shadow-2xs">ลบ</button>
+                        </div>
                     </div>
                 `).join("");
             }
