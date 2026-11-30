@@ -478,17 +478,17 @@
         .polaroid-card {
             background: #FFFFFF;
             border: 2px solid #FFFFFF;
-            box-shadow: 0 10px 24px -6px rgba(120, 177, 89, 0.2), 0 4px 12px -2px rgba(229, 122, 155, 0.14);
+            box-shadow: 0 8px 20px -6px rgba(120, 177, 89, 0.18), 0 3px 10px -2px rgba(229, 122, 155, 0.12);
             transform: rotate(var(--tilt, -2deg));
-            transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.32s ease;
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
             position: relative;
             will-change: transform;
         }
         .polaroid-card:hover,
         .polaroid-card:active {
-            transform: rotate(0deg) translateY(-8px) scale(1.045);
-            box-shadow: 0 16px 32px -6px rgba(120, 177, 89, 0.28), 0 6px 18px -2px rgba(229, 122, 155, 0.24);
-            z-index: 20;
+            transform: rotate(0deg) translateY(-3px) scale(1.015);
+            box-shadow: 0 12px 24px -6px rgba(120, 177, 89, 0.24), 0 4px 12px -2px rgba(229, 122, 155, 0.18);
+            z-index: 15;
         }
 
         .washi-tape-green {
@@ -506,14 +506,14 @@
 
         .polaroid-sparkle {
             opacity: 0;
-            transform: scale(0.4) rotate(-15deg);
-            transition: opacity 0.26s ease, transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: scale(0.5) rotate(-10deg);
+            transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
             pointer-events: none;
         }
         .polaroid-card:hover .polaroid-sparkle,
         .polaroid-card:active .polaroid-sparkle {
             opacity: 1;
-            transform: scale(1.15) rotate(8deg);
+            transform: scale(1) rotate(6deg);
         }
     </style>
 </head>
@@ -697,8 +697,8 @@
                         ดูทั้งหมด (<span id="review-count-badge">0</span>)
                     </button>
                 </div>
-                <div class="relative">
-                    <div id="home-reviews-carousel" class="flex gap-4 overflow-x-auto no-scrollbar pt-4 pb-5 px-2.5 snap-x"></div>
+                <div class="relative overflow-hidden rounded-[2rem]">
+                    <div id="home-reviews-carousel" class="flex gap-3.5 overflow-x-auto no-scrollbar pt-3.5 pb-4 px-3 snap-x"></div>
                 </div>
             </section>
 
@@ -2967,8 +2967,8 @@
 
         function createPolaroidReviewCardHtml(url, idx, isModalGrid = false) {
             const isEven = idx % 2 === 0;
-            const tiltDeg = isEven ? "-2.2deg" : "2.2deg";
-            const tapeClass = isEven ? "washi-tape-green -rotate-3" : "washi-tape-pink rotate-3";
+            const tiltDeg = isEven ? "-1.8deg" : "1.8deg";
+            const tapeClass = isEven ? "washi-tape-green -rotate-2" : "washi-tape-pink rotate-2";
             const sizeClass = isModalGrid ? "w-full" : "w-36 md:w-40 shrink-0 snap-start";
             const reviewNum = String(idx + 1).padStart(2, "0");
             const cloverFill = isEven ? "#A9DF8B" : "#FADCE6";
@@ -2977,15 +2977,15 @@
             return `
                 <div onclick="handlePolaroidReviewTap(event, '${url}')" style="--tilt: ${tiltDeg};" class="polaroid-card ${sizeClass} rounded-2xl p-2 pb-2.5 cursor-pointer select-none group">
                     <!-- Washi Tape Sticker on Top -->
-                    <div class="${tapeClass} absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-4 rounded-xs border border-white/80 z-10 pointer-events-none"></div>
+                    <div class="${tapeClass} absolute -top-2 left-1/2 -translate-x-1/2 w-12 h-3.5 rounded-xs border border-white/80 z-10 pointer-events-none"></div>
 
-                    <!-- Corner Sparkle Accents (✦ / ✧) -->
-                    <span class="polaroid-sparkle absolute -top-2 -right-1.5 text-sm font-bold text-candy-pinkDark drop-shadow-xs z-20">✦</span>
-                    <span class="polaroid-sparkle absolute bottom-6 -left-1.5 text-xs font-bold text-candy-greenDark drop-shadow-xs z-20" style="transition-delay: 40ms;">✧</span>
+                    <!-- Corner Sparkle Accents (✦ / ✧) Tucked Near Polaroid Edge -->
+                    <span class="polaroid-sparkle polaroid-sparkle-tr absolute top-0.5 right-1 text-xs font-bold text-candy-pinkDark drop-shadow-xs z-20">✦</span>
+                    <span class="polaroid-sparkle polaroid-sparkle-bl absolute bottom-1 left-1 text-[11px] font-bold text-candy-greenDark drop-shadow-xs z-20" style="transition-delay: 40ms;">✧</span>
 
                     <!-- Photo Frame -->
                     <div class="w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-[#F7FBF4] to-[#FFF6F9] border border-[#EDF8E6] flex items-center justify-center">
-                        <img src="${url}" class="w-full h-full object-contain group-hover:scale-103 transition-transform duration-300" onerror="this.src='https://placehold.co/300x300/EDF8E6/3D4C3E?text=Review'">
+                        <img src="${url}" class="w-full h-full object-contain group-hover:scale-102 transition-transform duration-300" onerror="this.src='https://placehold.co/300x300/EDF8E6/3D4C3E?text=Review'">
                     </div>
 
                     <!-- Polaroid Bottom Chin Caption -->
