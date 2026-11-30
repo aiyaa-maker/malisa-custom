@@ -146,7 +146,7 @@
             }
         }
 
-        /* Floating 4-Leaf Clover Leaves (Replaces Sakura Petals) */
+        /* Floating 4-Leaf Clover Leaves */
         function spawnCloverLeaf() {
             const layer = document.getElementById('kawaii-clover-layer');
             if (!layer || document.hidden) return;
@@ -283,7 +283,7 @@
             position: relative;
         }
 
-        /* Pastel Polka Dot Background Pattern */
+        /* Minimalist Pastel Polka Dot Background Pattern (Background Only, Light & Easy to Read) */
         body::before {
             content: "";
             position: fixed;
@@ -291,25 +291,19 @@
             width: 200%;
             height: 200%;
             background-image: 
-                radial-gradient(#B9E39E 3.2px, transparent 3.2px),
-                radial-gradient(#F7C8D8 3.2px, transparent 3.2px),
-                radial-gradient(#DDF3CE 2px, transparent 2px);
-            background-size: 46px 46px, 46px 46px, 23px 23px;
-            background-position: 0 0, 23px 23px, 11.5px 11.5px;
+                radial-gradient(#B9E39E 2.2px, transparent 2.2px),
+                radial-gradient(#F7C8D8 2.2px, transparent 2.2px);
+            background-size: 72px 72px, 72px 72px;
+            background-position: 0 0, 36px 36px;
             transform: rotate(22deg);
             z-index: -1;
             pointer-events: none;
-            opacity: 0.58;
+            opacity: 0.32;
         }
 
-        /* Soft Polka Dot Accent Strip for Section Cards */
+        /* Clean White Surface for Section Cards (No Distracting Dots Behind Text) */
         .polka-accent-bg {
-            background-color: #FFFFFF;
-            background-image:
-                radial-gradient(rgba(200, 232, 179, 0.5) 2.2px, transparent 2.2px),
-                radial-gradient(rgba(250, 220, 230, 0.55) 2.2px, transparent 2.2px);
-            background-size: 24px 24px;
-            background-position: 0 0, 12px 12px;
+            background-color: rgba(255, 255, 255, 0.96);
         }
 
         .font-cute {
@@ -352,7 +346,7 @@
         }
 
         .cute-card {
-            background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(252,254,251,0.94) 100%);
+            background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(252,254,251,0.96) 100%);
             backdrop-filter: blur(8px);
             border: 2px solid #FFFFFF;
             border-radius: 2rem;
@@ -529,7 +523,7 @@
                     <circle cx="32" cy="32" r="3" fill="#E57A9B"/>
                 </svg>
             </div>
-            <div class="space-y-1.5 bg-white/90 rounded-2xl p-3 border border-white">
+            <div class="space-y-1.5 bg-white/95 rounded-2xl p-3 border border-white">
                 <h3 id="welcome-popup-title" class="font-cute text-base font-medium text-candy-text">ยินดีต้อนรับสู่ icaresh</h3>
                 <p id="welcome-popup-text" class="text-xs text-candy-muted leading-relaxed whitespace-pre-line"></p>
             </div>
@@ -549,7 +543,7 @@
                         ติดต่อ
                     </a>
                 </div>
-                <button onclick="closeWelcomeModal()" class="w-full py-2.5 rounded-full bg-white/90 hover:bg-white text-candy-muted font-medium text-[11px] border-2 border-white transition-all active:scale-98 mt-1">
+                <button onclick="closeWelcomeModal()" class="w-full py-2.5 rounded-full bg-white/95 hover:bg-white text-candy-muted font-medium text-[11px] border-2 border-white transition-all active:scale-98 mt-1">
                     เข้าชมหน้าหลักร้าน icaresh
                 </button>
             </div>
@@ -583,7 +577,7 @@
     </button>
 
     <!-- Main Container -->
-    <div class="w-full max-w-lg md:max-w-3xl lg:max-w-5xl mx-auto flex-1 min-h-screen md:min-h-[calc(100vh-2.5rem)] bg-white/88 relative md:my-5 md:rounded-[2.75rem] shadow-soft border-0 md:border-2 md:border-white pb-28">
+    <div class="w-full max-w-lg md:max-w-3xl lg:max-w-5xl mx-auto flex-1 min-h-screen md:min-h-[calc(100vh-2.5rem)] bg-white/94 relative md:my-5 md:rounded-[2.75rem] shadow-soft border-0 md:border-2 md:border-white pb-28">
 
         <!-- Top Controls Bar -->
         <div class="px-4 md:px-6 pt-4 pb-2 z-30 flex items-center justify-end gap-2">
@@ -607,7 +601,7 @@
                     </div>
                     
                     <div class="px-5 md:px-8 pb-6 -mt-14 md:-mt-16 relative z-10 flex flex-col items-center text-center">
-                        <!-- Avatar with Custom Frame (https://postimg.cc/94KTsRHW) & NO Checkmark -->
+                        <!-- Avatar with Custom Frame & NO Checkmark -->
                         <div class="avatar-frame-wrapper w-24 h-24 md:w-28 md:h-28 mb-2">
                             <div class="w-full h-full rounded-full p-1 bg-white shadow-soft overflow-hidden">
                                 <img id="home-avatar" src="https://i.postimg.cc/RhbMCMrL/image.png" alt="Profile" class="w-full h-full rounded-full object-cover cursor-pointer" onclick="openLightbox(this.src)" onerror="this.src='https://placehold.co/200x200/C8E8B3/3D4C3E?text=ICARESH'">
@@ -617,7 +611,7 @@
                         </div>
                         
                         <!-- Store Name with 4-Leaf Clover Badges -->
-                        <div class="flex flex-wrap items-center justify-center gap-2 mt-2 bg-white/90 px-4 py-1 rounded-full border border-white shadow-2xs">
+                        <div class="flex flex-wrap items-center justify-center gap-2 mt-2 bg-white px-4 py-1 rounded-full border border-white shadow-2xs">
                             <svg viewBox="0 0 64 64" class="w-4 h-4 shrink-0" fill="none">
                                 <path d="M32 34 C32 45, 35 53, 41 59" stroke="#78B159" stroke-width="3.5" stroke-linecap="round"/>
                                 <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 C32 24, 32 28, 32 32 Z" fill="#A9DF8B"/>
@@ -635,7 +629,7 @@
                             </svg>
                         </div>
 
-                        <p id="home-store-desc" class="text-xs text-candy-muted mt-1.5 leading-relaxed whitespace-pre-line bg-white/80 px-3 py-0.5 rounded-full"></p>
+                        <p id="home-store-desc" class="text-xs text-candy-muted mt-1.5 leading-relaxed whitespace-pre-line bg-white px-3 py-0.5 rounded-full"></p>
                         
                         <div class="w-full max-w-xl mt-3.5 bg-gradient-to-r from-[#EDF8E6]/95 via-white to-[#FFF2F6]/95 border-2 border-white rounded-[2rem] p-4 shadow-soft">
                             <p id="home-highlight-desc" class="text-xs md:text-sm font-medium text-candy-text leading-relaxed whitespace-pre-line"></p>
@@ -658,7 +652,7 @@
 
             <!-- Notice Box -->
             <section class="px-4 md:px-6">
-                <div class="bg-white/95 rounded-[2rem] p-4 border-2 border-white shadow-soft">
+                <div class="bg-white rounded-[2rem] p-4 border-2 border-white shadow-soft">
                     <div class="flex items-start gap-3">
                         <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#EDF8E6] to-[#FFF2F6] text-candy-greenDark flex items-center justify-center shrink-0 mt-0.5 shadow-xs border-2 border-white p-1.5">
                             <!-- 4-Leaf Clover Notice Icon -->
@@ -851,7 +845,7 @@
                     <div id="payment-qr-wrapper" class="flex flex-col items-center justify-center"></div>
 
                     <div class="space-y-4 text-center">
-                        <p class="text-xs font-medium leading-relaxed text-candy-text bg-white/90 py-2 px-3 rounded-2xl border border-white">
+                        <p class="text-xs font-medium leading-relaxed text-candy-text bg-white py-2 px-3 rounded-2xl border border-white">
                             โอนเข้าบัญชีด้านล่างได้เลยงับ<br>
                             <span class="text-[11px] text-candy-muted">กดที่การ์ดบัญชีเพื่อคัดลอกเลขบัญชีได้ทันที</span>
                         </p>
@@ -864,7 +858,7 @@
 
                         <div id="payment-banks-container" class="space-y-3 text-left"></div>
 
-                        <div class="bg-white/95 border-2 border-white rounded-[1.75rem] p-3.5 flex items-start gap-3 text-left shadow-soft">
+                        <div class="bg-white border-2 border-white rounded-[1.75rem] p-3.5 flex items-start gap-3 text-left shadow-soft">
                             <div class="bg-[#FFF2F6] p-2 rounded-full shadow-2xs text-candy-pinkDark flex-shrink-0 border-2 border-white">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
                             </div>
@@ -3218,7 +3212,7 @@
                     <span class="text-[11px] font-medium text-candy-greenDark bg-[#EDF8E6] px-3 py-0.5 rounded-full border border-white">แตะที่รูปเพื่อขยาย QR Code</span>
                 </div>
             ` : `
-                <div class="p-5 bg-white/90 rounded-[2rem] border-2 border-white shadow-soft space-y-1.5 w-full">
+                <div class="p-5 bg-white rounded-[2rem] border-2 border-white shadow-soft space-y-1.5 w-full">
                     <p class="text-xs font-medium text-candy-text">ยังไม่ได้ตั้งค่ารูป QR Code</p>
                     <p class="text-[10px] text-candy-muted">สามารถเพิ่มรูป QR Code ได้ที่ระบบหลังบ้าน</p>
                 </div>
