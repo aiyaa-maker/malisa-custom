@@ -666,12 +666,12 @@
     <!-- Main Container -->
     <div class="w-full max-w-lg md:max-w-3xl lg:max-w-5xl mx-auto flex-1 min-h-screen md:min-h-[calc(100vh-2.5rem)] bg-[#FFF8FB] relative md:my-5 md:rounded-[2.75rem] shadow-soft border-0 md:border-2 md:border-[#FFDCEB] pb-28">
 
-        <!-- Top Controls Bar (ป้ายชื่อร้าน ♡ icaresh ✦ ทางซ้าย + ปุ่มระบบหลังบ้านทางขวา) -->
+        <!-- Top Controls Bar (ป้ายชื่อร้าน ♡ icaresh ✦ ทางซ้ายแบบไม่มีกรอบ + ปุ่มระบบหลังบ้านทางขวา) -->
         <div class="px-4 md:px-6 pt-4 pb-2 z-30 flex items-center justify-between gap-2.5">
-            <div onclick="switchTab('home')" class="cursor-pointer inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/95 hover:bg-[#FFF1F6] border-2 border-[#FFD2E4] shadow-soft transition-all active:scale-95">
+            <div onclick="switchTab('home')" class="cursor-pointer inline-flex items-center gap-1.5 px-1 py-1 transition-all active:scale-95">
                 <span class="text-xs text-candy-pinkDark">♡</span>
-                <span class="font-cute text-sm font-bold tracking-wide text-candy-text">icaresh</span>
-                <span class="text-[10px] text-candy-pinkDark">✦</span>
+                <span class="font-cute text-base font-bold tracking-wide text-candy-text">icaresh</span>
+                <span class="text-[11px] text-candy-pinkDark">✦</span>
             </div>
             <button onclick="openAdminModal()" class="w-10 h-10 rounded-full bg-white hover:bg-[#FFF1F6] text-candy-pinkDark flex items-center justify-center shadow-soft border-2 border-[#FFD2E4] transition-all active:scale-95 shrink-0" title="ระบบหลังบ้าน">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -919,36 +919,16 @@
         <!-- ==================== VIEW: PAYMENT ==================== -->
         <div id="view-payment" class="view-section hidden space-y-4 pt-4 pb-24 fade-in">
             <div class="px-4 md:px-6 max-w-lg mx-auto space-y-4">
-                <!-- หัวข้อ icaresh payment ตกแต่งใบโคลเวอร์ 4 แฉก + หัวใจน่ารักๆ -->
+                <!-- หัวข้อ icaresh payment ตกแต่งหัวใจซ้ายขวาแบบไม่มีกรอบ -->
                 <div class="text-center pt-2 pb-1 relative">
-                    <div class="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-white border-2 border-[#FFD2E4] shadow-soft">
-                        <span class="w-5 h-5 shrink-0 inline-block">
-                            <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M32 34 C32 45, 35 53, 41 59" stroke="#78B159" stroke-width="3.5" stroke-linecap="round"/>
-                                <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 C32 24, 32 28, 32 32 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="2"/>
-                                <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 C40 32, 36 32, 32 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="2"/>
-                                <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 C32 40, 32 36, 32 32 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="2"/>
-                                <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 C24 32, 28 32, 32 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="2"/>
-                                <circle cx="32" cy="32" r="3.5" fill="#FF7FA6"/>
-                            </svg>
-                        </span>
+                    <div class="inline-flex items-center justify-center gap-2 py-1">
                         <span class="text-candy-pinkDark text-sm">♡</span>
                         <h1 class="text-lg sm:text-xl font-bold tracking-tight text-candy-text font-cute">
                             icaresh payment
                         </h1>
                         <span class="text-candy-pinkDark text-sm">♡</span>
-                        <span class="w-5 h-5 shrink-0 inline-block">
-                            <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M32 34 C32 45, 29 53, 23 59" stroke="#78B159" stroke-width="3.5" stroke-linecap="round"/>
-                                <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 C32 24, 32 28, 32 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="2"/>
-                                <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 C40 32, 36 32, 32 32 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="2"/>
-                                <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 C32 40, 32 36, 32 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="2"/>
-                                <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 C24 32, 28 32, 32 32 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="2"/>
-                                <circle cx="32" cy="32" r="3.5" fill="#FF7FA6"/>
-                            </svg>
-                        </span>
                     </div>
-                    <p class="text-[11px] font-medium text-candy-muted uppercase tracking-widest mt-1.5">ช่องทางชำระเงินของร้าน icaresh</p>
+                    <p class="text-[11px] font-medium text-candy-muted uppercase tracking-widest mt-0.5">ช่องทางชำระเงินของร้าน icaresh</p>
                 </div>
 
                 <div class="polka-accent-bg rounded-[2.5rem] p-5 border-2 border-[#FFDCEB] shadow-soft relative overflow-hidden space-y-4 text-center">
@@ -1229,32 +1209,12 @@
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-xs">
                 <div class="text-center pb-1">
-                    <div class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white border-2 border-[#FFD2E4] shadow-soft">
-                        <span class="w-4 h-4 shrink-0 inline-block">
-                            <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M32 34 C32 45, 35 53, 41 59" stroke="#78B159" stroke-width="3.5" stroke-linecap="round"/>
-                                <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 C32 24, 32 28, 32 32 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="2"/>
-                                <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 C40 32, 36 32, 32 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="2"/>
-                                <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 C32 40, 32 36, 32 32 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="2"/>
-                                <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 C24 32, 28 32, 32 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="2"/>
-                                <circle cx="32" cy="32" r="3.5" fill="#FF7FA6"/>
-                            </svg>
-                        </span>
+                    <div class="inline-flex items-center justify-center gap-2 py-1">
                         <span class="text-candy-pinkDark text-xs">♡</span>
                         <h1 class="text-base font-bold tracking-tight text-candy-text font-cute">
                             icaresh payment
                         </h1>
                         <span class="text-candy-pinkDark text-xs">♡</span>
-                        <span class="w-4 h-4 shrink-0 inline-block">
-                            <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M32 34 C32 45, 29 53, 23 59" stroke="#78B159" stroke-width="3.5" stroke-linecap="round"/>
-                                <path d="M32 32 C24 28, 12 29, 11 19 C10 12, 18 9, 23 14 C26 9, 34 11, 32 19 C32 24, 32 28, 32 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="2"/>
-                                <path d="M32 32 C36 24, 35 12, 45 11 C52 10, 55 18, 50 23 C55 26, 53 34, 45 32 C40 32, 36 32, 32 32 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="2"/>
-                                <path d="M32 32 C40 36, 52 35, 53 45 C54 52, 46 55, 41 50 C38 55, 30 53, 32 45 C32 40, 32 36, 32 32 Z" fill="#C8E8B3" stroke="#78B159" stroke-width="2"/>
-                                <path d="M32 32 C28 40, 29 52, 19 53 C12 54, 9 46, 14 41 C9 38, 11 30, 19 32 C24 32, 28 32, 32 32 Z" fill="#A9DF8B" stroke="#78B159" stroke-width="2"/>
-                                <circle cx="32" cy="32" r="3.5" fill="#FF7FA6"/>
-                            </svg>
-                        </span>
                     </div>
                 </div>
 
