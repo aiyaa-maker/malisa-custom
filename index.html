@@ -13,10 +13,10 @@
     <link id="pwa-manifest" rel="manifest" href="">
     <link rel="apple-touch-icon" href="https://i.postimg.cc/RhbMCMrL/image.png">
     
-    <!-- Google Fonts: Anuphan -->
+    <!-- Google Fonts: Mali & Kanit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Mali:wght@600;700&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -25,8 +25,8 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Anuphan', 'sans-serif'],
-                        display: ['Anuphan', 'sans-serif'],
+                        sans: ['Kanit', 'sans-serif'],
+                        display: ['Mali', 'sans-serif'],
                     },
                     colors: {
                         candy: {
@@ -304,8 +304,25 @@
             --text-muted: #AD7B90;
         }
 
+        html, body, button, input, select, textarea, p, span, a, label, li, div {
+            font-family: 'Kanit', sans-serif;
+            font-weight: 300;
         html, body, button, input, select, textarea {
-            font-family: 'Anuphan', sans-serif;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 400;
+        }
+
+        h1, h2, h3, h4, .font-cute {
+            font-family: 'Mali', sans-serif;
+            font-weight: 700;
+        }
+
+        .text-candy-muted {
+            font-weight: 300;
+        }
+
+        button, a[id^="profile-link-"], .font-medium, .font-semibold {
+            font-weight: 500;
         }
 
         html, body {
@@ -336,10 +353,6 @@
 
         .polka-accent-bg {
             background-color: #FFFFFF;
-        }
-
-        .font-cute {
-            font-family: 'Anuphan', sans-serif;
         }
 
         .banner-pattern {
