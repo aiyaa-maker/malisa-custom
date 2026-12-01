@@ -710,7 +710,7 @@
                         </div>
                     </div>
                     
-                    <!-- Clean circular avatar (ไม่มีสติกเกอร์ซ้ายขวาของโปรไฟล์) -->
+                    <!-- Clean circular avatar -->
                     <div class="px-5 md:px-8 pb-6 -mt-14 md:-mt-16 relative z-20 flex flex-col items-center text-center">
                         <div class="w-24 h-24 md:w-28 md:h-28 mb-2 rounded-full p-1 bg-white border-2 border-[#FFD2E4] shadow-soft overflow-hidden flex items-center justify-center">
                             <img id="home-avatar" src="https://i.postimg.cc/RhbMCMrL/image.png" alt="Profile" class="w-full h-full rounded-full object-cover cursor-pointer" onclick="openLightbox(this.src)" onerror="this.src='https://placehold.co/200x200/FFD2E4/64394B?text=ICARESH'">
@@ -1539,7 +1539,10 @@
 
                             <div class="space-y-2.5 pt-2 border-t-2 border-[#FFD2E4]">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <label class="font-semibold text-candy-text">รายการแพ็กเกจราคา (1 แถว = 1 ปุ่มกดสั่งซื้อให้ลูกค้า)</label>
+                                    <div>
+                                        <label class="font-semibold text-candy-text block">รายการแพ็กเกจราคา & หัวข้อคั่น</label>
+                                        <span class="text-[10px] text-candy-muted">ช่องซ้ายสุดคือ "ชื่อหัวข้อคั่น" แถวที่ชื่อหัวข้อเดียวกันจะอยู่ใต้หัวข้อคั่นเดียวกัน</span>
+                                    </div>
                                     <div class="flex flex-wrap items-center gap-1.5">
                                         <button type="button" onclick="addQuickPresetPackage('ดูมือถือ', '1 วัน', '10')" class="px-2.5 py-1 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark text-[10px] font-semibold border border-[#FFD2E4] shadow-2xs transition-all active:scale-95">+ ดูมือถือ 1 วัน 10 บ.</button>
                                         <button type="button" onclick="addQuickPresetPackage('ดูมือถือ', '7 วัน', '45')" class="px-2.5 py-1 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark text-[10px] font-semibold border border-[#FFD2E4] shadow-2xs transition-all active:scale-95">+ 7 วัน</button>
@@ -1547,11 +1550,16 @@
                                     </div>
                                 </div>
 
-                                <div id="adm-app-packages-rows" class="space-y-2"></div>
+                                <div id="adm-app-packages-rows" class="space-y-2.5"></div>
 
-                                <button type="button" onclick="addSimplePackageRow()" class="w-full py-2.5 px-4 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark font-cute font-medium text-xs border-2 border-[#FFD2E4] shadow-pinkGlow flex items-center justify-center gap-1.5 transition-all active:scale-98">
-                                    <span>+ เพิ่มแพ็กเกจราคา</span>
-                                </button>
+                                <div class="flex flex-col sm:flex-row gap-2 pt-0.5">
+                                    <button type="button" onclick="addSimplePackageRow()" class="flex-1 py-2.5 px-4 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark font-cute font-medium text-xs border-2 border-[#FFD2E4] shadow-pinkGlow flex items-center justify-center gap-1.5 transition-all active:scale-98">
+                                        <span>+ เพิ่มแพ็กเกจราคา</span>
+                                    </button>
+                                    <button type="button" onclick="addSectionHeaderRow()" class="py-2.5 px-4 rounded-full bg-white hover:bg-[#FFF1F6] text-candy-text font-cute font-medium text-xs border-2 border-[#FFD2E4] shadow-soft flex items-center justify-center gap-1.5 shrink-0 transition-all active:scale-98">
+                                        <span>✦ + หัวข้อคั่นใหม่</span>
+                                    </button>
+                                </div>
                             </div>
 
                             <button onclick="savePremiumAppItem()" id="adm-app-save-btn" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] text-white font-medium shadow-float border-2 border-white">บันทึกแอพพรีเมียม</button>
@@ -3748,6 +3756,46 @@
             adminSimplePackages = nextList;
         }
 
+        function updateSectionHeaderGroup(groupIdx, newHeaderName) {
+            captureSimplePackageInputs();
+            const groups = [];
+            const groupMap = new Map();
+            adminSimplePackages.forEach((pkg, idx) => {
+                const key = (pkg.platform || "").trim() || "แพ็กเกจมาตรฐาน";
+                if (!groupMap.has(key)) {
+                    const g = { header: key, indices: [] };
+                    groupMap.set(key, g);
+                    groups.push(g);
+                }
+                groupMap.get(key).indices.push(idx);
+            });
+            if (groups[groupIdx]) {
+                groups[groupIdx].indices.forEach(rowIdx => {
+                    adminSimplePackages[rowIdx].platform = newHeaderName;
+                });
+                renderAdminPackageRows();
+            }
+        }
+
+        function addRowUnderSection(headerName) {
+            captureSimplePackageInputs();
+            const cleanHeader = (headerName || "").trim() || "แพ็กเกจมาตรฐาน";
+            let insertAt = adminSimplePackages.length;
+            for (let i = adminSimplePackages.length - 1; i >= 0; i--) {
+                const p = (adminSimplePackages[i].platform || "").trim() || "แพ็กเกจมาตรฐาน";
+                if (p === cleanHeader) {
+                    insertAt = i + 1;
+                    break;
+                }
+            }
+            adminSimplePackages.splice(insertAt, 0, {
+                platform: cleanHeader,
+                days: "30 วัน",
+                price: ""
+            });
+            renderAdminPackageRows();
+        }
+
         function renderAdminPackageRows() {
             const container = document.getElementById("adm-app-packages-rows");
             if (!container) return;
@@ -3756,27 +3804,54 @@
                 adminSimplePackages = [{ platform: "ดูมือถือ", days: "1 วัน", price: "10" }];
             }
 
-            container.innerHTML = adminSimplePackages.map((pkg, idx) => `
-                <div class="simple-pkg-row bg-gradient-to-r from-[#FFF8FB] via-white to-[#FFF1F6] p-2.5 sm:p-3 rounded-[1.5rem] border-2 border-[#FFD2E4] shadow-2xs flex flex-col sm:flex-row sm:items-center gap-2">
-                    <div class="flex-1 min-w-0">
-                        <label class="block sm:hidden text-[10px] text-candy-muted mb-0.5 px-1">รูปแบบ / อุปกรณ์</label>
-                        <input type="text" value="${(pkg.platform || '').replace(/"/g, '&quot;')}" oninput="captureSimplePackageInputs()" placeholder="เช่น ดูมือถือ, เข้าทีวี, จอส่วนตัว" class="pkg-platform-input w-full px-3.5 py-2 rounded-full candy-input text-xs text-candy-text">
-                    </div>
-                    <div class="w-full sm:w-28 shrink-0">
-                        <label class="block sm:hidden text-[10px] text-candy-muted mb-0.5 px-1">ระยะเวลา</label>
-                        <input type="text" value="${(pkg.days || '').replace(/"/g, '&quot;')}" oninput="captureSimplePackageInputs()" placeholder="เช่น 1 วัน, 7 วัน, 30 วัน" class="pkg-days-input w-full px-3.5 py-2 rounded-full candy-input text-xs text-candy-text">
-                    </div>
-                    <div class="flex items-center gap-1.5 w-full sm:w-32 shrink-0">
-                        <div class="flex-1">
-                            <label class="block sm:hidden text-[10px] text-candy-muted mb-0.5 px-1">ราคา (บาท)</label>
-                            <input type="number" min="0" value="${(pkg.price || '').replace(/"/g, '&quot;')}" oninput="captureSimplePackageInputs()" placeholder="บาท" class="pkg-price-input w-full px-3 py-2 rounded-full candy-input text-xs font-bold text-candy-pinkDark text-right">
+            const groups = [];
+            const groupMap = new Map();
+            adminSimplePackages.forEach((pkg, idx) => {
+                const key = (pkg.platform || "").trim() || "แพ็กเกจมาตรฐาน";
+                if (!groupMap.has(key)) {
+                    const g = { header: key, items: [] };
+                    groupMap.set(key, g);
+                    groups.push(g);
+                }
+                groupMap.get(key).items.push({ pkg, idx });
+            });
+
+            container.innerHTML = groups.map((group, gIdx) => {
+                const escapedHeader = (group.header || "").replace(/"/g, '&quot;');
+                const escapedHeaderJs = (group.header || "").replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                return `
+                    <div class="rounded-[1.65rem] bg-[#FFF8FB] border-2 border-[#FFD2E4] p-2.5 sm:p-3 space-y-2 shadow-2xs">
+                        <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-full border border-[#FFD2E4]">
+                            <span class="text-[11px] font-bold text-candy-pinkDark shrink-0">✦ หัวข้อคั่น #${gIdx + 1}:</span>
+                            <input type="text" value="${escapedHeader}" onchange="updateSectionHeaderGroup(${gIdx}, this.value)" placeholder="พิมพ์ชื่อหัวข้อคั่น เช่น จอหาร / จอส่วนตัว / เข้าทีวี..." class="section-header-title-input flex-1 min-w-0 bg-transparent text-xs font-semibold text-candy-text focus:outline-none">
+                            <button type="button" onclick="addRowUnderSection('${escapedHeaderJs}')" class="px-2.5 py-0.5 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark text-[10px] font-semibold border border-[#FFD2E4] shrink-0 transition-all active:scale-95">+ แถว</button>
                         </div>
-                        <button type="button" onclick="removeSimplePackageRow(${idx})" title="ลบแถวแพ็กเกจ" class="w-8 h-8 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark font-bold text-xs border border-[#FFD2E4] shadow-2xs flex items-center justify-center shrink-0 mt-3.5 sm:mt-0 transition-all active:scale-90">
-                            ✕
-                        </button>
+                        <div class="space-y-2">
+                            ${group.items.map(({ pkg, idx }) => `
+                                <div class="simple-pkg-row bg-gradient-to-r from-[#FFF8FB] via-white to-[#FFF1F6] p-2.5 sm:p-3 rounded-[1.5rem] border-2 border-[#FFD2E4] shadow-2xs flex flex-col sm:flex-row sm:items-center gap-2">
+                                    <div class="flex-1 min-w-0">
+                                        <label class="block sm:hidden text-[10px] text-candy-muted mb-0.5 px-1">หัวข้อคั่น / รูปแบบ</label>
+                                        <input type="text" value="${(pkg.platform || '').replace(/"/g, '&quot;')}" oninput="captureSimplePackageInputs()" onblur="renderAdminPackageRows()" placeholder="ชื่อหัวข้อคั่น เช่น ดูมือถือ, จอส่วนตัว" class="pkg-platform-input w-full px-3.5 py-2 rounded-full candy-input text-xs text-candy-text">
+                                    </div>
+                                    <div class="w-full sm:w-28 shrink-0">
+                                        <label class="block sm:hidden text-[10px] text-candy-muted mb-0.5 px-1">ระยะเวลา</label>
+                                        <input type="text" value="${(pkg.days || '').replace(/"/g, '&quot;')}" oninput="captureSimplePackageInputs()" placeholder="เช่น 1 วัน, 7 วัน, 30 วัน" class="pkg-days-input w-full px-3.5 py-2 rounded-full candy-input text-xs text-candy-text">
+                                    </div>
+                                    <div class="flex items-center gap-1.5 w-full sm:w-32 shrink-0">
+                                        <div class="flex-1">
+                                            <label class="block sm:hidden text-[10px] text-candy-muted mb-0.5 px-1">ราคา (บาท)</label>
+                                            <input type="number" min="0" value="${(pkg.price || '').replace(/"/g, '&quot;')}" oninput="captureSimplePackageInputs()" placeholder="บาท" class="pkg-price-input w-full px-3 py-2 rounded-full candy-input text-xs font-bold text-candy-pinkDark text-right">
+                                        </div>
+                                        <button type="button" onclick="removeSimplePackageRow(${idx})" title="ลบแถวแพ็กเกจ" class="w-8 h-8 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark font-bold text-xs border border-[#FFD2E4] shadow-2xs flex items-center justify-center shrink-0 mt-3.5 sm:mt-0 transition-all active:scale-90">
+                                            ✕
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join("")}
+                        </div>
                     </div>
-                </div>
-            `).join("");
+                `;
+            }).join("");
         }
 
         function addSimplePackageRow(customPkg = null) {
@@ -3788,6 +3863,29 @@
                 price: ""
             });
             renderAdminPackageRows();
+        }
+
+        function addSectionHeaderRow() {
+            captureSimplePackageInputs();
+            const existingHeaders = new Set(
+                adminSimplePackages.map(p => (p.platform || "").trim()).filter(Boolean)
+            );
+            const nextNum = existingHeaders.size + 1;
+            adminSimplePackages.push({
+                platform: `หัวข้อคั่นที่ ${nextNum}`,
+                days: "30 วัน",
+                price: ""
+            });
+            renderAdminPackageRows();
+            showToast("เพิ่มหัวข้อคั่นใหม่แล้ว พิมพ์ชื่อหัวข้อและใส่ราคาได้เลยงับ");
+            setTimeout(() => {
+                const headerInputs = document.querySelectorAll(".section-header-title-input");
+                const lastHeader = headerInputs[headerInputs.length - 1];
+                if (lastHeader) {
+                    lastHeader.focus();
+                    lastHeader.select();
+                }
+            }, 30);
         }
 
         function addQuickPresetPackage(platform, days, price) {
