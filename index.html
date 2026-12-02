@@ -1150,8 +1150,8 @@
         </div>
     </div>
 
-    <button id="kawaii-mascot-restore" onclick="toggleMascotMinimize(event)" class="hidden fixed bottom-24 right-3 sm:right-6 z-30 w-11 h-11 rounded-full bg-white/95 border-2 border-[#FFD2E4] shadow-pinkGlow flex items-center justify-center text-base hover:scale-105 active:scale-95 transition-transform" title="เรียกน้องมาสคอตกลับมา">
-        🌸
+    <button id="kawaii-mascot-restore" onclick="toggleMascotMinimize(event)" class="hidden fixed bottom-24 right-3 sm:right-6 z-30 w-16 h-16 sm:w-[70px] sm:h-[70px] bg-transparent border-0 p-0 flex items-center justify-center drop-shadow-md hover:scale-110 active:scale-95 transition-transform" title="เรียกน้องกระต่ายกลับมา">
+        <img src="https://i.postimg.cc/kGRkysVT/S-60727311-Photoroom.png" alt="Sakura Restore" class="w-full h-full object-contain pointer-events-none select-none">
     </button>
 
     <!-- ==================== FLOATING ISLAND NAVIGATION BAR ==================== -->
@@ -3578,7 +3578,7 @@
             updateSpeakerButtonUI(isPlayingMusic);
             const quickContactHref = formatQuickContactHref(s.btn1Url, "0834902653");
             const welcomeContactEl = document.getElementById("welcome-contact-link");
-            if (welcomeContactEl) applyActionLinkTarget(welcomeContactEl, quickContactHref);
+            if (welcomeContactEl) applyActionLinkTarget(welcomeContactEl, getMascotLineUrl());
 
             const statusDot = document.getElementById("store-status-dot");
             const statusText = document.getElementById("store-status-text");
