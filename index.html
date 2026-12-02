@@ -1576,6 +1576,7 @@
                         <div class="space-y-2">
                             <div class="flex items-center justify-between px-1">
                                 <h4 class="font-cute font-medium text-xs text-candy-muted">รายการแอพพรีเมียมทั้งหมด</h4>
+                                <button type="button" id="adm-restore-apps-btn" onclick="restoreSamplePremiumApps()" class="text-[11px] bg-white hover:bg-[#FFF1F6] text-candy-pinkDark font-medium px-3 py-1 rounded-full border-2 border-[#FFD2E4] shadow-2xs">+ โหลดชุดแอพพรีทั้งหมด (21 แอพ)</button>
                             </div>
                             <div id="adm-apps-list" class="space-y-2"></div>
                         </div>
@@ -1802,6 +1803,286 @@
             mascotLines: [],
             mascotLineUrl: ""
         };
+
+        const DEFAULT_PREMIUM_APPS = [
+            {
+                name: "Netflix",
+                category: "ดูหนัง-ซีรีส์",
+                img: "https://placehold.co/400x400/18181B/E50914?text=NETFLIX",
+                desc: "จอไม่ชนไม่เต็ม แนะนำซื้อจอเสริม",
+                devices: ["เข้ามือ ไอแพด คอม", "เข้าทีวี โปรเจคเตอร์", "ทุกอุปกรณ์ จอเสริม"],
+                daysList: ["1 วัน", "7 วัน", "30 วัน"],
+                priceMatrix: {
+                    "เข้ามือ ไอแพด คอม": { "1 วัน": "15", "7 วัน": "49", "30 วัน": "110" },
+                    "เข้าทีวี โปรเจคเตอร์": { "1 วัน": "25", "7 วัน": "59", "30 วัน": "180" },
+                    "ทุกอุปกรณ์ จอเสริม": { "7 วัน": "79", "30 วัน": "220" }
+                }
+            },
+            {
+                name: "YouTube Premium",
+                category: "ดูหนัง-ซีรีส์",
+                img: "https://placehold.co/400x400/FFF1F6/FF0000?text=YouTube",
+                desc: "ต่อยาวเมลเดิมไม่มีเปลี่ยน มีหลุดฟรีเคลมตลอด",
+                devices: ["ไม่ต่อ เมลลูกค้า", "ไม่ต่อ เมลร้าน", "แบบต่อ เมลลูกค้า", "แบบต่อ เมลร้าน"],
+                daysList: ["30 วัน"],
+                priceMatrix: {
+                    "ไม่ต่อ เมลลูกค้า": { "30 วัน": "35" },
+                    "ไม่ต่อ เมลร้าน": { "30 วัน": "59" },
+                    "แบบต่อ เมลลูกค้า": { "30 วัน": "99" },
+                    "แบบต่อ เมลร้าน": { "30 วัน": "119" }
+                }
+            },
+            {
+                name: "ChatGPT (ซื้อ 1 เข้า 1)",
+                category: "AI / ตัดต่อ-ทำงาน",
+                img: "https://placehold.co/400x400/F4F4F5/10A37F?text=ChatGPT",
+                desc: "ซื้อ 1 เข้า 1 นะคะ",
+                devices: ["แบบหาร / มีจำกัด", "แบบยกแอค / ส่วนตัว"],
+                daysList: ["3 วัน", "7 วัน", "30 วัน"],
+                priceMatrix: {
+                    "แบบหาร / มีจำกัด": { "3 วัน": "65", "7 วัน": "85", "30 วัน": "169" },
+                    "แบบยกแอค / ส่วนตัว": { "30 วัน": "450" }
+                }
+            },
+            {
+                name: "Canva Pro",
+                category: "AI / ตัดต่อ-ทำงาน",
+                img: "https://placehold.co/400x400/2563EB/FFFFFF?text=Canva+Pro",
+                desc: "ปลดล็อกฟอนต์ เทมเพลต ลบพื้นหลังครบ",
+                devices: ["แพ็กเกจมาตรฐาน"],
+                daysList: ["1 เดือน", "3 เดือน", "6 เดือน"],
+                priceMatrix: {
+                    "แพ็กเกจมาตรฐาน": { "1 เดือน": "35", "3 เดือน": "105", "6 เดือน": "210" }
+                }
+            },
+            {
+                name: "CapCut Pro",
+                category: "AI / ตัดต่อ-ทำงาน",
+                img: "https://placehold.co/400x400/F4F4F5/18181B?text=CapCut",
+                desc: "ปลดล็อกฟีเจอร์โปรครบ",
+                devices: ["แพ็กเกจมาตรฐาน"],
+                daysList: ["1 วัน", "7 วัน", "30 วัน"],
+                priceMatrix: {
+                    "แพ็กเกจมาตรฐาน": { "1 วัน": "30", "7 วัน": "69", "30 วัน": "95" }
+                }
+            },
+            {
+                name: "Disney+",
+                category: "ดูหนัง-ซีรีส์",
+                img: "https://placehold.co/400x400/1E1B4B/FFFFFF?text=Disney%2B",
+                desc: "แอนหาร 4 จอไม่ชน ดูหนังมาร์เวล การ์ตูนดิสนีย์",
+                devices: ["แอนหาร 4 จอไม่ชน"],
+                daysList: ["1 วัน", "7 วัน", "30 วัน"],
+                priceMatrix: {
+                    "แอนหาร 4 จอไม่ชน": { "1 วัน": "35", "7 วัน": "60", "30 วัน": "110" }
+                }
+            },
+            {
+                name: "Viu VIP",
+                category: "ดูหนัง-ซีรีส์",
+                img: "https://placehold.co/400x400/FEF9C3/F59E0B?text=Viu+VIP",
+                desc: "ดูซีรีส์เกาหลี วาไรตี้ ซับไทยไว",
+                devices: ["หาร 4 จอชนค้าบ", "หาร 3 ไม่ชนคับ", "หาร 2 ไม่ชนคับ", "ยกแอคไม่หารค้าบ"],
+                daysList: ["7 วัน", "30 วัน"],
+                priceMatrix: {
+                    "หาร 4 จอชนค้าบ": { "7 วัน": "20", "30 วัน": "45" },
+                    "หาร 3 ไม่ชนคับ": { "30 วัน": "50" },
+                    "หาร 2 ไม่ชนคับ": { "30 วัน": "55" },
+                    "ยกแอคไม่หารค้าบ": { "30 วัน": "70" }
+                }
+            },
+            {
+                name: "iQIYI Gold",
+                category: "ดูหนัง-ซีรีส์",
+                img: "https://placehold.co/400x400/16A34A/FFFFFF?text=iQIYI",
+                desc: "iQIYI VIP ระดับ Gold คมชัดสูง",
+                devices: ["หาร 4 จอชนค้าบ", "หาร 2 ไม่ชนค้าบ", "ยกแอคไม่หารค้าบ"],
+                daysList: ["7 วัน", "30 วัน"],
+                priceMatrix: {
+                    "หาร 4 จอชนค้าบ": { "7 วัน": "20", "30 วัน": "45" },
+                    "หาร 2 ไม่ชนค้าบ": { "30 วัน": "55" },
+                    "ยกแอคไม่หารค้าบ": { "30 วัน": "85" }
+                }
+            },
+            {
+                name: "WeTV",
+                category: "ดูหนัง-ซีรีส์",
+                img: "https://placehold.co/400x400/FFF1F6/FF6A00?text=WeTV",
+                desc: "ดูซีรีส์จีน อนิเมะพากย์ไทย/ซับไทย",
+                devices: ["หาร 4 จอชนค้าบ", "หาร 3 ไม่ชนคับ", "หาร 2 ไม่ชนคับ", "ยกแอคไม่หารค้าบ"],
+                daysList: ["7 วัน", "30 วัน"],
+                priceMatrix: {
+                    "หาร 4 จอชนค้าบ": { "7 วัน": "20", "30 วัน": "45" },
+                    "หาร 3 ไม่ชนคับ": { "30 วัน": "50" },
+                    "หาร 2 ไม่ชนคับ": { "30 วัน": "60" },
+                    "ยกแอคไม่หารค้าบ": { "30 วัน": "85" }
+                }
+            },
+            {
+                name: "HBO Max",
+                category: "ดูหนัง-ซีรีส์",
+                img: "https://placehold.co/400x400/18181B/FFFFFF?text=HBO+max",
+                desc: "ดูหนัง HBO ซีรีส์ดัง คมชัด HD / 4K",
+                devices: ["จอหาร 4 เอชดีจอชน", "จอหาร 4 โฟร์เคจอชน", "ฟูลเอชดี จอไม่ชนค้าบ", "โฟร์เค จอไม่ชนค้าบ"],
+                daysList: ["7 วัน", "30 วัน"],
+                priceMatrix: {
+                    "จอหาร 4 เอชดีจอชน": { "7 วัน": "45", "30 วัน": "65" },
+                    "จอหาร 4 โฟร์เคจอชน": { "7 วัน": "75", "30 วัน": "95" },
+                    "ฟูลเอชดี จอไม่ชนค้าบ": { "30 วัน": "110" },
+                    "โฟร์เค จอไม่ชนค้าบ": { "30 วัน": "120" }
+                }
+            },
+            {
+                name: "Spotify Premium",
+                category: "ฟังเพลง",
+                img: "https://placehold.co/400x400/18181B/1DB954?text=Spotify",
+                desc: "ไม่ขายแบบต่อเมล มีปัญหาเมลบิดบ่อย",
+                devices: ["ไม่ต่อเมลตัวเอง", "ไม่ต่อเมลร้านคับ"],
+                daysList: ["30 วัน"],
+                priceMatrix: {
+                    "ไม่ต่อเมลตัวเอง": { "30 วัน": "75" },
+                    "ไม่ต่อเมลร้านคับ": { "30 วัน": "80" }
+                }
+            },
+            {
+                name: "Prime Video",
+                category: "ดูหนัง-ซีรีส์",
+                img: "https://placehold.co/400x400/0284C7/FFFFFF?text=prime+video",
+                desc: "ดูหนัง ซีรีส์ อนิเมะ Prime Video",
+                devices: ["หาร 3 ไม่ชนค้าบ", "หาร 5 จอชนค้าบ"],
+                daysList: ["7 วัน", "30 วัน"],
+                priceMatrix: {
+                    "หาร 3 ไม่ชนค้าบ": { "7 วัน": "35", "30 วัน": "70" },
+                    "หาร 5 จอชนค้าบ": { "7 วัน": "25", "30 วัน": "55" }
+                }
+            },
+            {
+                name: "Wink & Meitu",
+                category: "AI / ตัดต่อ-ทำงาน",
+                img: "https://placehold.co/400x400/FFF1F6/EC4899?text=Wink+%26+Meitu",
+                desc: "แต่งรูป รีทัชวิดีโอ คมชัด AI",
+                devices: ["แพ็กเกจมาตรฐาน"],
+                daysList: ["7 วัน", "15 วัน", "30 วัน"],
+                priceMatrix: {
+                    "แพ็กเกจมาตรฐาน": { "7 วัน": "95", "15 วัน": "125", "30 วัน": "135" }
+                }
+            },
+            {
+                name: "แอพกีฬา (Mono Max / TrueVisions)",
+                category: "กีฬา",
+                img: "https://placehold.co/400x400/FFF1F6/64394B?text=SPORTS+PASS",
+                desc: "แนะนำซื้อจอส่วนตัว หารจออาจชนกันน้า",
+                devices: [
+                    "Mono Max บอลลีค/สแตนดาด (หาร)",
+                    "Mono Max บอลลีค/สแตนดาด (สด)",
+                    "Mono Max บอลเล่/ดูซีรีส์ (หาร)",
+                    "Mono Max บอลเล่/ดูซีรีส์ (สด)",
+                    "Mono Max บอลโลก/พรีเมียร์ (หาร)",
+                    "Mono Max บอลโลก/พรีเมียร์ (สด)",
+                    "TrueVisions NOW ฟุตบอล (หาร 4)",
+                    "TrueVisions NOW ฟุตบอล (หาร 2)",
+                    "TrueVisions NOW ฟุตบอล (สด)"
+                ],
+                daysList: ["7 วัน", "30 วัน"],
+                priceMatrix: {
+                    "Mono Max บอลลีค/สแตนดาด (หาร)": { "7 วัน": "95", "30 วัน": "299" },
+                    "Mono Max บอลลีค/สแตนดาด (สด)": { "7 วัน": "185", "30 วัน": "459" },
+                    "Mono Max บอลเล่/ดูซีรีส์ (หาร)": { "7 วัน": "95", "30 วัน": "199" },
+                    "Mono Max บอลเล่/ดูซีรีส์ (สด)": { "7 วัน": "185", "30 วัน": "259" },
+                    "Mono Max บอลโลก/พรีเมียร์ (หาร)": { "7 วัน": "450", "30 วัน": "1599" },
+                    "Mono Max บอลโลก/พรีเมียร์ (สด)": { "7 วัน": "659", "30 วัน": "2750" },
+                    "TrueVisions NOW ฟุตบอล (หาร 4)": { "30 วัน": "99" },
+                    "TrueVisions NOW ฟุตบอล (หาร 2)": { "30 วัน": "175" },
+                    "TrueVisions NOW ฟุตบอล (สด)": { "30 วัน": "269" }
+                }
+            },
+            {
+                name: "Monomax (หนัง & ซีรีส์)",
+                category: "ดูหนัง-ซีรีส์",
+                img: "https://placehold.co/400x400/18181B/F97316?text=MONOMAX",
+                desc: "แพ็คดูหนัง ซีรีส์เท่านั้น",
+                devices: ["จอหารมีการชนน้า", "จอส่วนตัวไม่ชนคับ"],
+                daysList: ["7 วัน", "30 วัน"],
+                priceMatrix: {
+                    "จอหารมีการชนน้า": { "7 วัน": "45", "30 วัน": "105" },
+                    "จอส่วนตัวไม่ชนคับ": { "7 วัน": "95", "30 วัน": "185" }
+                }
+            },
+            {
+                name: "Youku (you ka)",
+                category: "ดูหนัง-ซีรีส์",
+                img: "https://placehold.co/400x400/FFF1F6/00A8FF?text=YOUKU",
+                desc: "ดูซีรีส์จีนคมชัด ซับไทยครบ",
+                devices: ["หาร 4 จอชนค้าบ", "หาร 3 , 2 ไม่ชน", "ยกแอคไม่หารค้าบ"],
+                daysList: ["7 วัน", "30 วัน"],
+                priceMatrix: {
+                    "หาร 4 จอชนค้าบ": { "7 วัน": "20", "30 วัน": "45" },
+                    "หาร 3 , 2 ไม่ชน": { "7 วัน": "55", "30 วัน": "60" },
+                    "ยกแอคไม่หารค้าบ": { "30 วัน": "85" }
+                }
+            },
+            {
+                name: "TrueID (tube id)",
+                category: "ดูหนัง-ซีรีส์",
+                img: "https://placehold.co/400x400/DC2626/FFFFFF?text=true+ID",
+                desc: "ดูหนัง ซีรีส์ อนิเมะ ทีวีออนไลน์",
+                devices: ["หาร 4 จอชนค้าบ", "หาร 2 ไม่ชนค้าบ", "ยกแอคไม่หารค้าบ"],
+                daysList: ["7 วัน", "30 วัน"],
+                priceMatrix: {
+                    "หาร 4 จอชนค้าบ": { "7 วัน": "35", "30 วัน": "45" },
+                    "หาร 2 ไม่ชนค้าบ": { "30 วัน": "65" },
+                    "ยกแอคไม่หารค้าบ": { "30 วัน": "95" }
+                }
+            },
+            {
+                name: "TrueVisions NOW (หนัง & ซีรีส์)",
+                category: "ดูหนัง-ซีรีส์",
+                img: "https://placehold.co/400x400/E11D48/FFFFFF?text=NOW",
+                desc: "แพ็คหนัง มือถือ ไอแพด",
+                devices: ["หาร 4 จอชนค้าบ", "หาร 2 ไม่ชนค้าบ"],
+                daysList: ["7 วัน", "30 วัน"],
+                priceMatrix: {
+                    "หาร 4 จอชนค้าบ": { "7 วัน": "45", "30 วัน": "59" },
+                    "หาร 2 ไม่ชนค้าบ": { "30 วัน": "85" }
+                }
+            },
+            {
+                name: "3Plus (3 plus)",
+                category: "ดูหนัง-ซีรีส์",
+                img: "https://placehold.co/400x400/18181B/FFFFFF?text=3Plus",
+                desc: "ดูละครช่อง 3 ย้อนหลัง สด ไร้โฆษณา",
+                devices: ["จอหาร 2 ไม่ชนคับ", "ยกแอคไม่หารค้าบ"],
+                daysList: ["30 วัน"],
+                priceMatrix: {
+                    "จอหาร 2 ไม่ชนคับ": { "30 วัน": "50" },
+                    "ยกแอคไม่หารค้าบ": { "30 วัน": "85" }
+                }
+            },
+            {
+                name: "oneD (one dee)",
+                category: "ดูหนัง-ซีรีส์",
+                img: "https://placehold.co/400x400/18181B/22C55E?text=oneD",
+                desc: "ดูละครช่องวัน ซีรีส์ย้อนหลังครบ",
+                devices: ["หาร 4 จอชนค้าบ", "หาร 2 ไม่ชนค้าบ", "ยกแอคไม่หารค้าบ"],
+                daysList: ["7 วัน", "30 วัน"],
+                priceMatrix: {
+                    "หาร 4 จอชนค้าบ": { "7 วัน": "35", "30 วัน": "55" },
+                    "หาร 2 ไม่ชนค้าบ": { "30 วัน": "70" },
+                    "ยกแอคไม่หารค้าบ": { "30 วัน": "110" }
+                }
+            },
+            {
+                name: "Bugaboo Inter",
+                category: "ดูหนัง-ซีรีส์",
+                img: "https://placehold.co/400x400/EFF6FF/2563EB?text=BUGABOO",
+                desc: "ดูละครช่อง 7 ย้อนหลัง ไม่มีโฆษณา",
+                devices: ["แพ็กเกจมาตรฐาน"],
+                daysList: ["1 วัน", "3 วัน", "7 วัน", "30 วัน"],
+                priceMatrix: {
+                    "แพ็กเกจมาตรฐาน": { "1 วัน": "30", "3 วัน": "45", "7 วัน": "75", "30 วัน": "210" }
+                }
+            }
+        ];
 
         let appData = {
             store: { ...FALLBACK_STORE },
@@ -2062,17 +2343,22 @@
                 }));
 
                 const allPkgs = packagesRes.data || [];
-                appData.premiumApps = (appsRes.data || []).map(a => {
-                    const appPkgs = allPkgs.filter(p => p.app_id === a.id);
-                    return normalizePremiumApp({
-                        id: a.id,
-                        name: a.name,
-                        category: a.category,
-                        desc: a.description,
-                        img: a.img_url,
-                        packages: appPkgs
+                const fetchedApps = appsRes.data || [];
+                if (fetchedApps.length > 0) {
+                    appData.premiumApps = fetchedApps.map(a => {
+                        const appPkgs = allPkgs.filter(p => p.app_id === a.id);
+                        return normalizePremiumApp({
+                            id: a.id,
+                            name: a.name,
+                            category: a.category,
+                            desc: a.description,
+                            img: a.img_url,
+                            packages: appPkgs
+                        });
                     });
-                });
+                } else {
+                    appData.premiumApps = DEFAULT_PREMIUM_APPS.map(sample => normalizePremiumApp(JSON.parse(JSON.stringify(sample))));
+                }
 
                 appData.reviews = (reviewsRes.data || []).map(r => ({
                     id: r.id,
@@ -4296,6 +4582,9 @@
         function editPremiumAppItem(idx) {
             const app = normalizePremiumApp(appData.premiumApps[idx]);
             if (!app) return;
+            if (!app.id) {
+                showToast("กดปุ่ม '+ โหลดชุดแอพพรีทั้งหมด (21 แอพ)' ก่อนเพื่อบันทึกลงฐานข้อมูลแล้วแก้ไขได้ทันทีงับ");
+            }
             document.getElementById("adm-app-edit-index").value = idx;
             document.getElementById("adm-app-form-title").textContent = `แก้ไขแอพ: ${app.name}`;
             document.getElementById("adm-app-save-btn").textContent = "บันทึกการแก้ไขแอพ";
@@ -4399,10 +4688,78 @@
             }, "กำลังบันทึกแอพ...");
         }
 
+        async function restoreSamplePremiumApps() {
+            if (!await ensureAdminBeforeWrite()) return;
+            await runWithButtonLock("adm-restore-apps-btn", async () => {
+                const { data: existingRows, error: fetchErr } = await supabaseClient
+                    .from("premium_apps")
+                    .select("name")
+                    .eq("store_id", STORE_ID);
+
+                if (fetchErr) {
+                    showToast("ตรวจสอบรายการแอพไม่สำเร็จ: " + fetchErr.message);
+                    return;
+                }
+
+                const existingNames = new Set((existingRows || []).map(r => (r.name || "").trim()));
+                let added = 0;
+
+                for (let idx = 0; idx < DEFAULT_PREMIUM_APPS.length; idx++) {
+                    const sample = DEFAULT_PREMIUM_APPS[idx];
+                    if (existingNames.has(sample.name.trim())) continue;
+
+                    const { data: insertedApp, error: insErr } = await supabaseClient
+                        .from("premium_apps")
+                        .insert({
+                            store_id: STORE_ID,
+                            name: sample.name,
+                            category: sample.category || "ดูหนัง-ซีรีส์",
+                            description: sample.desc || "",
+                            img_url: sample.img || "",
+                            sort_order: (existingRows ? existingRows.length : 0) + added
+                        })
+                        .select("id")
+                        .single();
+
+                    if (insErr || !insertedApp) {
+                        showToast("เพิ่มแอพ " + sample.name + " ไม่สำเร็จ: " + (insErr?.message || ""));
+                        break;
+                    }
+
+                    const options = getCombinedAppOptions(sample);
+                    const pkgRows = options.map((opt, pIdx) => ({
+                        app_id: insertedApp.id,
+                        platform_group: opt.platform,
+                        duration_label: opt.days,
+                        price: Number(opt.price) || 0,
+                        sort_order: pIdx
+                    }));
+
+                    if (pkgRows.length > 0) {
+                        const { error: pkgErr } = await supabaseClient
+                            .from("premium_app_packages")
+                            .insert(pkgRows);
+                        if (pkgErr) {
+                            showToast("เพิ่มแพ็กเกจ " + sample.name + " ไม่สำเร็จ: " + pkgErr.message);
+                            break;
+                        }
+                    }
+                    added++;
+                }
+
+                await fetchAllFromSupabase(true);
+                showToast(added > 0 ? `บันทึกชุดแอพพรีลงฐานข้อมูลเพิ่ม ${added} แอพเรียบร้อย` : "มีชุดแอพพรีครบทั้ง 21 แอพในฐานข้อมูลแล้วงับ");
+            }, "กำลังนำเข้า 21 แอพ...");
+        }
+
         async function deletePremiumAppItem(i) {
             if (!await ensureAdminBeforeWrite()) return;
             const target = appData.premiumApps[i];
-            if (!target || !target.id) return;
+            if (!target) return;
+            if (!target.id) {
+                showToast("รายการนี้ยังเป็นชุดพรีวิว กด '+ โหลดชุดแอพพรีทั้งหมด (21 แอพ)' ลงฐานข้อมูลก่อนลบนะงับ");
+                return;
+            }
 
             await runWithButtonLock(null, async () => {
                 const { error } = await supabaseClient.from("premium_apps").delete().eq("id", target.id);
