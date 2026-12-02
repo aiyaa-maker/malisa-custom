@@ -1351,15 +1351,12 @@
                 </div>
                 <div>
                     <h3 class="font-cute font-medium text-base text-candy-text">เข้าสู่ระบบจัดการร้าน icaresh</h3>
-                    <p class="text-xs text-candy-muted mt-1">เข้าสู่ระบบด้วยบัญชีแอดมิน Supabase หรือเปิดโหมดพรีวิว</p>
+                    <p class="text-xs text-candy-muted mt-1">เข้าสู่ระบบด้วยบัญชีแอดมิน Supabase</p>
                 </div>
                 <div class="w-full max-w-xs space-y-3">
                     <input type="email" id="admin-email-input" placeholder="อีเมลแอดมิน..." class="w-full text-center px-4 py-3 rounded-full candy-input text-xs">
                     <input type="password" id="admin-password-input" placeholder="รหัสผ่าน..." onkeydown="if(event.key==='Enter') verifyAdminLogin()" class="w-full text-center tracking-widest px-4 py-3 rounded-full candy-input text-sm">
                     <button id="admin-login-submit-btn" onclick="verifyAdminLogin()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] text-white font-medium text-xs shadow-float transition-all border-2 border-white">เข้าสู่ระบบ</button>
-                    <button type="button" onclick="enterAdminPreviewMode()" class="w-full py-3 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark font-cute font-medium text-xs border-2 border-[#FFD2E4] shadow-soft transition-all active:scale-98">
-                        ✦ เปิดหลังบ้าน (โหมดพรีวิวทดสอบแก้ไข)
-                    </button>
                 </div>
             </div>
 
@@ -2173,7 +2170,6 @@
         let selectedOptionIndex = {};
         let currentTab = "home";
         let isAdminAuthenticated = false;
-        let isAdminPreviewMode = false;
         let isPlayingMusic = false;
         let isBusyAction = false;
 
@@ -2564,23 +2560,8 @@
                 loadErrorMsg = "";
             } catch (err) {
                 console.error("Supabase load error:", err);
-                const localSlipNotes = loadLocalSlipNotes();
-                appData.store = { ...FALLBACK_STORE, ...localSlipNotes };
-                if (appData.premiumApps.length === 0) {
-                    appData.premiumApps = DEFAULT_PREMIUM_APPS.map(sample => normalizePremiumApp(JSON.parse(JSON.stringify(sample))));
-                }
-                if (appData.gameIds.length === 0) {
-                    appData.gameIds = [
-                        { id: "demo-1", code: "#ID-01", name: "ROV คอน 50 ดาว สกินแรร์ครบ", img: "https://placehold.co/400x400/FFF1F6/FF7FA6?text=ROV+%23ID-01", price: 1290, downPrice: "ดาวน์ 300 ฿", status: "ว่าง" },
-                        { id: "demo-2", code: "#ID-02", name: "Valorant สกินปืนครบเซ็ต", img: "https://placehold.co/400x400/FFF1F6/64394B?text=VALO+%23ID-02", price: 1850, downPrice: "ดาวน์ 450 ฿", status: "ว่าง" }
-                    ];
-                }
-                if (appData.banks.length === 0) {
-                    appData.banks = [
-                        { id: "demo-bank-1", bankTitle: "กสิกรไทย (KBank)", accountName: "ร้าน icaresh", accountNumber: "123-4-56789-0" }
-                    ];
-                }
-                loadErrorMsg = "";
+                loadErrorMsg = "เกิดข้อผิดพลาดในการโหลดข้อมูลจากฐานข้อมูล กรุณาลองรีเฟรชหน้าเว็บอีกครั้ง";
+                showToast("โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง");
             } finally {
                 isLoadingData = false;
                 renderAll();
@@ -2720,23 +2701,16 @@
                     const targetRev = appData.reviews[editIdx];
                     await new Promise((resolve) => {
                         compressImageFile(files[0], async (dataUrl) => {
-                            if (isAdminPreviewMode) {
-                                appData.reviews[editIdx].url = dataUrl;
-                                resetReviewForm();
-                                renderAll();
-                                showToast("อัปเดตรูปรีวิวในโหมดพรีวิวเรียบร้อย");
+                            const { error } = await supabaseClient
+                                .from("store_reviews")
+                                .update({ img_url: dataUrl })
+                                .eq("id", targetRev.id);
+                            if (error) {
+                                showToast("อัปเดตรูปรีวิวไม่สำเร็จ: " + error.message);
                             } else {
-                                const { error } = await supabaseClient
-                                    .from("store_reviews")
-                                    .update({ img_url: dataUrl })
-                                    .eq("id", targetRev.id);
-                                if (error) {
-                                    showToast("อัปเดตรูปรีวิวไม่สำเร็จ: " + error.message);
-                                } else {
-                                    resetReviewForm();
-                                    await fetchAllFromSupabase(true);
-                                    showToast("อัปเดตรูปรีวิวจากอัลบั้มเรียบร้อย");
-                                }
+                                resetReviewForm();
+                                await fetchAllFromSupabase(true);
+                                showToast("อัปเดตรูปรีวิวจากอัลบั้มเรียบร้อย");
                             }
                             inputEl.value = "";
                             resolve();
@@ -2748,16 +2722,6 @@
                 const dataUrls = await Promise.all(files.map(file => new Promise(resolve => {
                     compressImageFile(file, url => resolve(url));
                 })));
-
-                if (isAdminPreviewMode) {
-                    dataUrls.forEach((url, idx) => {
-                        appData.reviews.unshift({ id: "prev-rev-" + Date.now() + "-" + idx, url });
-                    });
-                    renderAll();
-                    showToast(`เพิ่มรูปรีวิวในโหมดพรีวิว ${files.length} รูปสำเร็จ`);
-                    inputEl.value = "";
-                    return;
-                }
 
                 const rowsToInsert = dataUrls.map((url, idx) => ({
                     store_id: STORE_ID,
@@ -3351,14 +3315,6 @@
                         deleteAudioBlobFromIDB(target.url);
                     }
                     const trackTitle = title || target.title || `เพลงที่ ${editIdx + 1}`;
-                    if (isAdminPreviewMode) {
-                        appData.store.playlist[editIdx].title = trackTitle;
-                        appData.store.playlist[editIdx].url = url;
-                        resetAdminMusicForm();
-                        renderAll();
-                        showToast(`แก้ไขเพลง "${trackTitle}" ในโหมดพรีวิวเรียบร้อย`);
-                        return;
-                    }
                     const { error } = await supabaseClient
                         .from("store_playlist")
                         .update({ title: trackTitle, audio_url: url })
@@ -3374,13 +3330,6 @@
                     showToast(`แก้ไขเพลง "${trackTitle}" เรียบร้อย`);
                 } else {
                     const trackTitle = title || `เพลงที่ ${tracks.length + 1}`;
-                    if (isAdminPreviewMode) {
-                        appData.store.playlist.unshift({ id: "prev-track-" + Date.now(), title: trackTitle, url });
-                        resetAdminMusicForm();
-                        renderAll();
-                        showToast(`เพิ่ม "${trackTitle}" ในโหมดพรีวิวแล้ว`);
-                        return;
-                    }
                     const { error } = await supabaseClient
                         .from("store_playlist")
                         .insert({
@@ -3429,14 +3378,6 @@
                     deleteAudioBlobFromIDB(removed.url);
                 }
                 const wasPlayingDeleted = isPlayingMusic && currentTrackIndex === idx;
-                if (isAdminPreviewMode) {
-                    appData.store.playlist.splice(idx, 1);
-                    if (currentTrackIndex >= appData.store.playlist.length) currentTrackIndex = 0;
-                    resetAdminMusicForm();
-                    renderAll();
-                    showToast("ลบเพลงออกจากเพลย์ลิสต์แล้ว");
-                    return;
-                }
                 const { error } = await supabaseClient.from("store_playlist").delete().eq("id", removed.id);
                 if (error) {
                     showToast("ลบเพลงไม่สำเร็จ: " + error.message);
@@ -3458,14 +3399,6 @@
             await runWithButtonLock(null, async () => {
                 const [chosen] = tracks.splice(idx, 1);
                 tracks.unshift(chosen);
-
-                if (isAdminPreviewMode) {
-                    appData.store.playlist = tracks;
-                    resetAdminMusicForm();
-                    renderAll();
-                    showToast(`ตั้ง "${chosen.title}" เป็นเพลงหลักแล้ว`);
-                    return;
-                }
 
                 for (let i = 0; i < tracks.length; i++) {
                     if (tracks[i].id) {
@@ -4426,9 +4359,8 @@
             document.getElementById(id).classList.add("hidden");
         }
 
-        /* ==================== SUPABASE ADMIN AUTH & PREVIEW MODE ==================== */
+        /* ==================== SUPABASE ADMIN AUTH & SESSION CHECK ==================== */
         async function checkAdminSession() {
-            if (isAdminPreviewMode) return true;
             try {
                 const { data: sessionData, error: sessionErr } = await supabaseClient.auth.getSession();
                 if (sessionErr || !sessionData || !sessionData.session) {
@@ -4445,7 +4377,6 @@
         }
 
         async function ensureAdminBeforeWrite() {
-            if (isAdminPreviewMode) return true;
             const valid = await checkAdminSession();
             if (!valid) {
                 isAdminAuthenticated = false;
@@ -4457,14 +4388,6 @@
                 return false;
             }
             return true;
-        }
-
-        function enterAdminPreviewMode() {
-            isAdminPreviewMode = true;
-            isAdminAuthenticated = true;
-            showToast("เปิดระบบหลังบ้าน (โหมดพรีวิวทดสอบแก้ไข) สำเร็จ ♡");
-            showAdminDashboard();
-            switchAdminTab("bank");
         }
 
         function previewSlipNoteTarget(target) {
@@ -4532,7 +4455,6 @@
                     return;
                 }
 
-                isAdminPreviewMode = false;
                 isAdminAuthenticated = true;
                 showToast("เข้าสู่ระบบหลังบ้าน icaresh สำเร็จ");
                 showAdminDashboard();
@@ -4542,7 +4464,6 @@
         async function adminLogout() {
             await supabaseClient.auth.signOut().catch(() => {});
             isAdminAuthenticated = false;
-            isAdminPreviewMode = false;
             closeModal("modal-admin");
             showToast("ออกจากระบบแอดมินแล้ว");
         }
@@ -4637,19 +4558,17 @@
                     appSlipNote: appNote
                 });
 
-                if (!isAdminPreviewMode) {
-                    const { error } = await supabaseClient
-                        .from("store_settings")
-                        .upsert({
-                            id: STORE_ID,
-                            main_slip_note: mainNote,
-                            id_slip_note: idNote,
-                            app_slip_note: appNote
-                        }, { onConflict: "id" });
+                const { error } = await supabaseClient
+                    .from("store_settings")
+                    .upsert({
+                        id: STORE_ID,
+                        main_slip_note: mainNote,
+                        id_slip_note: idNote,
+                        app_slip_note: appNote
+                    }, { onConflict: "id" });
 
-                    if (error) {
-                        console.warn("Supabase slip note columns fallback to localStorage:", error.message);
-                    }
+                if (error) {
+                    console.warn("Supabase slip note columns fallback to localStorage:", error.message);
                 }
 
                 renderAll();
@@ -4676,56 +4595,27 @@
                 const cleanPhone = extractCleanPhoneNumber(document.getElementById("adm-btn1-url").value, "0834902653");
                 document.getElementById("adm-btn1-url").value = cleanPhone;
 
-                const updatedFields = {
-                    isOpen: document.getElementById("adm-store-isopen").value === "true",
-                    welcomeEnabled: document.getElementById("adm-welcome-enabled").value === "true",
-                    welcomeTitle: document.getElementById("adm-welcome-title").value.trim(),
-                    welcomeText: document.getElementById("adm-welcome-text").value.trim(),
-                    name: document.getElementById("adm-store-name").value.trim() || "icaresh",
-                    banner: document.getElementById("adm-store-banner").value.trim(),
-                    avatar: document.getElementById("adm-store-avatar").value.trim(),
-                    highlightDesc: document.getElementById("adm-store-highlight").value.trim(),
-                    notice: document.getElementById("adm-store-notice").value.trim(),
-                    idRules: document.getElementById("adm-id-rules").value.trim(),
-                    appRules: document.getElementById("adm-app-rules").value.trim(),
-                    btn1Label: document.getElementById("adm-btn1-label").value.trim() || "ติดต่อด่วน",
-                    btn1Url: `tel:${cleanPhone}`,
-                    btn2Label: document.getElementById("adm-btn2-label").value.trim(),
-                    btn2Url: document.getElementById("adm-btn2-url").value.trim(),
-                    btn3Label: document.getElementById("adm-btn3-label").value.trim(),
-                    btn3Url: document.getElementById("adm-btn3-url").value.trim(),
-                    mascotLines: mascotLinesArr,
-                    mascotLineUrl: document.getElementById("adm-mascot-line-url").value.trim()
-                };
-
-                if (isAdminPreviewMode) {
-                    appData.store = { ...appData.store, ...updatedFields };
-                    renderAll();
-                    showToast("บันทึกข้อมูลร้านในโหมดพรีวิวสำเร็จ ♡");
-                    return;
-                }
-
                 const payload = {
                     id: STORE_ID,
-                    is_open: updatedFields.isOpen,
-                    welcome_enabled: updatedFields.welcomeEnabled,
-                    welcome_title: updatedFields.welcomeTitle,
-                    welcome_text: updatedFields.welcomeText,
-                    name: updatedFields.name,
-                    banner_url: updatedFields.banner,
-                    avatar_url: updatedFields.avatar,
-                    highlight_desc: updatedFields.highlightDesc,
-                    notice_text: updatedFields.notice,
-                    id_rules: updatedFields.idRules,
-                    app_rules: updatedFields.appRules,
-                    btn1_label: updatedFields.btn1Label,
-                    btn1_url: updatedFields.btn1Url,
-                    btn2_label: updatedFields.btn2Label,
-                    btn2_url: updatedFields.btn2Url,
-                    btn3_label: updatedFields.btn3Label,
-                    btn3_url: updatedFields.btn3Url,
-                    mascot_lines: updatedFields.mascotLines,
-                    mascot_line_url: updatedFields.mascotLineUrl
+                    is_open: document.getElementById("adm-store-isopen").value === "true",
+                    welcome_enabled: document.getElementById("adm-welcome-enabled").value === "true",
+                    welcome_title: document.getElementById("adm-welcome-title").value.trim(),
+                    welcome_text: document.getElementById("adm-welcome-text").value.trim(),
+                    name: document.getElementById("adm-store-name").value.trim() || "icaresh",
+                    banner_url: document.getElementById("adm-store-banner").value.trim(),
+                    avatar_url: document.getElementById("adm-store-avatar").value.trim(),
+                    highlight_desc: document.getElementById("adm-store-highlight").value.trim(),
+                    notice_text: document.getElementById("adm-store-notice").value.trim(),
+                    id_rules: document.getElementById("adm-id-rules").value.trim(),
+                    app_rules: document.getElementById("adm-app-rules").value.trim(),
+                    btn1_label: document.getElementById("adm-btn1-label").value.trim() || "ติดต่อด่วน",
+                    btn1_url: `tel:${cleanPhone}`,
+                    btn2_label: document.getElementById("adm-btn2-label").value.trim(),
+                    btn2_url: document.getElementById("adm-btn2-url").value.trim(),
+                    btn3_label: document.getElementById("adm-btn3-label").value.trim(),
+                    btn3_url: document.getElementById("adm-btn3-url").value.trim(),
+                    mascot_lines: mascotLinesArr,
+                    mascot_line_url: document.getElementById("adm-mascot-line-url").value.trim()
                 };
 
                 const { error } = await supabaseClient
@@ -4981,7 +4871,7 @@
         function editPremiumAppItem(idx) {
             const app = normalizePremiumApp(appData.premiumApps[idx]);
             if (!app) return;
-            if (!app.id && !isAdminPreviewMode) {
+            if (!app.id) {
                 showToast("กดปุ่ม '+ โหลดชุดแอพพรีทั้งหมด (21 แอพ)' ก่อนเพื่อบันทึกลงฐานข้อมูลแล้วแก้ไขได้ทันทีงับ");
             }
             document.getElementById("adm-app-edit-index").value = idx;
@@ -5034,27 +4924,6 @@
             }
 
             await runWithButtonLock("adm-app-save-btn", async () => {
-                if (isAdminPreviewMode) {
-                    const normalizedNew = normalizePremiumApp({
-                        id: (editIdx >= 0 && appData.premiumApps[editIdx]?.id) ? appData.premiumApps[editIdx].id : ("prev-app-" + Date.now()),
-                        name,
-                        category,
-                        desc,
-                        img,
-                        packages: validPkgs
-                    });
-                    if (editIdx >= 0 && editIdx < appData.premiumApps.length) {
-                        appData.premiumApps[editIdx] = normalizedNew;
-                        showToast("อัปเดตข้อมูลแอพในโหมดพรีวิวสำเร็จ");
-                    } else {
-                        appData.premiumApps.push(normalizedNew);
-                        showToast("เพิ่มแอพใหม่ในโหมดพรีวิวสำเร็จ");
-                    }
-                    resetAppForm();
-                    renderAll();
-                    return;
-                }
-
                 if (editIdx >= 0 && editIdx < appData.premiumApps.length && appData.premiumApps[editIdx].id) {
                     const appId = appData.premiumApps[editIdx].id;
                     const { error: appErr } = await supabaseClient
@@ -5110,12 +4979,6 @@
 
         async function restoreSamplePremiumApps() {
             if (!await ensureAdminBeforeWrite()) return;
-            if (isAdminPreviewMode) {
-                appData.premiumApps = DEFAULT_PREMIUM_APPS.map(sample => normalizePremiumApp(JSON.parse(JSON.stringify(sample))));
-                renderAll();
-                showToast("โหลดชุดแอพพรีทั้งหมด (21 แอพ) ในโหมดพรีวิวเรียบร้อย");
-                return;
-            }
             await runWithButtonLock("adm-restore-apps-btn", async () => {
                 const { data: existingRows, error: fetchErr } = await supabaseClient
                     .from("premium_apps")
@@ -5182,12 +5045,6 @@
             if (!await ensureAdminBeforeWrite()) return;
             const target = appData.premiumApps[i];
             if (!target) return;
-            if (isAdminPreviewMode) {
-                appData.premiumApps.splice(i, 1);
-                renderAll();
-                showToast("ลบแอพพรีเมียมในโหมดพรีวิวแล้ว");
-                return;
-            }
             if (!target.id) {
                 showToast("รายการนี้ยังเป็นชุดพรีวิว กด '+ โหลดชุดแอพพรีทั้งหมด (21 แอพ)' ลงฐานข้อมูลก่อนลบนะงับ");
                 return;
@@ -5242,18 +5099,6 @@
             }
 
             await runWithButtonLock("adm-movie-save-btn", async () => {
-                if (isAdminPreviewMode) {
-                    if (editIdx >= 0 && editIdx < appData.movies.length) {
-                        appData.movies[editIdx] = { ...appData.movies[editIdx], title, url, platform, desc };
-                    } else {
-                        appData.movies.unshift({ id: "prev-mov-" + Date.now(), title, url, platform, desc });
-                    }
-                    resetMovieForm();
-                    renderAll();
-                    showToast("บันทึกรายการหนังในโหมดพรีวิวสำเร็จ");
-                    return;
-                }
-
                 if (editIdx >= 0 && editIdx < appData.movies.length && appData.movies[editIdx].id) {
                     const { error } = await supabaseClient
                         .from("movie_recommendations")
@@ -5290,14 +5135,7 @@
         async function deleteMovieItem(i) {
             if (!await ensureAdminBeforeWrite()) return;
             const target = appData.movies[i];
-            if (!target) return;
-            if (isAdminPreviewMode) {
-                appData.movies.splice(i, 1);
-                renderAll();
-                showToast("ลบรายการหนังแล้ว");
-                return;
-            }
-            if (!target.id) return;
+            if (!target || !target.id) return;
 
             await runWithButtonLock(null, async () => {
                 const { error } = await supabaseClient.from("movie_recommendations").delete().eq("id", target.id);
@@ -5315,13 +5153,6 @@
             const url = document.getElementById("adm-qr-url").value.trim();
 
             await runWithButtonLock("adm-qr-save-btn", async () => {
-                if (isAdminPreviewMode) {
-                    appData.store.qrCodeImg = url;
-                    document.getElementById("adm-qr-preview").src = sanitizeMediaSrc(url, "https://placehold.co/150x150/FFF1F6/FF7FA6?text=NO+QR");
-                    renderAll();
-                    showToast("บันทึกรูป QR Code ในโหมดพรีวิวเรียบร้อย");
-                    return;
-                }
                 const { error } = await supabaseClient
                     .from("store_settings")
                     .upsert({ id: STORE_ID, qr_code_img: url }, { onConflict: "id" });
@@ -5340,14 +5171,6 @@
             if (!await ensureAdminBeforeWrite()) return;
 
             await runWithButtonLock("adm-qr-clear-btn", async () => {
-                if (isAdminPreviewMode) {
-                    appData.store.qrCodeImg = "";
-                    document.getElementById("adm-qr-url").value = "";
-                    document.getElementById("adm-qr-preview").src = "https://placehold.co/150x150/FFF1F6/FF7FA6?text=NO+QR";
-                    renderAll();
-                    showToast("ลบรูป QR Code แล้ว");
-                    return;
-                }
                 const { error } = await supabaseClient
                     .from("store_settings")
                     .upsert({ id: STORE_ID, qr_code_img: "" }, { onConflict: "id" });
@@ -5398,18 +5221,6 @@
             }
 
             await runWithButtonLock("adm-bank-save-btn", async () => {
-                if (isAdminPreviewMode) {
-                    if (editIdx >= 0 && editIdx < appData.banks.length) {
-                        appData.banks[editIdx] = { ...appData.banks[editIdx], bankTitle, accountName, accountNumber };
-                    } else {
-                        appData.banks.push({ id: "prev-bank-" + Date.now(), bankTitle, accountName, accountNumber });
-                    }
-                    resetBankForm();
-                    renderAll();
-                    showToast("บันทึกบัญชีธนาคารในโหมดพรีวิวสำเร็จ");
-                    return;
-                }
-
                 if (editIdx >= 0 && editIdx < appData.banks.length && appData.banks[editIdx].id) {
                     const { error } = await supabaseClient
                         .from("bank_accounts")
@@ -5448,14 +5259,7 @@
         async function deleteBankAccountItem(i) {
             if (!await ensureAdminBeforeWrite()) return;
             const target = appData.banks[i];
-            if (!target) return;
-            if (isAdminPreviewMode) {
-                appData.banks.splice(i, 1);
-                renderAll();
-                showToast("ลบบัญชีธนาคารแล้ว");
-                return;
-            }
-            if (!target.id) return;
+            if (!target || !target.id) return;
 
             await runWithButtonLock(null, async () => {
                 const { error } = await supabaseClient.from("bank_accounts").delete().eq("id", target.id);
@@ -5504,19 +5308,6 @@
             }
 
             await runWithButtonLock("adm-review-save-btn", async () => {
-                if (isAdminPreviewMode) {
-                    if (editIdx >= 0 && editIdx < appData.reviews.length) {
-                        appData.reviews[editIdx].url = url;
-                        resetReviewForm();
-                    } else {
-                        appData.reviews.unshift({ id: "prev-rev-" + Date.now(), url });
-                        document.getElementById("adm-review-url").value = "";
-                    }
-                    renderAll();
-                    showToast("บันทึกรูปรีวิวในโหมดพรีวิวเรียบร้อย");
-                    return;
-                }
-
                 if (editIdx >= 0 && editIdx < appData.reviews.length && appData.reviews[editIdx].id) {
                     const { error } = await supabaseClient
                         .from("store_reviews")
@@ -5551,14 +5342,7 @@
         async function deleteReviewItem(i) {
             if (!await ensureAdminBeforeWrite()) return;
             const target = appData.reviews[i];
-            if (!target) return;
-            if (isAdminPreviewMode) {
-                appData.reviews.splice(i, 1);
-                renderAll();
-                showToast("ลบรูปรีวิวแล้ว");
-                return;
-            }
-            if (!target.id) return;
+            if (!target || !target.id) return;
 
             await runWithButtonLock(null, async () => {
                 const editIdx = parseInt(document.getElementById("adm-review-edit-index").value);
@@ -5618,18 +5402,6 @@
             }
 
             await runWithButtonLock("adm-id-save-btn", async () => {
-                if (isAdminPreviewMode) {
-                    if (editIdx >= 0 && editIdx < appData.gameIds.length) {
-                        appData.gameIds[editIdx] = { ...appData.gameIds[editIdx], code, name, img, price, downPrice, status };
-                    } else {
-                        appData.gameIds.unshift({ id: "prev-id-" + Date.now(), code, name, img, price, downPrice, status });
-                    }
-                    resetGameIdForm();
-                    renderAll();
-                    showToast("บันทึกไอดีเกมในโหมดพรีวิวสำเร็จ");
-                    return;
-                }
-
                 if (editIdx >= 0 && editIdx < appData.gameIds.length && appData.gameIds[editIdx].id) {
                     const { error } = await supabaseClient
                         .from("game_ids")
@@ -5674,14 +5446,7 @@
         async function deleteGameIdItem(i) {
             if (!await ensureAdminBeforeWrite()) return;
             const target = appData.gameIds[i];
-            if (!target) return;
-            if (isAdminPreviewMode) {
-                appData.gameIds.splice(i, 1);
-                renderAll();
-                showToast("ลบไอดีเกมแล้ว");
-                return;
-            }
-            if (!target.id) return;
+            if (!target || !target.id) return;
 
             await runWithButtonLock(null, async () => {
                 const { error } = await supabaseClient.from("game_ids").delete().eq("id", target.id);
@@ -5726,21 +5491,6 @@
             const img = document.getElementById("adm-show-img").value.trim() || "https://placehold.co/400x400/FFF1F6/64394B?text=SHOWCASE";
 
             await runWithButtonLock("adm-show-save-btn", async () => {
-                if (isAdminPreviewMode) {
-                    appData.store.showcaseTitle = secTitle;
-                    if (title) {
-                        if (editIdx >= 0 && editIdx < appData.showcaseItems.length) {
-                            appData.showcaseItems[editIdx] = { ...appData.showcaseItems[editIdx], title, desc, img };
-                        } else {
-                            appData.showcaseItems.push({ id: "prev-show-" + Date.now(), title, desc, img });
-                        }
-                        resetShowcaseForm();
-                    }
-                    renderAll();
-                    showToast("บันทึกผลงานในโหมดพรีวิวสำเร็จ");
-                    return;
-                }
-
                 const { error: titleErr } = await supabaseClient
                     .from("store_settings")
                     .upsert({ id: STORE_ID, showcase_title: secTitle }, { onConflict: "id" });
@@ -5789,14 +5539,7 @@
         async function deleteShowcaseItem(i) {
             if (!await ensureAdminBeforeWrite()) return;
             const target = appData.showcaseItems[i];
-            if (!target) return;
-            if (isAdminPreviewMode) {
-                appData.showcaseItems.splice(i, 1);
-                renderAll();
-                showToast("ลบรายการสินค้าอื่นแล้ว");
-                return;
-            }
-            if (!target.id) return;
+            if (!target || !target.id) return;
 
             await runWithButtonLock(null, async () => {
                 const { error } = await supabaseClient.from("showcase_items").delete().eq("id", target.id);
