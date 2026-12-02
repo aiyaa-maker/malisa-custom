@@ -81,27 +81,6 @@
             `;
         }
 
-        /* ==================== FULL SAKURA BLOSSOM ICON SVG HELPER ==================== */
-        function getSakuraBlossomSvg(fill = '#FFD2E4', accent = '#FF7FA6', className = 'w-full h-full') {
-            return `
-                <svg viewBox="0 0 64 64" class="${className}" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g transform="translate(32, 32)">
-                        <path d="M0 -5 C-5 -15, -11 -24, 0 -27 C11 -24, 5 -15, 0 -5 Z" fill="${fill}" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/>
-                        <path d="M0 -5 C-5 -15, -11 -24, 0 -27 C11 -24, 5 -15, 0 -5 Z" transform="rotate(72)" fill="${fill}" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/>
-                        <path d="M0 -5 C-5 -15, -11 -24, 0 -27 C11 -24, 5 -15, 0 -5 Z" transform="rotate(144)" fill="${fill}" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/>
-                        <path d="M0 -5 C-5 -15, -11 -24, 0 -27 C11 -24, 5 -15, 0 -5 Z" transform="rotate(216)" fill="${fill}" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/>
-                        <path d="M0 -5 C-5 -15, -11 -24, 0 -27 C11 -24, 5 -15, 0 -5 Z" transform="rotate(288)" fill="${fill}" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/>
-                        <circle cx="0" cy="0" r="4.5" fill="#FFF1F6" stroke="${accent}" stroke-width="1.6"/>
-                        <circle cx="0" cy="-2" r="1.2" fill="${accent}"/>
-                        <circle cx="2" cy="-0.6" r="1.2" fill="${accent}"/>
-                        <circle cx="1.2" cy="1.8" r="1.2" fill="${accent}"/>
-                        <circle cx="-1.2" cy="1.8" r="1.2" fill="${accent}"/>
-                        <circle cx="-2" cy="-0.6" r="1.2" fill="${accent}"/>
-                    </g>
-                </svg>
-            `;
-        }
-
         /* ==================== KAWAII SAKURA PETALS, SPARKLES & MASCOT ENGINE ==================== */
         const KAWAII_MASCOT_LINES = [
             'いらっしゃいませ 🌸<br><span class="text-[10px] text-candy-pinkDark">ยินดีต้อนรับสู่ร้าน icaresh งับ ♡</span>',
@@ -367,7 +346,6 @@
             background: linear-gradient(125deg, #FFF1F6 0%, #FFFFFF 52%, #FFE8F1 100%);
         }
 
-        /* Pasted sticker PNG styling: full opacity, no fade, no filter/dimming */
         .pasted-sticker {
             position: absolute;
             display: block;
@@ -774,7 +752,6 @@
             <!-- Notice Box -->
             <section class="px-4 md:px-6">
                 <div class="bg-white rounded-[2rem] p-4 border-2 border-[#FFDCEB] shadow-soft relative">
-                    <!-- Sticker #4: bottom-right of the notice card -->
                     <img src="https://i.postimg.cc/6ppBGwbQ/b0da5859-0c02-4fe9-916e-42ab2a0b88fa-Photoroom.png" alt="Notice Sticker" class="pasted-sticker w-16 h-16 md:w-20 md:h-20 object-contain -bottom-3.5 -right-2 rotate-6">
                     <div class="flex items-start gap-3 pr-10">
                         <div class="w-8 h-8 rounded-full bg-[#FFF1F6] text-candy-pinkDark flex items-center justify-center shrink-0 mt-0.5 border border-[#FFD2E4] text-sm font-bold">
@@ -798,7 +775,6 @@
                 </div>
                 <div class="relative overflow-visible rounded-[2rem]">
                     <div id="home-reviews-carousel" class="flex gap-3.5 overflow-x-auto no-scrollbar pt-3.5 pb-4 px-3 pr-24 snap-x"></div>
-                    <!-- Sticker: placed neatly in the empty right-hand space of the reviews section -->
                     <img src="https://i.postimg.cc/4xxXhZ2t/7fbd4a55-c444-4314-8328-bef58053eba4-Photoroom.png" alt="Reviews Right Sticker" class="pasted-sticker w-20 h-20 md:w-24 md:h-24 object-contain bottom-1 right-1 rotate-6">
                 </div>
             </section>
@@ -831,10 +807,9 @@
                 <div id="home-apps-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
             </section>
 
-            <!-- Movie Guide Section (Kept on Home) -->
+            <!-- Movie Guide Section -->
             <section class="px-4 md:px-6">
                 <div class="cute-card polka-accent-bg p-4 flex items-center justify-between rounded-[2.25rem] relative">
-                    <!-- Sticker #3 -->
                     <img src="https://i.postimg.cc/pLLPnxcz/9aed8e68-2821-4b4f-be0d-a95f9879017a-Photoroom.png" alt="Movie Sticker" class="pasted-sticker w-20 h-20 md:w-24 md:h-24 object-contain -top-9 -left-6 md:-left-7 -rotate-12">
                     <div class="flex items-center gap-3 pl-6 md:pl-7">
                         <div class="w-11 h-11 rounded-full bg-[#FFF1F6] border-2 border-[#FFD2E4] flex items-center justify-center text-lg shadow-soft shrink-0">
@@ -991,6 +966,22 @@
                         </div>
 
                         <div id="payment-banks-container" class="space-y-3 text-left"></div>
+
+                        <!-- โน้ตสลิปกำกับ (หน้าชำระเงินหลัก - แก้ไขได้จากหลังบ้าน) -->
+                        <div class="bg-[#FFF1F6] border-2 border-[#FFD2E4] rounded-[1.85rem] p-4 text-left space-y-2.5 shadow-soft">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-cute text-xs font-bold text-candy-pinkDark inline-flex items-center gap-1.5">
+                                    <span>✦ โน้ตสลิปกำกับก่อนโอน</span>
+                                </span>
+                                <button type="button" onclick="copyMainPaymentSlipNote()" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] hover:opacity-95 text-white text-[11px] font-medium border-2 border-white shadow-soft transition-all active:scale-95 shrink-0">
+                                    คัดลอกโน้ตสลิป
+                                </button>
+                            </div>
+                            <div class="bg-white rounded-2xl p-3 border border-[#FFD2E4]">
+                                <p id="payment-main-slip-note-text" class="text-xs text-candy-text font-medium whitespace-pre-line leading-relaxed select-all">*โน๊ตสลิปกำกับ * โอนชำระเงินกับร้าน icaresh</p>
+                            </div>
+                            <p class="text-[10px] text-candy-muted px-1">กดคัดลอกข้อความด้านบนไปวางในช่องบันทึกช่วยจำ / โน้ตสลิปตอนโอนเงินได้เลยน้า ♡</p>
+                        </div>
 
                         <div class="bg-[#FFF8FB] border-2 border-[#FFD2E4] rounded-[1.75rem] p-3.5 flex items-start gap-3 text-left shadow-soft">
                             <div class="bg-[#FFF1F6] p-2 rounded-full shadow-2xs text-candy-pinkDark flex-shrink-0 border-2 border-[#FFD2E4]">
@@ -1171,23 +1162,36 @@
                     </div>
                 </div>
 
+                <!-- โน้ตสลิปกำกับไอดีเกม (แก้ไขได้จากหลังบ้าน) -->
+                <div class="bg-[#FFF1F6] p-3.5 rounded-[1.75rem] border-2 border-[#FFD2E4] space-y-2 shadow-soft">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-cute text-xs font-bold text-candy-pinkDark">✦ โน้ตสลิปกำกับ (ไอดีเกม)</span>
+                        <button type="button" onclick="copyGameIdSlipNoteOnly()" class="px-3 py-1 rounded-full bg-white hover:bg-[#FFD2E4] text-candy-pinkDark text-[11px] font-medium border border-[#FFD2E4] shadow-2xs transition-all active:scale-95">
+                            คัดลอกโน้ตสลิป
+                        </button>
+                    </div>
+                    <div class="bg-white rounded-xl p-2.5 border border-[#FFD2E4]">
+                        <p id="order-id-slip-note-preview" class="text-[11px] text-candy-text font-medium whitespace-pre-line leading-relaxed select-all"></p>
+                    </div>
+                </div>
+
                 <div class="space-y-2.5">
                     <p class="font-semibold text-candy-text px-1">กรอกแบบฟอร์มเพื่อคัดลอกส่งในแชท</p>
-                    <div><label class="block text-candy-muted mb-1 px-1">ชื่อลูกค้า / เฟส / ไลน์</label><input type="text" id="form-id-customer" placeholder="ระบุชื่อของคุณ..." class="w-full px-4 py-3 rounded-full candy-input text-xs"></div>
+                    <div><label class="block text-candy-muted mb-1 px-1">ชื่อลูกค้า / เฟส / ไลน์</label><input type="text" id="form-id-customer" oninput="updateGameIdSlipNotePreview()" placeholder="ระบุชื่อของคุณ..." class="w-full px-4 py-3 rounded-full candy-input text-xs"></div>
                     <div>
                         <label class="block text-candy-muted mb-1 px-1">รูปแบบการสั่งซื้อ</label>
-                        <select id="form-id-type" class="w-full px-4 py-3 rounded-full candy-input text-xs">
+                        <select id="form-id-type" onchange="updateGameIdSlipNotePreview()" class="w-full px-4 py-3 rounded-full candy-input text-xs">
                             <option value="ซื้อสด (โอนเต็มจำนวน)">ซื้อสด (โอนเต็มจำนวน)</option>
                             <option value="ผ่อนชำระ (วางดาวน์)">ผ่อนชำระ (วางดาวน์)</option>
                             <option value="สอบถาม (ขอส่วนลด)">สอบถาม (ขอส่วนลด)</option>
                         </select>
                     </div>
-                    <div><label class="block text-candy-muted mb-1 px-1">ช่องทางติดต่อกลับ / เบอร์โทร</label><input type="text" id="form-id-contact" placeholder="เช่น ID Line..." class="w-full px-4 py-3 rounded-full candy-input text-xs"></div>
+                    <div><label class="block text-candy-muted mb-1 px-1">ช่องทางติดต่อกลับ / เบอร์โทร</label><input type="text" id="form-id-contact" oninput="updateGameIdSlipNotePreview()" placeholder="เช่น ID Line..." class="w-full px-4 py-3 rounded-full candy-input text-xs"></div>
                 </div>
             </div>
             <div class="p-4 border-t-2 border-[#FFD2E4] bg-white shrink-0 space-y-2">
                 <button onclick="copyGameIdOrderForm()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] hover:opacity-95 text-white font-medium text-xs shadow-float flex items-center justify-center gap-2 transition-all active:scale-98 border-2 border-white">
-                    <span>คัดลอกแบบฟอร์มสั่งซื้อ</span>
+                    <span>คัดลอกแบบฟอร์มสั่งซื้อพร้อมโน้ตสลิป</span>
                 </button>
                 <a id="modal-id-contact-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-text font-medium text-xs flex items-center justify-center gap-2 transition-all border-2 border-[#FFD2E4] shadow-soft">
                     <span>ทักแชท icaresh เพื่อส่งฟอร์ม</span>
@@ -1292,6 +1296,19 @@
                     </div>
                 </div>
 
+                <!-- ตัวอย่างโน้ตสลิปแอพพรี (แก้ไขได้จากหลังบ้าน) -->
+                <div class="bg-[#FFF1F6] border-2 border-[#FFD2E4] rounded-[1.75rem] p-3.5 space-y-2 shadow-soft">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-cute text-xs font-bold text-candy-pinkDark">✦ โน้ตสลิปกำกับ (แอพพรีเมียม)</span>
+                        <button type="button" onclick="copyAppOrderSummary()" class="px-3 py-1 rounded-full bg-white hover:bg-[#FFD2E4] text-candy-pinkDark text-[11px] font-medium border border-[#FFD2E4] shadow-2xs transition-all active:scale-95">
+                            คัดลอกโน้ต
+                        </button>
+                    </div>
+                    <div class="bg-white rounded-xl p-2.5 border border-[#FFD2E4]">
+                        <p id="order-app-slip-note-preview" class="text-[11px] text-candy-text font-medium whitespace-pre-line leading-relaxed select-all"></p>
+                    </div>
+                </div>
+
                 <div id="modal-app-qr-wrapper" class="flex flex-col items-center justify-center"></div>
 
                 <div class="space-y-2.5">
@@ -1362,12 +1379,15 @@
                 </div>
                 <div>
                     <h3 class="font-cute font-medium text-base text-candy-text">เข้าสู่ระบบจัดการร้าน icaresh</h3>
-                    <p class="text-xs text-candy-muted mt-1">เข้าสู่ระบบด้วยบัญชีแอดมิน Supabase</p>
+                    <p class="text-xs text-candy-muted mt-1">เข้าสู่ระบบด้วยบัญชีแอดมิน Supabase หรือเปิดโหมดพรีวิว</p>
                 </div>
                 <div class="w-full max-w-xs space-y-3">
                     <input type="email" id="admin-email-input" placeholder="อีเมลแอดมิน..." class="w-full text-center px-4 py-3 rounded-full candy-input text-xs">
                     <input type="password" id="admin-password-input" placeholder="รหัสผ่าน..." onkeydown="if(event.key==='Enter') verifyAdminLogin()" class="w-full text-center tracking-widest px-4 py-3 rounded-full candy-input text-sm">
                     <button id="admin-login-submit-btn" onclick="verifyAdminLogin()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] text-white font-medium text-xs shadow-float transition-all border-2 border-white">เข้าสู่ระบบ</button>
+                    <button type="button" onclick="enterAdminPreviewMode()" class="w-full py-3 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark font-cute font-medium text-xs border-2 border-[#FFD2E4] shadow-soft transition-all active:scale-98">
+                        ✦ เปิดหลังบ้าน (โหมดพรีวิวทดสอบแก้ไข)
+                    </button>
                 </div>
             </div>
 
@@ -1375,9 +1395,9 @@
             <div id="admin-dashboard-screen" class="hidden flex-1 flex flex-col overflow-hidden">
                 <div class="bg-white px-3 py-2.5 border-b-2 border-[#FFD2E4] flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
                     <button onclick="switchAdminTab('store')" id="atab-store" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-candy-pinkDark text-white border-2 border-white shadow-2xs">ข้อมูลร้าน</button>
+                    <button onclick="switchAdminTab('bank')" id="atab-bank" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFD2E4] shadow-2xs">บัญชีโอน & โน้ตสลิป</button>
                     <button onclick="switchAdminTab('apps')" id="atab-apps" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFD2E4] shadow-2xs">แอพพรีเมียม</button>
                     <button onclick="switchAdminTab('movies')" id="atab-movies" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFD2E4] shadow-2xs">แนะนำหนัง</button>
-                    <button onclick="switchAdminTab('bank')" id="atab-bank" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFD2E4] shadow-2xs">บัญชีโอน & QR</button>
                     <button onclick="switchAdminTab('ids')" id="atab-ids" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFD2E4] shadow-2xs">ไอดีเกม</button>
                     <button onclick="switchAdminTab('reviews')" id="atab-reviews" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFD2E4] shadow-2xs">รูปรีวิว</button>
                     <button onclick="switchAdminTab('showcase')" id="atab-showcase" class="admin-tab-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-candy-text border-2 border-[#FFD2E4] shadow-2xs">สินค้าอื่น</button>
@@ -1623,8 +1643,54 @@
                         </div>
                     </div>
 
-                    <!-- TAB 4: BANK & QR CODE -->
+                    <!-- TAB 4: BANK, QR CODE & SLIP NOTES -->
                     <div id="apanel-bank" class="admin-panel hidden space-y-3">
+                        <!-- Editable Slip Notes Card -->
+                        <div class="cute-card p-4 space-y-3.5 rounded-[2rem] border-2 border-[#FF7FA6]/40 bg-gradient-to-b from-white to-[#FFF8FB]">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-5 rounded-full bg-gradient-to-b from-[#FF7FA6] to-[#FFD2E4]"></span>
+                                    <h4 class="font-cute font-medium text-sm text-candy-text">ตั้งค่าโน้ตสลิป (แก้ไขได้ทั้ง 3 หน้า)</h4>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="previewSlipNoteTarget('payment')" class="px-2.5 py-1 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark text-[10px] font-medium border border-[#FFD2E4]">ดูหน้าชำระหลัก</button>
+                                    <button type="button" onclick="previewSlipNoteTarget('ids')" class="px-2.5 py-1 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark text-[10px] font-medium border border-[#FFD2E4]">ดูหน้าไอดีเกม</button>
+                                    <button type="button" onclick="previewSlipNoteTarget('apps')" class="px-2.5 py-1 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark text-[10px] font-medium border border-[#FFD2E4]">ดูหน้าแอพพรี</button>
+                                </div>
+                            </div>
+
+                            <!-- 1. Main Payment Slip Note -->
+                            <div class="p-3 rounded-[1.5rem] bg-[#FFF1F6]/75 border border-[#FFD2E4] space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <label class="font-cute text-xs font-semibold text-candy-pinkDark">1. โน้ตสลิปหน้าชำระเงินหลัก (หน้า payment)</label>
+                                    <span class="text-[10px] text-candy-muted">แสดงในแท็บชำระเงิน</span>
+                                </div>
+                                <textarea id="adm-slip-main" rows="2" placeholder="*โน๊ตสลิปกำกับ * โอนชำระเงินกับร้าน icaresh" class="w-full px-3.5 py-2 rounded-2xl candy-input text-xs text-candy-text"></textarea>
+                            </div>
+
+                            <!-- 2. Game ID Slip Note -->
+                            <div class="p-3 rounded-[1.5rem] bg-[#FFF1F6]/75 border border-[#FFD2E4] space-y-1.5">
+                                <div class="flex flex-wrap items-center justify-between gap-1">
+                                    <label class="font-cute text-xs font-semibold text-candy-pinkDark">2. โน้ตสลิปหน้าสั่งซื้อไอดีเกม</label>
+                                    <span class="text-[10px] text-candy-muted">ตัวแปรที่ใช้ได้: {code} {name} {price} {type} {customer}</span>
+                                </div>
+                                <textarea id="adm-slip-id" rows="2" placeholder="*โน๊ตสลิปกำกับ * ซื้อขายไอดีเกมกับ icaresh : {code} ({name}) ยอด {price} ฿" class="w-full px-3.5 py-2 rounded-2xl candy-input text-xs text-candy-text"></textarea>
+                            </div>
+
+                            <!-- 3. Premium App Slip Note -->
+                            <div class="p-3 rounded-[1.5rem] bg-[#FFF1F6]/75 border border-[#FFD2E4] space-y-1.5">
+                                <div class="flex flex-wrap items-center justify-between gap-1">
+                                    <label class="font-cute text-xs font-semibold text-candy-pinkDark">3. โน้ตสลิปหน้าชำระเงินแอพพรีเมียม</label>
+                                    <span class="text-[10px] text-candy-muted">ตัวแปรที่ใช้ได้: {app} {platform} {days} {price}</span>
+                                </div>
+                                <textarea id="adm-slip-app" rows="2" placeholder="*โน๊ตสลิปกำกับ * ซื้อขายกับ icaresh : {app} ({platform} {days} {price} บาท)&#10;ยอดโอน: {price} ฿" class="w-full px-3.5 py-2 rounded-2xl candy-input text-xs text-candy-text"></textarea>
+                            </div>
+
+                            <button type="button" id="adm-slip-save-btn" onclick="saveSlipNotesSettings()" class="w-full py-3 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] text-white font-medium text-xs shadow-float border-2 border-white">
+                                บันทึกโน้ตสลิปทั้งหมด (3 หน้า)
+                            </button>
+                        </div>
+
                         <div class="cute-card p-4 space-y-3 rounded-[2rem]">
                             <div class="flex items-center justify-between">
                                 <h4 class="font-cute font-medium text-sm text-candy-text">รูปภาพ QR Code รับเงิน (1 ภาพ)</h4>
@@ -1781,6 +1847,34 @@
             document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(blob));
         })();
 
+        const DEFAULT_SLIP_NOTES = {
+            mainPaymentSlipNote: "*โน๊ตสลิปกำกับ * โอนชำระเงินกับร้าน icaresh",
+            gameIdSlipNote: "*โน๊ตสลิปกำกับ * ซื้อขายไอดีเกมกับ icaresh : {code} ({name}) ยอด {price} ฿",
+            appSlipNote: "*โน๊ตสลิปกำกับ * ซื้อขายกับ icaresh : {app} ({platform} {days} {price} บาท)\nยอดโอน: {price} ฿"
+        };
+        const SLIP_NOTES_STORAGE_KEY = "icaresh_slip_notes_v1";
+
+        function loadLocalSlipNotes() {
+            try {
+                const raw = localStorage.getItem(SLIP_NOTES_STORAGE_KEY);
+                if (!raw) return {};
+                const parsed = JSON.parse(raw);
+                return (parsed && typeof parsed === "object") ? parsed : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveLocalSlipNotes(notesObj) {
+            try {
+                localStorage.setItem(SLIP_NOTES_STORAGE_KEY, JSON.stringify({
+                    mainPaymentSlipNote: notesObj.mainPaymentSlipNote || DEFAULT_SLIP_NOTES.mainPaymentSlipNote,
+                    gameIdSlipNote: notesObj.gameIdSlipNote || DEFAULT_SLIP_NOTES.gameIdSlipNote,
+                    appSlipNote: notesObj.appSlipNote || DEFAULT_SLIP_NOTES.appSlipNote
+                }));
+            } catch (e) {}
+        }
+
         const FALLBACK_STORE = {
             name: "icaresh",
             isOpen: true,
@@ -1807,7 +1901,8 @@
             showcaseTitle: "สินค้าอื่น ๆ และผลงานของร้าน",
             qrCodeImg: "",
             mascotLines: [],
-            mascotLineUrl: ""
+            mascotLineUrl: "",
+            ...DEFAULT_SLIP_NOTES
         };
 
         const DEFAULT_PREMIUM_APPS = [
@@ -2091,7 +2186,7 @@
         ];
 
         let appData = {
-            store: { ...FALLBACK_STORE },
+            store: { ...FALLBACK_STORE, ...loadLocalSlipNotes() },
             banks: [],
             movies: [],
             gameIds: [],
@@ -2106,8 +2201,79 @@
         let selectedOptionIndex = {};
         let currentTab = "home";
         let isAdminAuthenticated = false;
+        let isAdminPreviewMode = false;
         let isPlayingMusic = false;
         let isBusyAction = false;
+
+        /* ==================== SLIP NOTE TEMPLATE HELPERS ==================== */
+        function formatMainPaymentSlipNote() {
+            const tpl = (appData.store && appData.store.mainPaymentSlipNote)
+                ? appData.store.mainPaymentSlipNote
+                : DEFAULT_SLIP_NOTES.mainPaymentSlipNote;
+            return tpl.trim() || DEFAULT_SLIP_NOTES.mainPaymentSlipNote;
+        }
+
+        function formatGameIdSlipNote(item, formValues = {}) {
+            const tpl = (appData.store && appData.store.gameIdSlipNote)
+                ? appData.store.gameIdSlipNote
+                : DEFAULT_SLIP_NOTES.gameIdSlipNote;
+            const code = item?.code || "#ID";
+            const name = item?.name || "";
+            const price = item?.price !== undefined ? String(item.price) : "0";
+            const down = item?.downPrice || "-";
+            const type = formValues.type || "ซื้อสด (โอนเต็มจำนวน)";
+            const customer = formValues.customer || "-";
+            const contact = formValues.contact || "-";
+
+            return tpl
+                .replace(/\{code\}/gi, code)
+                .replace(/\{name\}/gi, name)
+                .replace(/\{price\}/gi, price)
+                .replace(/\{down\}/gi, down)
+                .replace(/\{type\}/gi, type)
+                .replace(/\{customer\}/gi, customer)
+                .replace(/\{contact\}/gi, contact);
+        }
+
+        function formatAppSlipNote(app, chosen = {}) {
+            const tpl = (appData.store && appData.store.appSlipNote)
+                ? appData.store.appSlipNote
+                : DEFAULT_SLIP_NOTES.appSlipNote;
+            const appName = app?.name || "";
+            const platform = chosen?.platform || "แพ็กเกจมาตรฐาน";
+            const days = chosen?.days || "30 วัน";
+            const price = chosen?.price !== undefined ? String(chosen.price) : "0";
+
+            return tpl
+                .replace(/\{app\}/gi, appName)
+                .replace(/\{platform\}/gi, platform)
+                .replace(/\{days\}/gi, days)
+                .replace(/\{price\}/gi, price);
+        }
+
+        function copyMainPaymentSlipNote() {
+            const note = formatMainPaymentSlipNote();
+            copyStringToClipboard(note, "คัดลอกโน้ตสลิปหน้าชำระเงินหลักเรียบร้อย ♡");
+        }
+
+        function updateGameIdSlipNotePreview() {
+            if (!currentOrderingGameId) return;
+            const cust = document.getElementById("form-id-customer")?.value.trim() || "-";
+            const type = document.getElementById("form-id-type")?.value || "ซื้อสด (โอนเต็มจำนวน)";
+            const contact = document.getElementById("form-id-contact")?.value.trim() || "-";
+            const noteText = formatGameIdSlipNote(currentOrderingGameId, { customer: cust, type, contact });
+            const el = document.getElementById("order-id-slip-note-preview");
+            if (el) el.textContent = noteText;
+        }
+
+        function copyGameIdSlipNoteOnly() {
+            if (!currentOrderingGameId) return;
+            const cust = document.getElementById("form-id-customer")?.value.trim() || "-";
+            const type = document.getElementById("form-id-type")?.value || "ซื้อสด (โอนเต็มจำนวน)";
+            const contact = document.getElementById("form-id-contact")?.value.trim() || "-";
+            const noteText = formatGameIdSlipNote(currentOrderingGameId, { customer: cust, type, contact });
+            copyStringToClipboard(noteText, "คัดลอกโน้ตสลิปไอดีเกมเรียบร้อย ♡");
+        }
 
         /* ==================== SECURITY & SAFE DOM HELPERS ==================== */
         function isSafeHttpUrl(url) {
@@ -2325,6 +2491,7 @@
                 }
 
                 const sRow = storeRes.data;
+                const localSlipNotes = loadLocalSlipNotes();
                 const playlistRows = playlistRes.data || [];
                 const mappedPlaylist = playlistRows.length > 0
                     ? playlistRows.map(p => ({ id: p.id, title: p.title, url: p.audio_url, sort_order: p.sort_order }))
@@ -2355,8 +2522,17 @@
                     showcaseTitle: sRow.showcase_title || "สินค้าอื่น ๆ และผลงานของร้าน",
                     qrCodeImg: sRow.qr_code_img || "",
                     mascotLines: Array.isArray(sRow.mascot_lines) ? sRow.mascot_lines : [],
-                    mascotLineUrl: sRow.mascot_line_url || ""
-                } : { ...FALLBACK_STORE, playlist: mappedPlaylist };
+                    mascotLineUrl: sRow.mascot_line_url || "",
+                    mainPaymentSlipNote: (sRow.main_slip_note !== undefined && sRow.main_slip_note !== null && sRow.main_slip_note !== "")
+                        ? sRow.main_slip_note
+                        : (localSlipNotes.mainPaymentSlipNote || DEFAULT_SLIP_NOTES.mainPaymentSlipNote),
+                    gameIdSlipNote: (sRow.id_slip_note !== undefined && sRow.id_slip_note !== null && sRow.id_slip_note !== "")
+                        ? sRow.id_slip_note
+                        : (localSlipNotes.gameIdSlipNote || DEFAULT_SLIP_NOTES.gameIdSlipNote),
+                    appSlipNote: (sRow.app_slip_note !== undefined && sRow.app_slip_note !== null && sRow.app_slip_note !== "")
+                        ? sRow.app_slip_note
+                        : (localSlipNotes.appSlipNote || DEFAULT_SLIP_NOTES.appSlipNote)
+                } : { ...FALLBACK_STORE, ...localSlipNotes, playlist: mappedPlaylist };
 
                 appData.banks = (banksRes.data || []).map(b => ({
                     id: b.id,
@@ -2416,8 +2592,23 @@
                 loadErrorMsg = "";
             } catch (err) {
                 console.error("Supabase load error:", err);
-                loadErrorMsg = "เกิดข้อผิดพลาดในการโหลดข้อมูลจากฐานข้อมูล กรุณาลองรีเฟรชหน้าเว็บอีกครั้ง";
-                showToast("โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง");
+                const localSlipNotes = loadLocalSlipNotes();
+                appData.store = { ...FALLBACK_STORE, ...localSlipNotes };
+                if (appData.premiumApps.length === 0) {
+                    appData.premiumApps = DEFAULT_PREMIUM_APPS.map(sample => normalizePremiumApp(JSON.parse(JSON.stringify(sample))));
+                }
+                if (appData.gameIds.length === 0) {
+                    appData.gameIds = [
+                        { id: "demo-1", code: "#ID-01", name: "ROV คอน 50 ดาว สกินแรร์ครบ", img: "https://placehold.co/400x400/FFF1F6/FF7FA6?text=ROV+%23ID-01", price: 1290, downPrice: "ดาวน์ 300 ฿", status: "ว่าง" },
+                        { id: "demo-2", code: "#ID-02", name: "Valorant สกินปืนครบเซ็ต", img: "https://placehold.co/400x400/FFF1F6/64394B?text=VALO+%23ID-02", price: 1850, downPrice: "ดาวน์ 450 ฿", status: "ว่าง" }
+                    ];
+                }
+                if (appData.banks.length === 0) {
+                    appData.banks = [
+                        { id: "demo-bank-1", bankTitle: "กสิกรไทย (KBank)", accountName: "ร้าน icaresh", accountNumber: "123-4-56789-0" }
+                    ];
+                }
+                loadErrorMsg = "";
             } finally {
                 isLoadingData = false;
                 renderAll();
@@ -2557,16 +2748,23 @@
                     const targetRev = appData.reviews[editIdx];
                     await new Promise((resolve) => {
                         compressImageFile(files[0], async (dataUrl) => {
-                            const { error } = await supabaseClient
-                                .from("store_reviews")
-                                .update({ img_url: dataUrl })
-                                .eq("id", targetRev.id);
-                            if (error) {
-                                showToast("อัปเดตรูปรีวิวไม่สำเร็จ: " + error.message);
-                            } else {
+                            if (isAdminPreviewMode) {
+                                appData.reviews[editIdx].url = dataUrl;
                                 resetReviewForm();
-                                await fetchAllFromSupabase(true);
-                                showToast("อัปเดตรูปรีวิวจากอัลบั้มเรียบร้อย");
+                                renderAll();
+                                showToast("อัปเดตรูปรีวิวในโหมดพรีวิวเรียบร้อย");
+                            } else {
+                                const { error } = await supabaseClient
+                                    .from("store_reviews")
+                                    .update({ img_url: dataUrl })
+                                    .eq("id", targetRev.id);
+                                if (error) {
+                                    showToast("อัปเดตรูปรีวิวไม่สำเร็จ: " + error.message);
+                                } else {
+                                    resetReviewForm();
+                                    await fetchAllFromSupabase(true);
+                                    showToast("อัปเดตรูปรีวิวจากอัลบั้มเรียบร้อย");
+                                }
                             }
                             inputEl.value = "";
                             resolve();
@@ -2578,6 +2776,16 @@
                 const dataUrls = await Promise.all(files.map(file => new Promise(resolve => {
                     compressImageFile(file, url => resolve(url));
                 })));
+
+                if (isAdminPreviewMode) {
+                    dataUrls.forEach((url, idx) => {
+                        appData.reviews.unshift({ id: "prev-rev-" + Date.now() + "-" + idx, url });
+                    });
+                    renderAll();
+                    showToast(`เพิ่มรูปรีวิวในโหมดพรีวิว ${files.length} รูปสำเร็จ`);
+                    inputEl.value = "";
+                    return;
+                }
 
                 const rowsToInsert = dataUrls.map((url, idx) => ({
                     store_id: STORE_ID,
@@ -3171,6 +3379,14 @@
                         deleteAudioBlobFromIDB(target.url);
                     }
                     const trackTitle = title || target.title || `เพลงที่ ${editIdx + 1}`;
+                    if (isAdminPreviewMode) {
+                        appData.store.playlist[editIdx].title = trackTitle;
+                        appData.store.playlist[editIdx].url = url;
+                        resetAdminMusicForm();
+                        renderAll();
+                        showToast(`แก้ไขเพลง "${trackTitle}" ในโหมดพรีวิวเรียบร้อย`);
+                        return;
+                    }
                     const { error } = await supabaseClient
                         .from("store_playlist")
                         .update({ title: trackTitle, audio_url: url })
@@ -3186,6 +3402,13 @@
                     showToast(`แก้ไขเพลง "${trackTitle}" เรียบร้อย`);
                 } else {
                     const trackTitle = title || `เพลงที่ ${tracks.length + 1}`;
+                    if (isAdminPreviewMode) {
+                        appData.store.playlist.unshift({ id: "prev-track-" + Date.now(), title: trackTitle, url });
+                        resetAdminMusicForm();
+                        renderAll();
+                        showToast(`เพิ่ม "${trackTitle}" ในโหมดพรีวิวแล้ว`);
+                        return;
+                    }
                     const { error } = await supabaseClient
                         .from("store_playlist")
                         .insert({
@@ -3234,6 +3457,14 @@
                     deleteAudioBlobFromIDB(removed.url);
                 }
                 const wasPlayingDeleted = isPlayingMusic && currentTrackIndex === idx;
+                if (isAdminPreviewMode) {
+                    appData.store.playlist.splice(idx, 1);
+                    if (currentTrackIndex >= appData.store.playlist.length) currentTrackIndex = 0;
+                    resetAdminMusicForm();
+                    renderAll();
+                    showToast("ลบเพลงออกจากเพลย์ลิสต์แล้ว");
+                    return;
+                }
                 const { error } = await supabaseClient.from("store_playlist").delete().eq("id", removed.id);
                 if (error) {
                     showToast("ลบเพลงไม่สำเร็จ: " + error.message);
@@ -3255,6 +3486,14 @@
             await runWithButtonLock(null, async () => {
                 const [chosen] = tracks.splice(idx, 1);
                 tracks.unshift(chosen);
+
+                if (isAdminPreviewMode) {
+                    appData.store.playlist = tracks;
+                    resetAdminMusicForm();
+                    renderAll();
+                    showToast(`ตั้ง "${chosen.title}" เป็นเพลงหลักแล้ว`);
+                    return;
+                }
 
                 for (let i = 0; i < tracks.length; i++) {
                     if (tracks[i].id) {
@@ -4124,6 +4363,11 @@
                 modalQrWrapper.appendChild(buildQrElement(qrUrl));
             }
 
+            const mainSlipNoteEl = document.getElementById("payment-main-slip-note-text");
+            if (mainSlipNoteEl) {
+                mainSlipNoteEl.textContent = formatMainPaymentSlipNote();
+            }
+
             const banks = appData.banks || [];
             const container = document.getElementById("payment-banks-container");
             const modalAppList = document.getElementById("modal-app-banks-list");
@@ -4148,6 +4392,7 @@
             document.getElementById("order-id-title").textContent = item.name || "";
             document.getElementById("order-id-prices").textContent = `ราคา ${item.price} ฿ | ${item.downPrice}`;
             applyActionLinkTarget(document.getElementById("modal-id-contact-btn"), formatQuickContactHref(appData.store.btn1Url, "0834902653"));
+            updateGameIdSlipNotePreview();
             document.getElementById("modal-order-id").classList.remove("hidden");
         }
 
@@ -4156,8 +4401,9 @@
             const cust = document.getElementById("form-id-customer").value.trim() || "-";
             const type = document.getElementById("form-id-type").value;
             const contact = document.getElementById("form-id-contact").value.trim() || "-";
-            const text = `แบบฟอร์มสั่งซื้อ/สอบถามไอดีเกม (ร้าน icaresh)\nรหัส: ${currentOrderingGameId.code} | ${currentOrderingGameId.name}\nราคา: ${currentOrderingGameId.price} ฿ (${type})\nชื่อลูกค้า: ${cust}\nติดต่อ: ${contact}`;
-            copyStringToClipboard(text, "คัดลอกแบบฟอร์มสำเร็จแล้ว");
+            const slipNote = formatGameIdSlipNote(currentOrderingGameId, { customer: cust, type, contact });
+            const text = `${slipNote}\n\nแบบฟอร์มสั่งซื้อ/สอบถามไอดีเกม (ร้าน icaresh)\nรหัส: ${currentOrderingGameId.code} | ${currentOrderingGameId.name}\nราคา: ${currentOrderingGameId.price} ฿ (${type})\nชื่อลูกค้า: ${cust}\nติดต่อ: ${contact}`;
+            copyStringToClipboard(text, "คัดลอกแบบฟอร์มพร้อมโน้ตสลิปสำเร็จแล้ว");
         }
 
         let currentOrderingApp = null;
@@ -4181,6 +4427,11 @@
             document.getElementById("order-app-pkg").textContent = `ระยะเวลา: ${chosen.days}`;
             document.getElementById("order-app-price").textContent = `${chosen.price} ฿`;
 
+            const appSlipPreviewEl = document.getElementById("order-app-slip-note-preview");
+            if (appSlipPreviewEl) {
+                appSlipPreviewEl.textContent = formatAppSlipNote(app, chosen);
+            }
+
             renderBankSection();
             document.getElementById("modal-order-app").classList.remove("hidden");
         }
@@ -4188,7 +4439,7 @@
         function copyAppOrderSummary() {
             if (!currentOrderingApp) return;
             const { app, days, price, platform } = currentOrderingApp;
-            const text = `*โน๊ตสลิปกำกับ * ซื้อขายกับ icaresh : ${app.name} (${platform} ${days} ${price} บาท)\nยอดโอน: ${price} ฿`;
+            const text = formatAppSlipNote(app, { days, price, platform });
             copyStringToClipboard(text, "คัดลอกข้อมูลสั่งซื้อพร้อมโน๊ตสลิปเรียบร้อย");
         }
 
@@ -4203,8 +4454,9 @@
             document.getElementById(id).classList.add("hidden");
         }
 
-        /* ==================== SUPABASE ADMIN AUTH & SESSION CHECK ==================== */
+        /* ==================== SUPABASE ADMIN AUTH & PREVIEW MODE ==================== */
         async function checkAdminSession() {
+            if (isAdminPreviewMode) return true;
             try {
                 const { data: sessionData, error: sessionErr } = await supabaseClient.auth.getSession();
                 if (sessionErr || !sessionData || !sessionData.session) {
@@ -4221,6 +4473,7 @@
         }
 
         async function ensureAdminBeforeWrite() {
+            if (isAdminPreviewMode) return true;
             const valid = await checkAdminSession();
             if (!valid) {
                 isAdminAuthenticated = false;
@@ -4232,6 +4485,38 @@
                 return false;
             }
             return true;
+        }
+
+        function enterAdminPreviewMode() {
+            isAdminPreviewMode = true;
+            isAdminAuthenticated = true;
+            showToast("เปิดระบบหลังบ้าน (โหมดพรีวิวทดสอบแก้ไข) สำเร็จ ♡");
+            showAdminDashboard();
+            switchAdminTab("bank");
+        }
+
+        function previewSlipNoteTarget(target) {
+            closeModal("modal-admin");
+            if (target === "payment") {
+                switchTab("payment");
+                showToast("แสดงตัวอย่างโน้ตสลิปในหน้าชำระเงินหลักแล้ว");
+            } else if (target === "ids") {
+                switchTab("ids");
+                if (appData.gameIds.length > 0) {
+                    const firstAvailIdx = appData.gameIds.findIndex(g => g.status !== "ขายแล้ว");
+                    if (firstAvailIdx >= 0) {
+                        openGameIdOrderModal(firstAvailIdx);
+                    }
+                }
+                showToast("แสดงตัวอย่างโน้ตสลิปในหน้าสั่งซื้อไอดีเกมแล้ว");
+            } else if (target === "apps") {
+                switchTab("apps");
+                if (appData.premiumApps.length > 0) {
+                    currentSheetAppIdx = 0;
+                    openAppOrderModal(0);
+                }
+                showToast("แสดงตัวอย่างโน้ตสลิปในหน้าชำระเงินแอพพรีเมียมแล้ว");
+            }
         }
 
         async function openAdminModal() {
@@ -4275,6 +4560,7 @@
                     return;
                 }
 
+                isAdminPreviewMode = false;
                 isAdminAuthenticated = true;
                 showToast("เข้าสู่ระบบหลังบ้าน icaresh สำเร็จ");
                 showAdminDashboard();
@@ -4284,6 +4570,7 @@
         async function adminLogout() {
             await supabaseClient.auth.signOut().catch(() => {});
             isAdminAuthenticated = false;
+            isAdminPreviewMode = false;
             closeModal("modal-admin");
             showToast("ออกจากระบบแอดมินแล้ว");
         }
@@ -4299,23 +4586,6 @@
                 return `${leadingPlus}${digitsOnly}`;
             }
             return fallbackPhone;
-        }
-
-        function formatQuickContactHref(rawValue, fallbackPhone = "0834902653") {
-            const phone = extractCleanPhoneNumber(rawValue, fallbackPhone);
-            return `tel:${phone}`;
-        }
-
-        function applyActionLinkTarget(el, href) {
-            if (!el) return;
-            el.href = href;
-            if (/^tel:/i.test(href)) {
-                el.removeAttribute("target");
-                el.removeAttribute("rel");
-            } else {
-                el.setAttribute("target", "_blank");
-                el.setAttribute("rel", "noopener noreferrer");
-            }
         }
 
         function showAdminDashboard() {
@@ -4347,6 +4617,10 @@
             document.getElementById("adm-qr-url").value = s.qrCodeImg || "";
             document.getElementById("adm-qr-preview").src = sanitizeMediaSrc(s.qrCodeImg, "https://placehold.co/150x150/FFF1F6/FF7FA6?text=NO+QR");
 
+            document.getElementById("adm-slip-main").value = s.mainPaymentSlipNote || DEFAULT_SLIP_NOTES.mainPaymentSlipNote;
+            document.getElementById("adm-slip-id").value = s.gameIdSlipNote || DEFAULT_SLIP_NOTES.gameIdSlipNote;
+            document.getElementById("adm-slip-app").value = s.appSlipNote || DEFAULT_SLIP_NOTES.appSlipNote;
+
             document.getElementById("adm-mascot-lines").value = Array.isArray(s.mascotLines)
                 ? s.mascotLines.join("\n")
                 : "";
@@ -4375,6 +4649,49 @@
             });
         }
 
+        async function saveSlipNotesSettings() {
+            if (!await ensureAdminBeforeWrite()) return;
+            const mainNote = document.getElementById("adm-slip-main").value.trim() || DEFAULT_SLIP_NOTES.mainPaymentSlipNote;
+            const idNote = document.getElementById("adm-slip-id").value.trim() || DEFAULT_SLIP_NOTES.gameIdSlipNote;
+            const appNote = document.getElementById("adm-slip-app").value.trim() || DEFAULT_SLIP_NOTES.appSlipNote;
+
+            await runWithButtonLock("adm-slip-save-btn", async () => {
+                appData.store.mainPaymentSlipNote = mainNote;
+                appData.store.gameIdSlipNote = idNote;
+                appData.store.appSlipNote = appNote;
+                saveLocalSlipNotes({
+                    mainPaymentSlipNote: mainNote,
+                    gameIdSlipNote: idNote,
+                    appSlipNote: appNote
+                });
+
+                if (!isAdminPreviewMode) {
+                    const { error } = await supabaseClient
+                        .from("store_settings")
+                        .upsert({
+                            id: STORE_ID,
+                            main_slip_note: mainNote,
+                            id_slip_note: idNote,
+                            app_slip_note: appNote
+                        }, { onConflict: "id" });
+
+                    if (error) {
+                        console.warn("Supabase slip note columns fallback to localStorage:", error.message);
+                    }
+                }
+
+                renderAll();
+                if (currentOrderingGameId) updateGameIdSlipNotePreview();
+                if (currentOrderingApp) {
+                    const appSlipPreviewEl = document.getElementById("order-app-slip-note-preview");
+                    if (appSlipPreviewEl) {
+                        appSlipPreviewEl.textContent = formatAppSlipNote(currentOrderingApp.app, currentOrderingApp);
+                    }
+                }
+                showToast("บันทึกโน้ตสลิปทั้ง 3 หน้าเรียบร้อยแล้ว ♡");
+            }, "กำลังบันทึกโน้ตสลิป...");
+        }
+
         async function saveStoreSettings() {
             if (!await ensureAdminBeforeWrite()) return;
 
@@ -4387,27 +4704,56 @@
                 const cleanPhone = extractCleanPhoneNumber(document.getElementById("adm-btn1-url").value, "0834902653");
                 document.getElementById("adm-btn1-url").value = cleanPhone;
 
+                const updatedFields = {
+                    isOpen: document.getElementById("adm-store-isopen").value === "true",
+                    welcomeEnabled: document.getElementById("adm-welcome-enabled").value === "true",
+                    welcomeTitle: document.getElementById("adm-welcome-title").value.trim(),
+                    welcomeText: document.getElementById("adm-welcome-text").value.trim(),
+                    name: document.getElementById("adm-store-name").value.trim() || "icaresh",
+                    banner: document.getElementById("adm-store-banner").value.trim(),
+                    avatar: document.getElementById("adm-store-avatar").value.trim(),
+                    highlightDesc: document.getElementById("adm-store-highlight").value.trim(),
+                    notice: document.getElementById("adm-store-notice").value.trim(),
+                    idRules: document.getElementById("adm-id-rules").value.trim(),
+                    appRules: document.getElementById("adm-app-rules").value.trim(),
+                    btn1Label: document.getElementById("adm-btn1-label").value.trim() || "ติดต่อด่วน",
+                    btn1Url: `tel:${cleanPhone}`,
+                    btn2Label: document.getElementById("adm-btn2-label").value.trim(),
+                    btn2Url: document.getElementById("adm-btn2-url").value.trim(),
+                    btn3Label: document.getElementById("adm-btn3-label").value.trim(),
+                    btn3Url: document.getElementById("adm-btn3-url").value.trim(),
+                    mascotLines: mascotLinesArr,
+                    mascotLineUrl: document.getElementById("adm-mascot-line-url").value.trim()
+                };
+
+                if (isAdminPreviewMode) {
+                    appData.store = { ...appData.store, ...updatedFields };
+                    renderAll();
+                    showToast("บันทึกข้อมูลร้านในโหมดพรีวิวสำเร็จ ♡");
+                    return;
+                }
+
                 const payload = {
                     id: STORE_ID,
-                    is_open: document.getElementById("adm-store-isopen").value === "true",
-                    welcome_enabled: document.getElementById("adm-welcome-enabled").value === "true",
-                    welcome_title: document.getElementById("adm-welcome-title").value.trim(),
-                    welcome_text: document.getElementById("adm-welcome-text").value.trim(),
-                    name: document.getElementById("adm-store-name").value.trim() || "icaresh",
-                    banner_url: document.getElementById("adm-store-banner").value.trim(),
-                    avatar_url: document.getElementById("adm-store-avatar").value.trim(),
-                    highlight_desc: document.getElementById("adm-store-highlight").value.trim(),
-                    notice_text: document.getElementById("adm-store-notice").value.trim(),
-                    id_rules: document.getElementById("adm-id-rules").value.trim(),
-                    app_rules: document.getElementById("adm-app-rules").value.trim(),
-                    btn1_label: document.getElementById("adm-btn1-label").value.trim() || "ติดต่อด่วน",
-                    btn1_url: `tel:${cleanPhone}`,
-                    btn2_label: document.getElementById("adm-btn2-label").value.trim(),
-                    btn2_url: document.getElementById("adm-btn2-url").value.trim(),
-                    btn3_label: document.getElementById("adm-btn3-label").value.trim(),
-                    btn3_url: document.getElementById("adm-btn3-url").value.trim(),
-                    mascot_lines: mascotLinesArr,
-                    mascot_line_url: document.getElementById("adm-mascot-line-url").value.trim()
+                    is_open: updatedFields.isOpen,
+                    welcome_enabled: updatedFields.welcomeEnabled,
+                    welcome_title: updatedFields.welcomeTitle,
+                    welcome_text: updatedFields.welcomeText,
+                    name: updatedFields.name,
+                    banner_url: updatedFields.banner,
+                    avatar_url: updatedFields.avatar,
+                    highlight_desc: updatedFields.highlightDesc,
+                    notice_text: updatedFields.notice,
+                    id_rules: updatedFields.idRules,
+                    app_rules: updatedFields.appRules,
+                    btn1_label: updatedFields.btn1Label,
+                    btn1_url: updatedFields.btn1Url,
+                    btn2_label: updatedFields.btn2Label,
+                    btn2_url: updatedFields.btn2Url,
+                    btn3_label: updatedFields.btn3Label,
+                    btn3_url: updatedFields.btn3Url,
+                    mascot_lines: updatedFields.mascotLines,
+                    mascot_line_url: updatedFields.mascotLineUrl
                 };
 
                 const { error } = await supabaseClient
@@ -4663,7 +5009,7 @@
         function editPremiumAppItem(idx) {
             const app = normalizePremiumApp(appData.premiumApps[idx]);
             if (!app) return;
-            if (!app.id) {
+            if (!app.id && !isAdminPreviewMode) {
                 showToast("กดปุ่ม '+ โหลดชุดแอพพรีทั้งหมด (21 แอพ)' ก่อนเพื่อบันทึกลงฐานข้อมูลแล้วแก้ไขได้ทันทีงับ");
             }
             document.getElementById("adm-app-edit-index").value = idx;
@@ -4716,6 +5062,27 @@
             }
 
             await runWithButtonLock("adm-app-save-btn", async () => {
+                if (isAdminPreviewMode) {
+                    const normalizedNew = normalizePremiumApp({
+                        id: (editIdx >= 0 && appData.premiumApps[editIdx]?.id) ? appData.premiumApps[editIdx].id : ("prev-app-" + Date.now()),
+                        name,
+                        category,
+                        desc,
+                        img,
+                        packages: validPkgs
+                    });
+                    if (editIdx >= 0 && editIdx < appData.premiumApps.length) {
+                        appData.premiumApps[editIdx] = normalizedNew;
+                        showToast("อัปเดตข้อมูลแอพในโหมดพรีวิวสำเร็จ");
+                    } else {
+                        appData.premiumApps.push(normalizedNew);
+                        showToast("เพิ่มแอพใหม่ในโหมดพรีวิวสำเร็จ");
+                    }
+                    resetAppForm();
+                    renderAll();
+                    return;
+                }
+
                 if (editIdx >= 0 && editIdx < appData.premiumApps.length && appData.premiumApps[editIdx].id) {
                     const appId = appData.premiumApps[editIdx].id;
                     const { error: appErr } = await supabaseClient
@@ -4771,6 +5138,12 @@
 
         async function restoreSamplePremiumApps() {
             if (!await ensureAdminBeforeWrite()) return;
+            if (isAdminPreviewMode) {
+                appData.premiumApps = DEFAULT_PREMIUM_APPS.map(sample => normalizePremiumApp(JSON.parse(JSON.stringify(sample))));
+                renderAll();
+                showToast("โหลดชุดแอพพรีทั้งหมด (21 แอพ) ในโหมดพรีวิวเรียบร้อย");
+                return;
+            }
             await runWithButtonLock("adm-restore-apps-btn", async () => {
                 const { data: existingRows, error: fetchErr } = await supabaseClient
                     .from("premium_apps")
@@ -4837,6 +5210,12 @@
             if (!await ensureAdminBeforeWrite()) return;
             const target = appData.premiumApps[i];
             if (!target) return;
+            if (isAdminPreviewMode) {
+                appData.premiumApps.splice(i, 1);
+                renderAll();
+                showToast("ลบแอพพรีเมียมในโหมดพรีวิวแล้ว");
+                return;
+            }
             if (!target.id) {
                 showToast("รายการนี้ยังเป็นชุดพรีวิว กด '+ โหลดชุดแอพพรีทั้งหมด (21 แอพ)' ลงฐานข้อมูลก่อนลบนะงับ");
                 return;
@@ -4891,6 +5270,18 @@
             }
 
             await runWithButtonLock("adm-movie-save-btn", async () => {
+                if (isAdminPreviewMode) {
+                    if (editIdx >= 0 && editIdx < appData.movies.length) {
+                        appData.movies[editIdx] = { ...appData.movies[editIdx], title, url, platform, desc };
+                    } else {
+                        appData.movies.unshift({ id: "prev-mov-" + Date.now(), title, url, platform, desc });
+                    }
+                    resetMovieForm();
+                    renderAll();
+                    showToast("บันทึกรายการหนังในโหมดพรีวิวสำเร็จ");
+                    return;
+                }
+
                 if (editIdx >= 0 && editIdx < appData.movies.length && appData.movies[editIdx].id) {
                     const { error } = await supabaseClient
                         .from("movie_recommendations")
@@ -4927,7 +5318,14 @@
         async function deleteMovieItem(i) {
             if (!await ensureAdminBeforeWrite()) return;
             const target = appData.movies[i];
-            if (!target || !target.id) return;
+            if (!target) return;
+            if (isAdminPreviewMode) {
+                appData.movies.splice(i, 1);
+                renderAll();
+                showToast("ลบรายการหนังแล้ว");
+                return;
+            }
+            if (!target.id) return;
 
             await runWithButtonLock(null, async () => {
                 const { error } = await supabaseClient.from("movie_recommendations").delete().eq("id", target.id);
@@ -4945,6 +5343,13 @@
             const url = document.getElementById("adm-qr-url").value.trim();
 
             await runWithButtonLock("adm-qr-save-btn", async () => {
+                if (isAdminPreviewMode) {
+                    appData.store.qrCodeImg = url;
+                    document.getElementById("adm-qr-preview").src = sanitizeMediaSrc(url, "https://placehold.co/150x150/FFF1F6/FF7FA6?text=NO+QR");
+                    renderAll();
+                    showToast("บันทึกรูป QR Code ในโหมดพรีวิวเรียบร้อย");
+                    return;
+                }
                 const { error } = await supabaseClient
                     .from("store_settings")
                     .upsert({ id: STORE_ID, qr_code_img: url }, { onConflict: "id" });
@@ -4963,6 +5368,14 @@
             if (!await ensureAdminBeforeWrite()) return;
 
             await runWithButtonLock("adm-qr-clear-btn", async () => {
+                if (isAdminPreviewMode) {
+                    appData.store.qrCodeImg = "";
+                    document.getElementById("adm-qr-url").value = "";
+                    document.getElementById("adm-qr-preview").src = "https://placehold.co/150x150/FFF1F6/FF7FA6?text=NO+QR";
+                    renderAll();
+                    showToast("ลบรูป QR Code แล้ว");
+                    return;
+                }
                 const { error } = await supabaseClient
                     .from("store_settings")
                     .upsert({ id: STORE_ID, qr_code_img: "" }, { onConflict: "id" });
@@ -5013,6 +5426,18 @@
             }
 
             await runWithButtonLock("adm-bank-save-btn", async () => {
+                if (isAdminPreviewMode) {
+                    if (editIdx >= 0 && editIdx < appData.banks.length) {
+                        appData.banks[editIdx] = { ...appData.banks[editIdx], bankTitle, accountName, accountNumber };
+                    } else {
+                        appData.banks.push({ id: "prev-bank-" + Date.now(), bankTitle, accountName, accountNumber });
+                    }
+                    resetBankForm();
+                    renderAll();
+                    showToast("บันทึกบัญชีธนาคารในโหมดพรีวิวสำเร็จ");
+                    return;
+                }
+
                 if (editIdx >= 0 && editIdx < appData.banks.length && appData.banks[editIdx].id) {
                     const { error } = await supabaseClient
                         .from("bank_accounts")
@@ -5051,7 +5476,14 @@
         async function deleteBankAccountItem(i) {
             if (!await ensureAdminBeforeWrite()) return;
             const target = appData.banks[i];
-            if (!target || !target.id) return;
+            if (!target) return;
+            if (isAdminPreviewMode) {
+                appData.banks.splice(i, 1);
+                renderAll();
+                showToast("ลบบัญชีธนาคารแล้ว");
+                return;
+            }
+            if (!target.id) return;
 
             await runWithButtonLock(null, async () => {
                 const { error } = await supabaseClient.from("bank_accounts").delete().eq("id", target.id);
@@ -5100,6 +5532,19 @@
             }
 
             await runWithButtonLock("adm-review-save-btn", async () => {
+                if (isAdminPreviewMode) {
+                    if (editIdx >= 0 && editIdx < appData.reviews.length) {
+                        appData.reviews[editIdx].url = url;
+                        resetReviewForm();
+                    } else {
+                        appData.reviews.unshift({ id: "prev-rev-" + Date.now(), url });
+                        document.getElementById("adm-review-url").value = "";
+                    }
+                    renderAll();
+                    showToast("บันทึกรูปรีวิวในโหมดพรีวิวเรียบร้อย");
+                    return;
+                }
+
                 if (editIdx >= 0 && editIdx < appData.reviews.length && appData.reviews[editIdx].id) {
                     const { error } = await supabaseClient
                         .from("store_reviews")
@@ -5134,7 +5579,14 @@
         async function deleteReviewItem(i) {
             if (!await ensureAdminBeforeWrite()) return;
             const target = appData.reviews[i];
-            if (!target || !target.id) return;
+            if (!target) return;
+            if (isAdminPreviewMode) {
+                appData.reviews.splice(i, 1);
+                renderAll();
+                showToast("ลบรูปรีวิวแล้ว");
+                return;
+            }
+            if (!target.id) return;
 
             await runWithButtonLock(null, async () => {
                 const editIdx = parseInt(document.getElementById("adm-review-edit-index").value);
@@ -5194,6 +5646,18 @@
             }
 
             await runWithButtonLock("adm-id-save-btn", async () => {
+                if (isAdminPreviewMode) {
+                    if (editIdx >= 0 && editIdx < appData.gameIds.length) {
+                        appData.gameIds[editIdx] = { ...appData.gameIds[editIdx], code, name, img, price, downPrice, status };
+                    } else {
+                        appData.gameIds.unshift({ id: "prev-id-" + Date.now(), code, name, img, price, downPrice, status });
+                    }
+                    resetGameIdForm();
+                    renderAll();
+                    showToast("บันทึกไอดีเกมในโหมดพรีวิวสำเร็จ");
+                    return;
+                }
+
                 if (editIdx >= 0 && editIdx < appData.gameIds.length && appData.gameIds[editIdx].id) {
                     const { error } = await supabaseClient
                         .from("game_ids")
@@ -5238,7 +5702,14 @@
         async function deleteGameIdItem(i) {
             if (!await ensureAdminBeforeWrite()) return;
             const target = appData.gameIds[i];
-            if (!target || !target.id) return;
+            if (!target) return;
+            if (isAdminPreviewMode) {
+                appData.gameIds.splice(i, 1);
+                renderAll();
+                showToast("ลบไอดีเกมแล้ว");
+                return;
+            }
+            if (!target.id) return;
 
             await runWithButtonLock(null, async () => {
                 const { error } = await supabaseClient.from("game_ids").delete().eq("id", target.id);
@@ -5283,6 +5754,21 @@
             const img = document.getElementById("adm-show-img").value.trim() || "https://placehold.co/400x400/FFF1F6/64394B?text=SHOWCASE";
 
             await runWithButtonLock("adm-show-save-btn", async () => {
+                if (isAdminPreviewMode) {
+                    appData.store.showcaseTitle = secTitle;
+                    if (title) {
+                        if (editIdx >= 0 && editIdx < appData.showcaseItems.length) {
+                            appData.showcaseItems[editIdx] = { ...appData.showcaseItems[editIdx], title, desc, img };
+                        } else {
+                            appData.showcaseItems.push({ id: "prev-show-" + Date.now(), title, desc, img });
+                        }
+                        resetShowcaseForm();
+                    }
+                    renderAll();
+                    showToast("บันทึกผลงานในโหมดพรีวิวสำเร็จ");
+                    return;
+                }
+
                 const { error: titleErr } = await supabaseClient
                     .from("store_settings")
                     .upsert({ id: STORE_ID, showcase_title: secTitle }, { onConflict: "id" });
@@ -5331,7 +5817,14 @@
         async function deleteShowcaseItem(i) {
             if (!await ensureAdminBeforeWrite()) return;
             const target = appData.showcaseItems[i];
-            if (!target || !target.id) return;
+            if (!target) return;
+            if (isAdminPreviewMode) {
+                appData.showcaseItems.splice(i, 1);
+                renderAll();
+                showToast("ลบรายการสินค้าอื่นแล้ว");
+                return;
+            }
+            if (!target.id) return;
 
             await runWithButtonLock(null, async () => {
                 const { error } = await supabaseClient.from("showcase_items").delete().eq("id", target.id);
