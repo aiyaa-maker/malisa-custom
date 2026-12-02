@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>icaresh - Sweet Sakura Minimalist</title>
+    <title>icaresh</title>
     
     <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#FFD2E4">
@@ -140,9 +140,9 @@
         function getMascotLineUrl() {
             if (typeof appData !== 'undefined' && appData.store) {
                 const customUrl = (appData.store.mascotLineUrl || '').trim();
-                if (customUrl) return customUrl;
+                if (customUrl && /^https?:\/\//i.test(customUrl)) return customUrl;
                 const btn1Url = (appData.store.btn1Url || '').trim();
-                if (btn1Url && btn1Url !== '#') return btn1Url;
+                if (btn1Url && /^https?:\/\//i.test(btn1Url)) return btn1Url;
             }
             return 'https://line.me';
         }
@@ -1483,7 +1483,10 @@
                             
                             <div class="pt-2 border-t-2 border-[#FFD2E4] space-y-2">
                                 <p class="font-semibold text-candy-text">ปุ่มลิงก์ใต้โปรไฟล์ 3 ปุ่ม</p>
-                                <div class="grid grid-cols-3 gap-2"><input type="text" id="adm-btn1-label" placeholder="ติดต่อด่วน" class="px-3 py-2 rounded-full candy-input"><input type="text" id="adm-btn1-url" placeholder="ลิงก์..." class="col-span-2 px-3.5 py-2 rounded-full candy-input"></div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <input type="text" id="adm-btn1-label" placeholder="ติดต่อด่วน" class="px-3 py-2 rounded-full candy-input">
+                                    <input type="tel" id="adm-btn1-url" inputmode="tel" placeholder="เบอร์โทร เช่น 0834902653" class="col-span-2 px-3.5 py-2 rounded-full candy-input">
+                                </div>
                                 <div class="grid grid-cols-3 gap-2"><input type="text" id="adm-btn2-label" placeholder="review 𓈒ไอดี" class="px-3 py-2 rounded-full candy-input"><input type="text" id="adm-btn2-url" placeholder="ลิงก์..." class="col-span-2 px-3.5 py-2 rounded-full candy-input"></div>
                                 <div class="grid grid-cols-3 gap-2"><input type="text" id="adm-btn3-label" placeholder="review 𓈒 แอพ" class="px-3 py-2 rounded-full candy-input"><input type="text" id="adm-btn3-url" placeholder="ลิงก์..." class="col-span-2 px-3.5 py-2 rounded-full candy-input"></div>
                             </div>
@@ -2166,6 +2169,40 @@
                     btn.classList.remove("opacity-60", "cursor-not-allowed");
                     if (loadingLabel) btn.textContent = prevText;
                 }
+            }
+        }
+
+        function formatQuickContactHref(rawValue, fallbackPhone = "0834902653") {
+            const cleanFallback = "tel:" + String(fallbackPhone).replace(/[^0-9+]/g, "");
+            if (!rawValue || typeof rawValue !== "string") return cleanFallback;
+            const trimmed = rawValue.trim();
+            if (!trimmed || trimmed === "#") return cleanFallback;
+
+            if (/^tel:/i.test(trimmed)) {
+                const dialDigits = trimmed.replace(/^tel:/i, "").replace(/[^0-9+]/g, "");
+                return dialDigits ? `tel:${dialDigits}` : cleanFallback;
+            }
+
+            if (!/^https?:\/\//i.test(trimmed) && !trimmed.startsWith("/")) {
+                const digitsOnly = trimmed.replace(/[^0-9]/g, "");
+                if (digitsOnly.length >= 6 && /^[0-9+\-() .]+$/.test(trimmed)) {
+                    const leadingPlus = trimmed.startsWith("+") ? "+" : "";
+                    return `tel:${leadingPlus}${digitsOnly}`;
+                }
+            }
+
+            return sanitizeHref(trimmed, cleanFallback);
+        }
+
+        function applyActionLinkTarget(el, href) {
+            if (!el) return;
+            el.href = href;
+            if (/^tel:/i.test(href)) {
+                el.removeAttribute("target");
+                el.removeAttribute("rel");
+            } else {
+                el.setAttribute("target", "_blank");
+                el.setAttribute("rel", "noopener noreferrer");
             }
         }
 
@@ -3336,8 +3373,9 @@
             if (appRulesEl) appRulesEl.textContent = isLoadingData ? "กำลังโหลดกฎการใช้งาน..." : (s.appRules || "กรุณาปฏิบัติตามเงื่อนไขการใช้งานของร้าน");
 
             updateSpeakerButtonUI(isPlayingMusic);
+            const quickContactHref = formatQuickContactHref(s.btn1Url, "0834902653");
             const welcomeContactEl = document.getElementById("welcome-contact-link");
-            if (welcomeContactEl) welcomeContactEl.href = sanitizeHref(s.btn1Url, "#");
+            if (welcomeContactEl) applyActionLinkTarget(welcomeContactEl, quickContactHref);
 
             const statusDot = document.getElementById("store-status-dot");
             const statusText = document.getElementById("store-status-text");
@@ -3360,7 +3398,7 @@
                 b1Text.textContent = s.btn1Label || "ติดต่อด่วน";
             }
             if (b1) {
-                b1.href = "tel:0834902653";
+                applyActionLinkTarget(b1, quickContactHref);
             }
             b2.textContent = s.btn2Label || "review 𓈒ไอดี"; b2.href = sanitizeHref(s.btn2Url, "#");
             b3.textContent = s.btn3Label || "review 𓈒 แอพ"; b3.href = sanitizeHref(s.btn3Url, "#");
@@ -4109,7 +4147,7 @@
             document.getElementById("order-id-code-badge").textContent = item.code || "#ID";
             document.getElementById("order-id-title").textContent = item.name || "";
             document.getElementById("order-id-prices").textContent = `ราคา ${item.price} ฿ | ${item.downPrice}`;
-            document.getElementById("modal-id-contact-btn").href = sanitizeHref(appData.store.btn1Url, "#");
+            applyActionLinkTarget(document.getElementById("modal-id-contact-btn"), formatQuickContactHref(appData.store.btn1Url, "0834902653"));
             document.getElementById("modal-order-id").classList.remove("hidden");
         }
 
@@ -4250,6 +4288,36 @@
             showToast("ออกจากระบบแอดมินแล้ว");
         }
 
+        function extractCleanPhoneNumber(rawValue, fallbackPhone = "0834902653") {
+            if (!rawValue || typeof rawValue !== "string") return fallbackPhone;
+            const trimmed = rawValue.trim();
+            if (!trimmed || trimmed === "#") return fallbackPhone;
+            const stripped = trimmed.replace(/^tel:/i, "").trim();
+            const digitsOnly = stripped.replace(/[^0-9]/g, "");
+            if (digitsOnly.length >= 6 && /^[0-9+\-() .]+$/.test(stripped)) {
+                const leadingPlus = stripped.startsWith("+") ? "+" : "";
+                return `${leadingPlus}${digitsOnly}`;
+            }
+            return fallbackPhone;
+        }
+
+        function formatQuickContactHref(rawValue, fallbackPhone = "0834902653") {
+            const phone = extractCleanPhoneNumber(rawValue, fallbackPhone);
+            return `tel:${phone}`;
+        }
+
+        function applyActionLinkTarget(el, href) {
+            if (!el) return;
+            el.href = href;
+            if (/^tel:/i.test(href)) {
+                el.removeAttribute("target");
+                el.removeAttribute("rel");
+            } else {
+                el.setAttribute("target", "_blank");
+                el.setAttribute("rel", "noopener noreferrer");
+            }
+        }
+
         function showAdminDashboard() {
             document.getElementById("admin-login-screen").classList.add("hidden");
             document.getElementById("admin-dashboard-screen").classList.remove("hidden");
@@ -4270,7 +4338,7 @@
             document.getElementById("adm-id-rules").value = s.idRules || "";
             document.getElementById("adm-app-rules").value = s.appRules || "";
             document.getElementById("adm-btn1-label").value = s.btn1Label || "ติดต่อด่วน";
-            document.getElementById("adm-btn1-url").value = s.btn1Url || "";
+            document.getElementById("adm-btn1-url").value = extractCleanPhoneNumber(s.btn1Url, "0834902653");
             document.getElementById("adm-btn2-label").value = s.btn2Label || "review 𓈒ไอดี";
             document.getElementById("adm-btn2-url").value = s.btn2Url || "";
             document.getElementById("adm-btn3-label").value = s.btn3Label || "review 𓈒 แอพ";
@@ -4316,6 +4384,9 @@
                     .map(line => line.trim())
                     .filter(line => line !== "");
 
+                const cleanPhone = extractCleanPhoneNumber(document.getElementById("adm-btn1-url").value, "0834902653");
+                document.getElementById("adm-btn1-url").value = cleanPhone;
+
                 const payload = {
                     id: STORE_ID,
                     is_open: document.getElementById("adm-store-isopen").value === "true",
@@ -4329,8 +4400,8 @@
                     notice_text: document.getElementById("adm-store-notice").value.trim(),
                     id_rules: document.getElementById("adm-id-rules").value.trim(),
                     app_rules: document.getElementById("adm-app-rules").value.trim(),
-                    btn1_label: document.getElementById("adm-btn1-label").value.trim(),
-                    btn1_url: document.getElementById("adm-btn1-url").value.trim(),
+                    btn1_label: document.getElementById("adm-btn1-label").value.trim() || "ติดต่อด่วน",
+                    btn1_url: `tel:${cleanPhone}`,
                     btn2_label: document.getElementById("adm-btn2-label").value.trim(),
                     btn2_url: document.getElementById("adm-btn2-url").value.trim(),
                     btn3_label: document.getElementById("adm-btn3-label").value.trim(),
