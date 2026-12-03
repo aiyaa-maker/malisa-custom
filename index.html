@@ -13,10 +13,10 @@
     <link id="pwa-manifest" rel="manifest" href="">
     <link rel="apple-touch-icon" href="https://i.postimg.cc/RhbMCMrL/image.png">
     
-    <!-- Google Fonts: Prompt -->
+    <!-- Google Fonts: Mali -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Supabase JS SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -28,8 +28,8 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Prompt', 'sans-serif'],
-                        display: ['Prompt', 'sans-serif'],
+                        sans: ['Mali', 'sans-serif'],
+                        display: ['Mali', 'sans-serif'],
                     },
                     colors: {
                         candy: {
@@ -306,12 +306,12 @@
         }
 
         html, body, button, input, select, textarea, p, span, a, label, li, div {
-            font-family: 'Prompt', sans-serif !important;
+            font-family: 'Mali', sans-serif !important;
             font-weight: 400;
         }
 
         h1, h2, h3, h4, .font-cute {
-            font-family: 'Prompt', sans-serif !important;
+            font-family: 'Mali', sans-serif !important;
             font-weight: 700;
         }
 
@@ -324,7 +324,7 @@
         }
 
         h1.font-cute, h2.font-cute, h3.font-cute, h4.font-cute, span.font-cute {
-            font-family: 'Prompt', sans-serif !important;
+            font-family: 'Mali', sans-serif !important;
             font-weight: 700;
         }
 
@@ -992,30 +992,30 @@
 
                         <div id="payment-banks-container" class="space-y-3 text-left"></div>
 
-                        <!-- กล่องโน้ตสลิปสำคัญสไตล์กรอบเส้นประชมพูเท่ากันเป๊ะทุกด้าน (แก้ไขได้จากหลังบ้าน) -->
-                        <div class="bg-white border-2 border-dashed border-[#FF7FA6] rounded-[2rem] p-5 sm:p-6 text-left space-y-3 shadow-soft relative overflow-hidden">
+                        <!-- กล่องโน้ตสลิปสำคัญสไตล์กรอบเส้นประชมพูเท่ากันเป๊ะทุกด้าน (ขนาดกะทัดรัดและป้ายสำคัญเพรียวบาง) -->
+                        <div class="bg-white border-2 border-dashed border-[#FF7FA6] rounded-[1.5rem] p-3.5 sm:p-4 text-left space-y-2 shadow-soft relative overflow-hidden">
                             <!-- หัวใจชมพูมุมขวาล่าง -->
-                            <svg viewBox="0 0 64 64" class="w-16 h-16 text-[#FFD2E4]/80 absolute -bottom-2.5 -right-2 pointer-events-none select-none rotate-12" fill="currentColor">
+                            <svg viewBox="0 0 64 64" class="w-12 h-12 text-[#FFD2E4]/80 absolute -bottom-2 -right-1.5 pointer-events-none select-none rotate-12" fill="currentColor">
                                 <path d="M32 54 C32 54 8 38 8 21 C8 13 14 8 21 8 C26 8 30 11 32 15 C34 11 38 8 43 8 C50 8 56 13 56 21 C56 38 32 54 32 54 Z"/>
                             </svg>
 
-                            <div class="flex items-center gap-2.5 relative z-10">
-                                <div class="w-8 h-8 rounded-full bg-[#6E473B] text-white flex items-center justify-center shrink-0 shadow-2xs">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.4" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                            <div class="flex items-center gap-2 relative z-10">
+                                <div class="w-6 h-6 rounded-full bg-[#6E473B] text-white flex items-center justify-center shrink-0 shadow-2xs">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.4" stroke="currentColor" class="w-3.5 h-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
                                 </div>
-                                <span class="inline-block px-4 py-1.5 rounded-full bg-[#6E473B] text-white font-cute text-xs sm:text-sm font-bold tracking-wide shadow-sm animate-bounce">สำคัญ</span>
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#6E473B] text-white font-cute text-[11px] font-bold tracking-wide shadow-2xs animate-bounce leading-tight">สำคัญ</span>
                             </div>
 
-                            <div class="pl-[42px] space-y-2.5 relative z-10">
-                                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                                    <span class="text-[11px] sm:text-xs font-semibold text-[#6E473B] shrink-0">โน้ตสลิปทุกครั้ง</span>
-                                    <button type="button" onclick="copyMainPaymentSlipNote()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white hover:bg-[#FFF1F6] border-2 border-[#FFD2E4] text-[11px] sm:text-xs font-extrabold text-[#6E473B] leading-normal shadow-2xs transition-all active:scale-95 text-left max-w-full">
-                                        <span id="payment-main-slip-note-text" class="font-extrabold break-words leading-normal py-0.5">"ซื้อขายกับ : ไอแคร์"</span>
-                                        <svg class="w-3.5 h-3.5 text-[#FF7FA6] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <div class="pl-[32px] space-y-1.5 relative z-10">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-[11px] font-semibold text-[#6E473B] shrink-0">โน้ตสลิปทุกครั้ง</span>
+                                    <button type="button" onclick="copyMainPaymentSlipNote()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white hover:bg-[#FFF1F6] border border-[#FFD2E4] text-[11px] font-extrabold text-[#6E473B] leading-snug shadow-2xs transition-all active:scale-95 text-left max-w-full">
+                                        <span id="payment-main-slip-note-text" class="font-extrabold break-words leading-snug">"ซื้อขายกับ : ไอแคร์"</span>
+                                        <svg class="w-3 h-3 text-[#FF7FA6] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                                     </button>
                                 </div>
 
-                                <p class="text-[11px] sm:text-xs font-medium text-[#8C6558] leading-relaxed">
+                                <p class="text-[10px] sm:text-[11px] font-medium text-[#8C6558] leading-relaxed">
                                     ลืมโน้ตสลิป โอนใหม่ 1B พร้อมโน้ตนะคับ
                                 </p>
                             </div>
@@ -1150,8 +1150,8 @@
         </div>
     </div>
 
-    <button id="kawaii-mascot-restore" onclick="toggleMascotMinimize(event)" class="hidden fixed bottom-24 right-3 sm:right-6 z-30 w-16 h-16 sm:w-[70px] sm:h-[70px] bg-transparent border-0 p-0 flex items-center justify-center drop-shadow-md hover:scale-110 active:scale-95 transition-transform" title="เรียกน้องกระต่ายกลับมา">
-        <img src="https://i.postimg.cc/kGRkysVT/S-60727311-Photoroom.png" alt="Sakura Restore" class="w-full h-full object-contain pointer-events-none select-none">
+    <button id="kawaii-mascot-restore" onclick="toggleMascotMinimize(event)" class="hidden fixed bottom-24 right-3 sm:right-6 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/95 backdrop-blur-xs border-2 border-[#FFD2E4] shadow-pinkGlow p-0 overflow-hidden flex items-center justify-center hover:scale-110 active:scale-95 transition-transform" title="เรียกน้องกระต่ายกลับมา">
+        <img src="https://i.postimg.cc/kGRkysVT/S-60727311-Photoroom.png" alt="Sakura Restore" class="w-full h-full scale-[1.4] object-contain pointer-events-none select-none">
     </button>
 
     <!-- ==================== FLOATING ISLAND NAVIGATION BAR ==================== -->
