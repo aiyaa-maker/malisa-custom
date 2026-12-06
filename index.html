@@ -847,7 +847,7 @@
                         ดูเพิ่มเติมทั้งหมด
                     </button>
                 </div>
-                <div id="home-ids-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+                <div id="home-ids-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 items-start"></div>
             </section>
 
             <!-- Home Preview: Premium Apps -->
@@ -907,31 +907,44 @@
                     <span id="ids-count-badge" class="text-[11px] text-candy-muted bg-white px-3 py-1 rounded-full border-2 border-[#FFD2E4] shadow-soft">0 รายการ</span>
                 </div>
 
-                <div class="bg-[#FFF1F6] p-4 rounded-[2rem] border-2 border-[#FFD2E4] text-xs space-y-1 mb-3 shadow-soft">
-                    <p class="font-semibold text-candy-text">กฎและรายละเอียดการผ่อน / ซื้อขาย</p>
-                    <p class="text-candy-muted leading-relaxed">วางดาวน์ตามกำหนด แจ้งสลิปในแชทเพื่อรับข้อมูลเปลี่ยนรหัสทันที ผ่อนครบรับไอดีถาวร ปลอดภัย 100%</p>
-                </div>
-
-                <div class="cute-card p-4 space-y-3 mb-4 rounded-[2rem]">
-                    <div class="relative">
-                        <svg class="w-4 h-4 text-candy-muted absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                        <input type="text" id="id-search-input" oninput="renderGameIdsSection()" placeholder="ค้นหารหัสเกม, รายละเอียด..." class="w-full pl-10 pr-4 py-2.5 rounded-full candy-input text-xs text-candy-text">
+                <!-- ช่องช่วยคัดจัดหาไอดี (ให้ลูกค้ากรอกแล้วคัดลอก/ส่งในแชท) -->
+                <div class="cute-card p-4 space-y-3 mb-3 rounded-[2rem] bg-gradient-to-b from-white to-[#FFF8FB]">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-cute text-sm font-bold text-candy-text">🥕: ช่วยคัดจัดหาไอดี</h3>
+                        <span class="text-[10px] font-medium text-candy-pinkDark bg-[#FFF1F6] px-2.5 py-0.5 rounded-full border border-[#FFD2E4]">( ตามหาไอดีแบบไหน )</span>
+                    </div>
+                    <div class="space-y-2.5 text-xs">
+                        <div>
+                            <label class="block font-semibold text-candy-text mb-1 px-1">- สกินอะไร</label>
+                            <input type="text" id="id-req-skin" placeholder="ระบุสกิน / ตัวละคร / แรงก์ที่ต้องการ..." class="w-full px-4 py-2.5 rounded-full candy-input text-xs text-candy-text">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-candy-text mb-1 px-1">- งบเท่าไหร่</label>
+                            <input type="text" id="id-req-budget" placeholder="เช่น 300 - 500 บาท..." class="w-full px-4 py-2.5 rounded-full candy-input text-xs text-candy-text">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-candy-text mb-1 px-1">- ปิดสด / เปิดผ่อน</label>
+                            <select id="id-req-payment-type" class="w-full px-4 py-2.5 rounded-full candy-input text-xs text-candy-text">
+                                <option value="ปิดสด">ปิดสด</option>
+                                <option value="เปิดผ่อน">เปิดผ่อน</option>
+                                <option value="ปิดสด / เปิดผ่อน (ขอเช็คราคาก่อน)">ปิดสด / เปิดผ่อน (ขอเช็คราคาก่อน)</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="flex items-center gap-2 pt-1">
-                        <div class="flex-1 flex items-center gap-1.5 px-3.5 py-2 rounded-full candy-input">
-                            <span class="text-[10px] text-candy-muted shrink-0">ต่ำสุด:</span>
-                            <input type="number" id="filter-min-price" oninput="renderGameIdsSection()" placeholder="0" class="w-full bg-transparent text-xs text-candy-text focus:outline-none">
-                        </div>
-                        <span class="text-candy-muted font-bold">-</span>
-                        <div class="flex-1 flex items-center gap-1.5 px-3.5 py-2 rounded-full candy-input">
-                            <span class="text-[10px] text-candy-muted shrink-0">สูงสุด:</span>
-                            <input type="number" id="filter-max-price" oninput="renderGameIdsSection()" placeholder="9999" class="w-full bg-transparent text-xs text-candy-text focus:outline-none">
-                        </div>
-                        <button onclick="resetIdFilters()" class="px-4 py-2 rounded-full bg-[#FFF1F6] text-[11px] font-medium text-candy-pinkDark border-2 border-[#FFD2E4] shadow-soft shrink-0 hover:bg-[#FFD2E4]">ล้าง</button>
+                        <button type="button" onclick="copyCustomIdRequest()" class="flex-1 py-2.5 px-3 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark font-cute font-medium text-xs border-2 border-[#FFD2E4] shadow-soft transition-all active:scale-95">
+                            คัดลอกข้อความ
+                        </button>
+                        <a id="id-request-chat-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="prepareIdRequestBeforeChat()" class="flex-1 py-2.5 px-3 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] hover:opacity-95 text-white font-cute font-medium text-xs border-2 border-white shadow-float text-center transition-all active:scale-95">
+                            ส่งในแชทเลย ♡
+                        </a>
                     </div>
                 </div>
 
-                <div id="ids-grid-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+                <!-- หัวข้อและภาพในหน้าไอดีเกม (จัดการเพิ่ม/ลบได้ไม่จำกัดจากระบบหลังบ้าน) -->
+                <div id="ids-info-banners-container" class="space-y-3.5 mb-4"></div>
+
+                <div id="ids-grid-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 items-start"></div>
             </div>
         </div>
 
@@ -1011,7 +1024,7 @@
                     <div id="payment-qr-wrapper" class="flex flex-col items-center justify-center"></div>
 
                     <div class="space-y-4 text-center">
-                        <!-- หัวข้อชื่อบัญชีสไตล์ตามรูปตัวอย่าง (นำดาวและหัวใจออกแล้ว) -->
+                        <!-- หัวข้อชื่อบัญชีสไตล์ตามรูปตัวอย่าง -->
                         <div class="bg-[#FFF8FB] py-3.5 px-3 rounded-[1.85rem] border border-[#FFD2E4] space-y-1.5 relative">
                             <div class="inline-flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold text-[#6E473B]">
                                 <span>เลขบัญชีตามนี้เลยคับ</span>
@@ -1032,9 +1045,8 @@
 
                         <div id="payment-banks-container" class="space-y-3 text-left"></div>
 
-                        <!-- กล่องโน้ตสลิปสำคัญสไตล์กรอบเส้นประชมพูเท่ากันเป๊ะทุกด้าน (ขนาดกะทัดรัดและป้ายสำคัญเพรียวบาง) -->
+                        <!-- กล่องโน้ตสลิปสำคัญสไตล์กรอบเส้นประชมพู -->
                         <div class="bg-white border-2 border-dashed border-[#FF7FA6] rounded-[1.5rem] p-3.5 sm:p-4 text-left space-y-2 shadow-soft relative overflow-hidden">
-                            <!-- หัวใจชมพูมุมขวาล่าง -->
                             <svg viewBox="0 0 64 64" class="w-12 h-12 text-[#FFD2E4]/80 absolute -bottom-2 -right-1.5 pointer-events-none select-none rotate-12" fill="currentColor">
                                 <path d="M32 54 C32 54 8 38 8 21 C8 13 14 8 21 8 C26 8 30 11 32 15 C34 11 38 8 43 8 C50 8 56 13 56 21 C56 38 32 54 32 54 Z"/>
                             </svg>
@@ -1088,7 +1100,9 @@
                     <p class="text-[11px] text-candy-muted">กรุณาอ่านข้อตกลงก่อนเลือกซื้อน้า</p>
                 </div>
             </div>
-            <div id="id-rules-popup-content" class="bg-white rounded-[1.75rem] p-4 border-2 border-[#FFD2E4] shadow-soft text-xs text-candy-text leading-relaxed whitespace-pre-line max-h-[50vh] overflow-y-auto"></div>
+            <div class="bg-white rounded-[1.75rem] p-4 border-2 border-[#FFD2E4] shadow-soft space-y-3 max-h-[55vh] overflow-y-auto">
+                <div id="id-rules-popup-content" class="text-xs text-candy-text leading-relaxed whitespace-pre-line"></div>
+            </div>
             <button onclick="closeModal('modal-id-rules')" class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] hover:opacity-95 text-white font-medium text-xs shadow-float border-2 border-white transition-all active:scale-98">
                 รับทราบ / ดูไอดีเกม
             </button>
@@ -1240,7 +1254,7 @@
                     </div>
                 </div>
 
-                <!-- โน้ตสลิปกำกับไอดีเกม (แก้ไขได้จากหลังบ้าน) -->
+                <!-- โน้ตสลิปกำกับไอดีเกม -->
                 <div class="bg-[#FFF1F6] p-3.5 rounded-[1.75rem] border-2 border-[#FFD2E4] space-y-2 shadow-soft">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-cute text-xs font-bold text-candy-pinkDark">✦ โน้ตสลิปกำกับ (ไอดีเกม)</span>
@@ -1335,14 +1349,12 @@
             <div class="p-5 overflow-y-auto space-y-4 text-xs">
                 <div class="text-center pb-1">
                     <div class="inline-flex items-center justify-center gap-2 py-1">
-                        <!-- Left Pink Vertical Accent Pill -->
                         <span class="w-2 h-4 rounded-full bg-gradient-to-b from-[#FF7FA6] to-[#FFD2E4] shrink-0"></span>
                         <span class="text-candy-pinkDark text-sm leading-none">♡</span>
                         <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-candy-text font-cute leading-none">
                             payment
                         </h1>
                         <span class="text-candy-pinkDark text-sm leading-none">♡</span>
-                        <!-- Right Pink Vertical Accent Pill -->
                         <span class="w-2 h-4 rounded-full bg-gradient-to-b from-[#FF7FA6] to-[#FFD2E4] shrink-0"></span>
                     </div>
                 </div>
@@ -1360,7 +1372,7 @@
                     </div>
                 </div>
 
-                <!-- ตัวอย่างโน้ตสลิปแอพพรี (แก้ไขได้จากหลังบ้าน) -->
+                <!-- ตัวอย่างโน้ตสลิปแอพพรี -->
                 <div class="bg-[#FFF1F6] border-2 border-[#FFD2E4] rounded-[1.75rem] p-3.5 space-y-2 shadow-soft">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-cute text-xs font-bold text-candy-pinkDark">✦ โน้ตสลิปกำกับ (แอพพรีเมียม)</span>
@@ -1526,9 +1538,11 @@
                                 <label class="block text-candy-muted">รายการเพลงของร้าน</label>
                                 <div id="adm-playlist-list" class="space-y-1.5"></div>
                             </div>
-                            <div class="pt-2 border-t-2 border-[#FFD2E4]">
-                                <label class="block text-candy-muted mb-1">กฎการซื้อ-ผ่อนไอดีเกม</label>
-                                <textarea id="adm-id-rules" rows="3" placeholder="ระบุกฎการซื้อขาย / ผ่อนไอดีเกม..." class="w-full px-4 py-2.5 rounded-[1.5rem] candy-input"></textarea>
+                            <div class="pt-2 border-t-2 border-[#FFD2E4] space-y-2.5">
+                                <div>
+                                    <label class="block text-candy-muted mb-1">กฎการซื้อ-ผ่อนไอดีเกม (ข้อความ)</label>
+                                    <textarea id="adm-id-rules" rows="3" placeholder="ระบุกฎการซื้อขาย / ผ่อนไอดีเกม..." class="w-full px-4 py-2.5 rounded-[1.5rem] candy-input"></textarea>
+                                </div>
                             </div>
                             <div class="pt-2 border-t-2 border-[#FFD2E4]">
                                 <label class="block text-candy-muted mb-1">กฎการใช้งานแอพพรีเมียม (แสดงด้านบนหน้าแอพพรี)</label>
@@ -1706,7 +1720,6 @@
 
                     <!-- TAB 4: BANK, QR CODE & SLIP NOTES -->
                     <div id="apanel-bank" class="admin-panel hidden space-y-3">
-                        <!-- Editable Slip Notes Card -->
                         <div class="cute-card p-4 space-y-3.5 rounded-[2rem] border-2 border-[#FF7FA6]/40 bg-gradient-to-b from-white to-[#FFF8FB]">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div class="flex items-center gap-2">
@@ -1720,7 +1733,6 @@
                                 </div>
                             </div>
 
-                            <!-- 1. Main Payment Slip Note -->
                             <div class="p-3 rounded-[1.5rem] bg-[#FFF1F6]/75 border border-[#FFD2E4] space-y-1.5">
                                 <div class="flex items-center justify-between">
                                     <label class="font-cute text-xs font-semibold text-candy-pinkDark">1. โน้ตสลิปหน้าชำระเงินหลัก (หน้า payment)</label>
@@ -1729,16 +1741,14 @@
                                 <textarea id="adm-slip-main" rows="2" placeholder="ซื้อขายกับ : ไอแคร์" class="w-full px-3.5 py-2 rounded-2xl candy-input text-xs text-candy-text"></textarea>
                             </div>
 
-                            <!-- 2. Game ID Slip Note -->
                             <div class="p-3 rounded-[1.5rem] bg-[#FFF1F6]/75 border border-[#FFD2E4] space-y-1.5">
                                 <div class="flex flex-wrap items-center justify-between gap-1">
                                     <label class="font-cute text-xs font-semibold text-candy-pinkDark">2. โน้ตสลิปหน้าสั่งซื้อไอดีเกม</label>
                                     <span class="text-[10px] text-candy-muted">ตัวแปรที่ใช้ได้: {code} {name} {price} {type} {customer}</span>
                                 </div>
-                                <textarea id="adm-slip-id" rows="2" placeholder="*โน๊ตสลิปกำกับ * ซื้อขายไอดีเกมกับ icaresh : {code} ({name}) ยอด {price} ฿" class="w-full px-3.5 py-2 rounded-2xl candy-input text-xs text-candy-text"></textarea>
+                                <textarea id="adm-slip-id" rows="2" placeholder="{code}" class="w-full px-3.5 py-2 rounded-2xl candy-input text-xs text-candy-text"></textarea>
                             </div>
 
-                            <!-- 3. Premium App Slip Note -->
                             <div class="p-3 rounded-[1.5rem] bg-[#FFF1F6]/75 border border-[#FFD2E4] space-y-1.5">
                                 <div class="flex flex-wrap items-center justify-between gap-1">
                                     <label class="font-cute text-xs font-semibold text-candy-pinkDark">3. โน้ตสลิปหน้าชำระเงินแอพพรีเมียม</label>
@@ -1802,6 +1812,33 @@
 
                     <!-- TAB 5: GAME IDS -->
                     <div id="apanel-ids" class="admin-panel hidden space-y-3">
+                        <!-- จัดการหัวข้อและรูปภาพหน้าไอดีเกม (ยืนยันตัวตน / กฎรายละเอียด / อื่นๆ) -->
+                        <div class="cute-card p-4 space-y-2.5 rounded-[2rem] border-2 border-[#FF7FA6]/40 bg-gradient-to-b from-white to-[#FFF8FB]">
+                            <div class="flex items-center justify-between">
+                                <h4 id="adm-id-banner-form-title" class="font-cute font-medium text-sm text-candy-text">หัวข้อและรูปภาพหน้าไอดีเกม (เพิ่มได้หลายหัวข้อ)</h4>
+                                <button type="button" id="adm-id-banner-cancel-btn" onclick="resetIdInfoBannerForm()" class="hidden text-[11px] bg-[#FFF1F6] text-candy-pinkDark px-3 py-1 rounded-full border-2 border-[#FFD2E4]">ยกเลิกแก้ไข</button>
+                            </div>
+                            <input type="hidden" id="adm-id-banner-edit-index" value="-1">
+                            <div>
+                                <label class="block text-candy-muted mb-1">ชื่อหัวข้อ (เช่น ยืนยันตัวตน, กฎและรายละเอียด)</label>
+                                <input type="text" id="adm-id-banner-title" placeholder="เช่น ยืนยันตัวตน หรือ กฎและรายละเอียด..." class="w-full px-4 py-2.5 rounded-full candy-input">
+                            </div>
+                            <div>
+                                <label class="block text-candy-muted mb-1">รูปภาพ (URL หรือเลือกรูปจากอัลบั้ม)</label>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input type="text" id="adm-id-banner-img" placeholder="https://... หรือเลือกรูปจากอัลบั้ม" class="flex-1 px-4 py-2.5 rounded-full candy-input">
+                                    <label class="px-4 py-2.5 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-text font-medium cursor-pointer border-2 border-[#FFD2E4] shadow-soft text-center shrink-0">
+                                        <span>เลือกรูปจากอัลบั้ม</span>
+                                        <input type="file" accept="image/*" onchange="handleAlbumUpload(this, 'adm-id-banner-img')" class="hidden">
+                                    </label>
+                                </div>
+                            </div>
+                            <button type="button" onclick="saveIdInfoBannerItem()" id="adm-id-banner-save-btn" class="w-full py-3 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] text-white font-medium shadow-float border-2 border-white">
+                                + เพิ่มหัวข้อและรูปภาพ
+                            </button>
+                            <div id="adm-id-banners-list" class="space-y-2 pt-1"></div>
+                        </div>
+
                         <div class="cute-card p-4 space-y-2.5 rounded-[2rem]">
                             <div class="flex items-center justify-between">
                                 <h4 id="adm-id-form-title" class="font-cute font-medium text-sm text-candy-text">เพิ่มไอดีเกม</h4>
@@ -1910,10 +1947,156 @@
 
         const DEFAULT_SLIP_NOTES = {
             mainPaymentSlipNote: "ซื้อขายกับ : ไอแคร์",
-            gameIdSlipNote: "*โน๊ตสลิปกำกับ * ซื้อขายไอดีเกมกับ icaresh : {code} ({name}) ยอด {price} ฿",
+            gameIdSlipNote: "{code}",
             appSlipNote: "*โน๊ตสลิปกำกับ * ซื้อขายกับ icaresh : {app} ({platform} {days} {price} บาท)\nยอดโอน: {price} ฿"
         };
         const SLIP_NOTES_STORAGE_KEY = "icaresh_slip_notes_v1";
+        const IDS_INFO_BANNERS_STORAGE_KEY = "icaresh_ids_info_banners_v2";
+        const LEGACY_IDS_DUAL_IMAGES_KEY = "icaresh_ids_dual_images_v1";
+
+        function loadIdsInfoBanners() {
+            try {
+                const raw = localStorage.getItem(IDS_INFO_BANNERS_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+                const legacyRaw = localStorage.getItem(LEGACY_IDS_DUAL_IMAGES_KEY);
+                if (legacyRaw) {
+                    const legacyArr = JSON.parse(legacyRaw);
+                    if (Array.isArray(legacyArr)) {
+                        const migrated = [];
+                        if (legacyArr[0]) migrated.push({ title: "ยืนยันตัวตน", img: legacyArr[0] });
+                        if (legacyArr[1]) migrated.push({ title: "กฎและรายละเอียด", img: legacyArr[1] });
+                        if (migrated.length > 0) {
+                            saveIdsInfoBanners(migrated);
+                            return migrated;
+                        }
+                    }
+                }
+                return [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveIdsInfoBanners(list) {
+            try {
+                localStorage.setItem(IDS_INFO_BANNERS_STORAGE_KEY, JSON.stringify(Array.isArray(list) ? list : []));
+            } catch (e) {}
+        }
+
+        function renderIdsInfoBanners() {
+            const container = document.getElementById("ids-info-banners-container");
+            if (!container) return;
+            container.innerHTML = "";
+            const items = loadIdsInfoBanners().filter(item => item && sanitizeMediaSrc(item.img));
+            if (items.length === 0) return;
+
+            items.forEach(item => {
+                const safeImg = sanitizeMediaSrc(item.img);
+                const card = document.createElement("div");
+                card.className = "cute-card p-3.5 rounded-[2rem] bg-white space-y-2.5";
+
+                if (item.title && item.title.trim() !== "") {
+                    const header = document.createElement("div");
+                    header.className = "flex items-center gap-2 px-1";
+                    const pill = document.createElement("span");
+                    pill.className = "w-2 h-4 rounded-full bg-gradient-to-b from-[#FF7FA6] to-[#FFD2E4] shrink-0";
+                    const h3 = document.createElement("h3");
+                    h3.className = "font-cute text-xs sm:text-sm font-bold text-candy-text";
+                    h3.textContent = item.title.trim();
+                    header.appendChild(pill);
+                    header.appendChild(h3);
+                    card.appendChild(header);
+                }
+
+                const imgWrap = document.createElement("div");
+                imgWrap.className = "rounded-[1.5rem] border border-[#FFD2E4] bg-[#FFF8FB] overflow-hidden";
+                const img = document.createElement("img");
+                img.src = safeImg;
+                img.alt = item.title || "รายละเอียดไอดีเกม";
+                img.className = "w-full h-auto block object-contain cursor-pointer transition-transform duration-300 hover:scale-[1.01]";
+                img.addEventListener("click", () => openLightbox(safeImg));
+                imgWrap.appendChild(img);
+
+                card.appendChild(imgWrap);
+                container.appendChild(card);
+            });
+        }
+
+        function resetIdInfoBannerForm() {
+            const editEl = document.getElementById("adm-id-banner-edit-index");
+            const titleEl = document.getElementById("adm-id-banner-form-title");
+            const saveBtn = document.getElementById("adm-id-banner-save-btn");
+            const cancelBtn = document.getElementById("adm-id-banner-cancel-btn");
+            const inputTitle = document.getElementById("adm-id-banner-title");
+            const inputImg = document.getElementById("adm-id-banner-img");
+            if (editEl) editEl.value = "-1";
+            if (titleEl) titleEl.textContent = "หัวข้อและรูปภาพหน้าไอดีเกม (เพิ่มได้หลายหัวข้อ)";
+            if (saveBtn) saveBtn.textContent = "+ เพิ่มหัวข้อและรูปภาพ";
+            if (cancelBtn) cancelBtn.classList.add("hidden");
+            if (inputTitle) inputTitle.value = "";
+            if (inputImg) inputImg.value = "";
+        }
+
+        function editIdInfoBannerItem(idx) {
+            const items = loadIdsInfoBanners();
+            const item = items[idx];
+            if (!item) return;
+            document.getElementById("adm-id-banner-edit-index").value = idx;
+            document.getElementById("adm-id-banner-form-title").textContent = `แก้ไขหัวข้อ: ${item.title || `#${idx + 1}`}`;
+            document.getElementById("adm-id-banner-save-btn").textContent = "บันทึกการแก้ไขหัวข้อ";
+            document.getElementById("adm-id-banner-cancel-btn").classList.remove("hidden");
+            document.getElementById("adm-id-banner-title").value = item.title || "";
+            document.getElementById("adm-id-banner-img").value = item.img || "";
+        }
+
+        function saveIdInfoBannerItem() {
+            const editIdx = parseInt(document.getElementById("adm-id-banner-edit-index").value);
+            const title = document.getElementById("adm-id-banner-title").value.trim();
+            const img = document.getElementById("adm-id-banner-img").value.trim();
+            if (!img) {
+                showToast("กรุณาใส่ลิงก์รูปภาพหรือเลือกรูปจากอัลบั้มก่อนนะงับ");
+                return;
+            }
+            const items = loadIdsInfoBanners();
+            if (editIdx >= 0 && editIdx < items.length) {
+                items[editIdx] = { title, img };
+                showToast("แก้ไขหัวข้อและรูปภาพเรียบร้อย ♡");
+            } else {
+                items.push({ title, img });
+                showToast("เพิ่มหัวข้อและรูปภาพหน้าไอดีเกมแล้ว ♡");
+            }
+            saveIdsInfoBanners(items);
+            resetIdInfoBannerForm();
+            renderIdsInfoBanners();
+            renderAdminLists();
+        }
+
+        function deleteIdInfoBannerItem(idx) {
+            const items = loadIdsInfoBanners();
+            if (idx < 0 || idx >= items.length) return;
+            const editIdx = parseInt(document.getElementById("adm-id-banner-edit-index").value);
+            items.splice(idx, 1);
+            saveIdsInfoBanners(items);
+            if (editIdx === idx) resetIdInfoBannerForm();
+            renderIdsInfoBanners();
+            renderAdminLists();
+            showToast("ลบหัวข้อและรูปภาพแล้ว");
+        }
+
+        function moveIdInfoBannerItem(idx, dir) {
+            const items = loadIdsInfoBanners();
+            const targetIdx = idx + dir;
+            if (targetIdx < 0 || targetIdx >= items.length) return;
+            const temp = items[idx];
+            items[idx] = items[targetIdx];
+            items[targetIdx] = temp;
+            saveIdsInfoBanners(items);
+            renderIdsInfoBanners();
+            renderAdminLists();
+        }
 
         function loadLocalSlipNotes() {
             try {
@@ -3535,6 +3718,12 @@
         });
 
         let hasSeenIdRulesThisSession = false;
+        function openIdRulesPopupManual() {
+            const rulesText = appData.store.idRules || "วางดาวน์ตามกำหนด แจ้งสลิปในแชทเพื่อรับข้อมูลเปลี่ยนรหัสทันที ผ่อนครบรับไอดีถาวร ปลอดภัย 100%";
+            document.getElementById("id-rules-popup-content").textContent = rulesText;
+            document.getElementById("modal-id-rules").classList.remove("hidden");
+        }
+
         function switchTab(tabName) {
             currentTab = tabName;
             const topClover = document.getElementById("top-brand-clover");
@@ -3560,9 +3749,7 @@
 
             if (tabName === 'ids' && !hasSeenIdRulesThisSession) {
                 hasSeenIdRulesThisSession = true;
-                const rulesText = appData.store.idRules || "กรุณาสอบถามรายละเอียดในแชทก่อนสั่งซื้อ";
-                document.getElementById("id-rules-popup-content").textContent = rulesText;
-                document.getElementById("modal-id-rules").classList.remove("hidden");
+                openIdRulesPopupManual();
             }
         }
 
@@ -3614,6 +3801,13 @@
 
             const appRulesEl = document.getElementById("apps-rules-content");
             if (appRulesEl) appRulesEl.textContent = isLoadingData ? "กำลังโหลดกฎการใช้งาน..." : (s.appRules || "กรุณาปฏิบัติตามเงื่อนไขการใช้งานของร้าน");
+
+            renderIdsInfoBanners();
+
+            const idReqChatBtn = document.getElementById("id-request-chat-btn");
+            if (idReqChatBtn) {
+                applyActionLinkTarget(idReqChatBtn, getMascotLineUrl());
+            }
 
             updateSpeakerButtonUI(isPlayingMusic);
             const quickContactHref = formatQuickContactHref(s.btn1Url, "0834902653");
@@ -3803,45 +3997,54 @@
             });
         }
 
+        /* ==================== GAME ID CARD (ADAPTIVE IMAGE + BOTTOM CODE TAG) ==================== */
         function createGameIdCardElement(item, originalIdx) {
             const safeImg = sanitizeMediaSrc(item.img, "https://placehold.co/400x400/FFF1F6/64394B?text=ID");
             const card = document.createElement("div");
-            card.className = "cute-card overflow-hidden flex flex-col justify-between rounded-[2.25rem]";
+            card.className = "cute-card overflow-hidden flex flex-col justify-between rounded-[2rem]";
 
             const topWrap = document.createElement("div");
+            // กรอบรูปปรับความสูงตามสัดส่วนภาพจริง ไม่ครอปและไม่มีแท็กรหัสทับภาพ
             const imgBox = document.createElement("div");
-            imgBox.className = "relative aspect-square bg-gradient-to-br from-[#FFF1F6] to-white border-b-2 border-[#FFD2E4] flex items-center justify-center overflow-hidden";
+            imgBox.className = "relative w-full bg-gradient-to-br from-[#FFF1F6] to-white border-b-2 border-[#FFD2E4] overflow-hidden";
 
             const img = document.createElement("img");
             img.src = safeImg;
-            img.className = "w-full h-full object-contain cursor-pointer";
+            img.alt = item.name || item.code || "Game ID";
+            img.className = "w-full h-auto block object-contain cursor-pointer transition-transform duration-300 hover:scale-[1.02]";
             img.addEventListener("click", () => openLightbox(safeImg));
             img.onerror = function() { this.src = "https://placehold.co/400x400/FFF1F6/64394B?text=ID"; };
 
-            const codeBadge = document.createElement("span");
-            codeBadge.className = "absolute top-2.5 left-2.5 text-[11px] font-bold px-3 py-1 rounded-full bg-candy-pinkDark text-white border-2 border-white shadow-soft";
-            codeBadge.textContent = item.code || "#ID";
-
             const statusBadge = document.createElement("span");
-            statusBadge.className = "absolute top-2.5 right-2.5 text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-white text-candy-text border-2 border-[#FFD2E4] shadow-2xs";
+            statusBadge.className = "absolute top-2 right-2 text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-white/95 text-candy-text border border-[#FFD2E4] shadow-2xs";
             statusBadge.textContent = item.status || "ว่าง";
 
             imgBox.appendChild(img);
-            imgBox.appendChild(codeBadge);
             imgBox.appendChild(statusBadge);
 
+            // ย้ายแท็กรหัสไอดีมาอยู่ด้านล่างตรงรายละเอียดเพื่อไม่ให้บังภาพ
             const nameBox = document.createElement("div");
-            nameBox.className = "p-3.5 pb-1";
+            nameBox.className = "p-3 pb-1 space-y-1.5";
+
+            const tagRow = document.createElement("div");
+            tagRow.className = "flex items-center gap-1.5 flex-wrap";
+            const codeBadge = document.createElement("span");
+            codeBadge.className = "inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-candy-pinkDark text-white border border-white shadow-2xs";
+            codeBadge.textContent = item.code || "#ID";
+            tagRow.appendChild(codeBadge);
+
             const nameP = document.createElement("p");
             nameP.className = "text-xs font-medium text-candy-text leading-snug line-clamp-2";
             nameP.textContent = item.name || "";
+
+            nameBox.appendChild(tagRow);
             nameBox.appendChild(nameP);
 
             topWrap.appendChild(imgBox);
             topWrap.appendChild(nameBox);
 
             const bottomWrap = document.createElement("div");
-            bottomWrap.className = "p-3.5 pt-1.5 space-y-2";
+            bottomWrap.className = "p-3 pt-1.5 space-y-2";
 
             const priceRow = document.createElement("div");
             priceRow.className = "bg-[#FFF1F6] p-2.5 rounded-2xl flex items-baseline justify-between text-xs border-2 border-[#FFD2E4] shadow-2xs";
@@ -3981,6 +4184,30 @@
             }
         }
 
+        function buildCustomIdRequestMessage() {
+            const skin = (document.getElementById("id-req-skin")?.value || "").trim() || "-";
+            const budget = (document.getElementById("id-req-budget")?.value || "").trim() || "-";
+            const payType = (document.getElementById("id-req-payment-type")?.value || "ปิดสด").trim();
+            return `🥕: ช่วยคัดจัดหาไอดี\n( ตามหาไอดีแบบไหน )\n- สกินอะไร : ${skin}\n- งบเท่าไหร่ : ${budget}\n- ปิดสด / เปิดผ่อน : ${payType}`;
+        }
+
+        function copyCustomIdRequest() {
+            const skin = (document.getElementById("id-req-skin")?.value || "").trim();
+            const budget = (document.getElementById("id-req-budget")?.value || "").trim();
+            if (!skin && !budget) {
+                showToast("กรุณากรอกสกินหรืองบที่ต้องการก่อนนะงับ");
+                document.getElementById("id-req-skin")?.focus();
+                return;
+            }
+            const msg = buildCustomIdRequestMessage();
+            copyStringToClipboard(msg, "คัดลอกฟอร์มตามหาไอดีเรียบร้อย ♡");
+        }
+
+        function prepareIdRequestBeforeChat() {
+            const msg = buildCustomIdRequestMessage();
+            copyStringToClipboard(msg, "คัดลอกข้อความให้แล้ว วางส่งในแชทร้านได้เลยงับ ♡");
+        }
+
         function renderGameIdsSection() {
             const grid = document.getElementById("ids-grid-list");
             const badge = document.getElementById("ids-count-badge");
@@ -3997,33 +4224,15 @@
                 return;
             }
 
-            const search = (document.getElementById("id-search-input")?.value || "").toLowerCase().trim();
-            const minPrice = parseFloat(document.getElementById("filter-min-price")?.value) || 0;
-            const maxPrice = parseFloat(document.getElementById("filter-max-price")?.value) || Infinity;
-
-            const filtered = appData.gameIds.map((item, originalIdx) => ({ ...item, originalIdx })).filter(item => {
-                const searchTarget = `${item.code} ${item.name}`.toLowerCase();
-                const matchesSearch = !search || searchTarget.includes(search);
-                const priceNum = parseFloat(item.price) || 0;
-                const matchesPrice = priceNum >= minPrice && priceNum <= maxPrice;
-                return matchesSearch && matchesPrice;
-            });
-
-            badge.textContent = `${filtered.length} รายการ`;
-            if (filtered.length === 0) {
-                grid.appendChild(createStatusBox("ไม่พบไอดีเกมที่ค้นหา หรือยังไม่มีรายการในขณะนี้"));
+            const allIds = appData.gameIds.map((item, originalIdx) => ({ ...item, originalIdx }));
+            badge.textContent = `${allIds.length} รายการ`;
+            if (allIds.length === 0) {
+                grid.appendChild(createStatusBox("ยังไม่มีรายการไอดีเกมในขณะนี้ สามารถแจ้งตามหาไอดีด้านบนได้เลยงับ"));
                 return;
             }
-            filtered.forEach(item => {
+            allIds.forEach(item => {
                 grid.appendChild(createGameIdCardElement(item, item.originalIdx));
             });
-        }
-
-        function resetIdFilters() {
-            document.getElementById("id-search-input").value = "";
-            document.getElementById("filter-min-price").value = "";
-            document.getElementById("filter-max-price").value = "";
-            renderGameIdsSection();
         }
 
         function selectAppCategory(cat) {
@@ -4626,6 +4835,7 @@
             resetAppForm();
             resetMovieForm();
             resetBankForm();
+            resetIdInfoBannerForm();
             resetGameIdForm();
             resetReviewForm();
             resetShowcaseForm();
@@ -5878,6 +6088,83 @@
                     card.appendChild(left);
                     card.appendChild(actions);
                     banksListEl.appendChild(card);
+                });
+            }
+
+            const idBannersListEl = document.getElementById("adm-id-banners-list");
+            if (idBannersListEl) {
+                idBannersListEl.innerHTML = "";
+                const idBanners = loadIdsInfoBanners();
+                if (idBanners.length === 0) {
+                    const emptyNote = document.createElement("p");
+                    emptyNote.className = "text-[11px] text-candy-muted text-center py-2";
+                    emptyNote.textContent = "ยังไม่มีหัวข้อและรูปภาพในหน้าไอดีเกม";
+                    idBannersListEl.appendChild(emptyNote);
+                }
+                idBanners.forEach((bItem, i) => {
+                    const row = document.createElement("div");
+                    row.className = "bg-white p-2.5 rounded-[1.5rem] flex items-center justify-between gap-2 border-2 border-[#FFD2E4] shadow-2xs";
+
+                    const left = document.createElement("div");
+                    left.className = "flex items-center gap-2.5 min-w-0";
+
+                    const thumb = document.createElement("img");
+                    thumb.src = sanitizeMediaSrc(bItem.img, "https://placehold.co/100x100/FFF1F6/64394B?text=IMG");
+                    thumb.className = "w-10 h-10 rounded-xl object-cover bg-[#FFF8FB] border border-[#FFD2E4] shrink-0 cursor-pointer";
+                    thumb.addEventListener("click", () => openLightbox(thumb.src));
+
+                    const info = document.createElement("div");
+                    info.className = "min-w-0";
+                    const titleP = document.createElement("p");
+                    titleP.className = "font-semibold text-candy-text truncate";
+                    titleP.textContent = bItem.title || `หัวข้อรูปภาพ #${i + 1}`;
+                    const subP = document.createElement("p");
+                    subP.className = "text-[10px] text-candy-muted";
+                    subP.textContent = `ลำดับที่ ${i + 1}`;
+                    info.appendChild(titleP);
+                    info.appendChild(subP);
+
+                    left.appendChild(thumb);
+                    left.appendChild(info);
+
+                    const actions = document.createElement("div");
+                    actions.className = "flex items-center gap-1 shrink-0";
+
+                    if (i > 0) {
+                        const upBtn = document.createElement("button");
+                        upBtn.type = "button";
+                        upBtn.className = "w-6 h-6 rounded-full bg-[#FFF1F6] text-candy-text text-[10px] font-bold border border-[#FFD2E4]";
+                        upBtn.textContent = "↑";
+                        upBtn.addEventListener("click", () => moveIdInfoBannerItem(i, -1));
+                        actions.appendChild(upBtn);
+                    }
+                    if (i < idBanners.length - 1) {
+                        const downBtn = document.createElement("button");
+                        downBtn.type = "button";
+                        downBtn.className = "w-6 h-6 rounded-full bg-[#FFF1F6] text-candy-text text-[10px] font-bold border border-[#FFD2E4]";
+                        downBtn.textContent = "↓";
+                        downBtn.addEventListener("click", () => moveIdInfoBannerItem(i, 1));
+                        actions.appendChild(downBtn);
+                    }
+
+                    const editBtn = document.createElement("button");
+                    editBtn.type = "button";
+                    editBtn.className = "px-2.5 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark font-medium border border-[#FFD2E4]";
+                    editBtn.textContent = "แก้ไข";
+                    editBtn.addEventListener("click", () => editIdInfoBannerItem(i));
+
+                    const delBtn = document.createElement("button");
+                    delBtn.type = "button";
+                    delBtn.className = "px-2.5 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark font-medium border border-[#FFD2E4]";
+                    delBtn.textContent = "ลบ";
+                    delBtn.addEventListener("click", () => deleteIdInfoBannerItem(i));
+
+                    actions.appendChild(editBtn);
+                    actions.appendChild(delBtn);
+
+                    row.appendChild(left);
+                    row.appendChild(actions);
+                    idBannersListEl.appendChild(row);
                 });
             }
 
