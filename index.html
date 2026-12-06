@@ -907,42 +907,50 @@
                     <span id="ids-count-badge" class="text-[11px] text-candy-muted bg-white px-3 py-1 rounded-full border-2 border-[#FFD2E4] shadow-soft">0 รายการ</span>
                 </div>
 
-                <!-- ช่องช่วยคัดจัดหาไอดี (ให้ลูกค้ากรอกแล้วคัดลอก/ส่งในแชท) -->
-                <div class="cute-card p-4 space-y-3 mb-3 rounded-[2rem] bg-gradient-to-b from-white to-[#FFF8FB]">
-                    <div class="flex items-center justify-between gap-2">
-                        <h3 class="font-cute text-sm font-bold text-candy-text">🥕: ช่วยคัดจัดหาไอดี</h3>
-                        <span class="text-[10px] font-medium text-candy-pinkDark bg-[#FFF1F6] px-2.5 py-0.5 rounded-full border border-[#FFD2E4]">( ตามหาไอดีแบบไหน )</span>
-                    </div>
-                    <div class="space-y-2.5 text-xs">
-                        <div>
-                            <label class="block font-semibold text-candy-text mb-1 px-1">- สกินอะไร</label>
-                            <input type="text" id="id-req-skin" placeholder="ระบุสกิน / ตัวละคร / แรงก์ที่ต้องการ..." class="w-full px-4 py-2.5 rounded-full candy-input text-xs text-candy-text">
+                <!-- ปุ่มย่อ / ขยาย ช่องช่วยคัดจัดหาไอดี -->
+                <div class="mb-3 space-y-2.5">
+                    <button type="button" onclick="toggleCustomIdRequestBox()" id="toggle-id-request-btn" class="w-full py-3.5 px-4 rounded-[2rem] bg-gradient-to-r from-[#FFF1F6] via-white to-[#FFF1F6] hover:bg-[#FFD2E4]/50 border-2 border-[#FFD2E4] shadow-soft flex flex-col items-center justify-center gap-1 transition-all active:scale-98">
+                        <span class="font-cute text-xs sm:text-sm font-bold text-candy-text">( ให้แคร์ช่วยคัด - จัดหาไอดี )</span>
+                        <span class="text-sm sm:text-base leading-tight tracking-wide">🐰👚🩴👔</span>
+                        <span id="id-req-toggle-arrow" class="text-[10px] font-bold text-candy-pinkDark bg-white px-3 py-0.5 rounded-full border border-[#FFD2E4] shadow-2xs mt-0.5">แตะเพื่อกรอก ▾</span>
+                    </button>
+
+                    <div id="custom-id-request-panel" class="hidden cute-card p-4 space-y-3 rounded-[2rem] bg-gradient-to-b from-white to-[#FFF8FB] fade-in">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="font-cute text-sm font-bold text-candy-text">🥕: ช่วยคัดจัดหาไอดี</h3>
+                            <button type="button" onclick="toggleCustomIdRequestBox()" class="text-[10px] font-medium text-candy-pinkDark bg-[#FFF1F6] hover:bg-[#FFD2E4] px-2.5 py-0.5 rounded-full border border-[#FFD2E4]">ย่อเก็บ ▴</button>
                         </div>
-                        <div>
-                            <label class="block font-semibold text-candy-text mb-1 px-1">- งบเท่าไหร่</label>
-                            <input type="text" id="id-req-budget" placeholder="เช่น 300 - 500 บาท..." class="w-full px-4 py-2.5 rounded-full candy-input text-xs text-candy-text">
+                        <div class="space-y-2.5 text-xs">
+                            <div>
+                                <label class="block font-semibold text-candy-text mb-1 px-1">- สกินอะไร</label>
+                                <input type="text" id="id-req-skin" placeholder="ระบุสกิน / ตัวละคร / แรงก์ที่ต้องการ..." class="w-full px-4 py-2.5 rounded-full candy-input text-xs text-candy-text">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-candy-text mb-1 px-1">- งบเท่าไหร่</label>
+                                <input type="text" id="id-req-budget" placeholder="เช่น 300 - 500 บาท..." class="w-full px-4 py-2.5 rounded-full candy-input text-xs text-candy-text">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-candy-text mb-1 px-1">- ปิดสด / เปิดผ่อน</label>
+                                <select id="id-req-payment-type" class="w-full px-4 py-2.5 rounded-full candy-input text-xs text-candy-text">
+                                    <option value="ปิดสด">ปิดสด</option>
+                                    <option value="เปิดผ่อน">เปิดผ่อน</option>
+                                    <option value="ปิดสด / เปิดผ่อน (ขอเช็คราคาก่อน)">ปิดสด / เปิดผ่อน (ขอเช็คราคาก่อน)</option>
+                                </select>
+                            </div>
                         </div>
-                        <div>
-                            <label class="block font-semibold text-candy-text mb-1 px-1">- ปิดสด / เปิดผ่อน</label>
-                            <select id="id-req-payment-type" class="w-full px-4 py-2.5 rounded-full candy-input text-xs text-candy-text">
-                                <option value="ปิดสด">ปิดสด</option>
-                                <option value="เปิดผ่อน">เปิดผ่อน</option>
-                                <option value="ปิดสด / เปิดผ่อน (ขอเช็คราคาก่อน)">ปิดสด / เปิดผ่อน (ขอเช็คราคาก่อน)</option>
-                            </select>
+                        <div class="flex items-center gap-2 pt-1">
+                            <button type="button" onclick="copyCustomIdRequest()" class="flex-1 py-2.5 px-3 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark font-cute font-medium text-xs border-2 border-[#FFD2E4] shadow-soft transition-all active:scale-95">
+                                คัดลอกข้อความ
+                            </button>
+                            <a id="id-request-chat-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="prepareIdRequestBeforeChat()" class="flex-1 py-2.5 px-3 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] hover:opacity-95 text-white font-cute font-medium text-xs border-2 border-white shadow-float text-center transition-all active:scale-95">
+                                ส่งในแชทเลย ♡
+                            </a>
                         </div>
-                    </div>
-                    <div class="flex items-center gap-2 pt-1">
-                        <button type="button" onclick="copyCustomIdRequest()" class="flex-1 py-2.5 px-3 rounded-full bg-[#FFF1F6] hover:bg-[#FFD2E4] text-candy-pinkDark font-cute font-medium text-xs border-2 border-[#FFD2E4] shadow-soft transition-all active:scale-95">
-                            คัดลอกข้อความ
-                        </button>
-                        <a id="id-request-chat-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="prepareIdRequestBeforeChat()" class="flex-1 py-2.5 px-3 rounded-full bg-gradient-to-r from-[#FF7FA6] to-[#FF9EC0] hover:opacity-95 text-white font-cute font-medium text-xs border-2 border-white shadow-float text-center transition-all active:scale-95">
-                            ส่งในแชทเลย ♡
-                        </a>
                     </div>
                 </div>
 
-                <!-- หัวข้อและภาพในหน้าไอดีเกม (จัดการเพิ่ม/ลบได้ไม่จำกัดจากระบบหลังบ้าน) -->
-                <div id="ids-info-banners-container" class="space-y-3.5 mb-4"></div>
+                <!-- หัวข้อและภาพในหน้าไอดีเกม (แถวละ 2 ภาพ) -->
+                <div id="ids-info-banners-container" class="grid grid-cols-2 gap-3 mb-4 items-start"></div>
 
                 <div id="ids-grid-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 items-start"></div>
             </div>
@@ -1954,29 +1962,45 @@
         const IDS_INFO_BANNERS_STORAGE_KEY = "icaresh_ids_info_banners_v2";
         const LEGACY_IDS_DUAL_IMAGES_KEY = "icaresh_ids_dual_images_v1";
 
+        const DEFAULT_IDS_INFO_BANNERS = [
+            {
+                title: "photo 1",
+                img: "https://placehold.co/600x600/FFF1F6/FF7FA6?text=photo+1"
+            },
+            {
+                title: "photo 2",
+                img: "https://placehold.co/600x600/FFF8FB/64394B?text=photo+2"
+            }
+        ];
+
         function loadIdsInfoBanners() {
             try {
                 const raw = localStorage.getItem(IDS_INFO_BANNERS_STORAGE_KEY);
-                if (raw) {
+                if (raw !== null) {
                     const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed)) return parsed;
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        const isOldDefault = parsed.length === 2
+                            && parsed[0]?.title === "ยืนยันตัวตน"
+                            && String(parsed[0]?.img || "").includes("placehold.co");
+                        if (!isOldDefault) return parsed;
+                    }
                 }
                 const legacyRaw = localStorage.getItem(LEGACY_IDS_DUAL_IMAGES_KEY);
                 if (legacyRaw) {
                     const legacyArr = JSON.parse(legacyRaw);
                     if (Array.isArray(legacyArr)) {
                         const migrated = [];
-                        if (legacyArr[0]) migrated.push({ title: "ยืนยันตัวตน", img: legacyArr[0] });
-                        if (legacyArr[1]) migrated.push({ title: "กฎและรายละเอียด", img: legacyArr[1] });
+                        if (legacyArr[0]) migrated.push({ title: "photo 1", img: legacyArr[0] });
+                        if (legacyArr[1]) migrated.push({ title: "photo 2", img: legacyArr[1] });
                         if (migrated.length > 0) {
                             saveIdsInfoBanners(migrated);
                             return migrated;
                         }
                     }
                 }
-                return [];
+                return [...DEFAULT_IDS_INFO_BANNERS];
             } catch (e) {
-                return [];
+                return [...DEFAULT_IDS_INFO_BANNERS];
             }
         }
 
@@ -1993,30 +2017,45 @@
             const items = loadIdsInfoBanners().filter(item => item && sanitizeMediaSrc(item.img));
             if (items.length === 0) return;
 
-            items.forEach(item => {
+            items.forEach((item, idx) => {
                 const safeImg = sanitizeMediaSrc(item.img);
+                const isPinkAccent = idx % 2 === 0;
                 const card = document.createElement("div");
-                card.className = "cute-card p-3.5 rounded-[2rem] bg-white space-y-2.5";
+                card.className = "cute-card p-2.5 sm:p-3 rounded-[1.85rem] bg-gradient-to-b from-white to-[#FFF8FB] border-2 border-[#FFD2E4] shadow-soft space-y-2 transition-transform duration-300 hover:-translate-y-0.5";
 
                 if (item.title && item.title.trim() !== "") {
                     const header = document.createElement("div");
-                    header.className = "flex items-center gap-2 px-1";
+                    header.className = "flex items-center justify-between gap-1.5 px-1";
+
+                    const leftGroup = document.createElement("div");
+                    leftGroup.className = "flex items-center gap-1.5 min-w-0";
+
                     const pill = document.createElement("span");
                     pill.className = "w-2 h-4 rounded-full bg-gradient-to-b from-[#FF7FA6] to-[#FFD2E4] shrink-0";
+
                     const h3 = document.createElement("h3");
-                    h3.className = "font-cute text-xs sm:text-sm font-bold text-candy-text";
+                    h3.className = "font-cute text-[11px] sm:text-xs font-bold text-candy-text truncate";
                     h3.textContent = item.title.trim();
-                    header.appendChild(pill);
-                    header.appendChild(h3);
+
+                    leftGroup.appendChild(pill);
+                    leftGroup.appendChild(h3);
+
+                    const deco = document.createElement("span");
+                    deco.className = "text-[11px] text-candy-pinkDark shrink-0";
+                    deco.textContent = isPinkAccent ? "♡" : "✦";
+
+                    header.appendChild(leftGroup);
+                    header.appendChild(deco);
                     card.appendChild(header);
                 }
 
                 const imgWrap = document.createElement("div");
-                imgWrap.className = "rounded-[1.5rem] border border-[#FFD2E4] bg-[#FFF8FB] overflow-hidden";
+                imgWrap.className = "aspect-square w-full rounded-[1.35rem] border-2 border-[#FFDCEB] bg-[#FFF1F6]/40 overflow-hidden shadow-2xs relative group flex items-center justify-center";
+
                 const img = document.createElement("img");
                 img.src = safeImg;
                 img.alt = item.title || "รายละเอียดไอดีเกม";
-                img.className = "w-full h-auto block object-contain cursor-pointer transition-transform duration-300 hover:scale-[1.01]";
+                img.className = "w-full h-full object-cover cursor-pointer transition-transform duration-300 group-hover:scale-[1.03]";
                 img.addEventListener("click", () => openLightbox(safeImg));
                 imgWrap.appendChild(img);
 
@@ -2025,87 +2064,17 @@
             });
         }
 
-        function resetIdInfoBannerForm() {
-            const editEl = document.getElementById("adm-id-banner-edit-index");
-            const titleEl = document.getElementById("adm-id-banner-form-title");
-            const saveBtn = document.getElementById("adm-id-banner-save-btn");
-            const cancelBtn = document.getElementById("adm-id-banner-cancel-btn");
-            const inputTitle = document.getElementById("adm-id-banner-title");
-            const inputImg = document.getElementById("adm-id-banner-img");
-            if (editEl) editEl.value = "-1";
-            if (titleEl) titleEl.textContent = "หัวข้อและรูปภาพหน้าไอดีเกม (เพิ่มได้หลายหัวข้อ)";
-            if (saveBtn) saveBtn.textContent = "+ เพิ่มหัวข้อและรูปภาพ";
-            if (cancelBtn) cancelBtn.classList.add("hidden");
-            if (inputTitle) inputTitle.value = "";
-            if (inputImg) inputImg.value = "";
-        }
-
-        function editIdInfoBannerItem(idx) {
-            const items = loadIdsInfoBanners();
-            const item = items[idx];
-            if (!item) return;
-            document.getElementById("adm-id-banner-edit-index").value = idx;
-            document.getElementById("adm-id-banner-form-title").textContent = `แก้ไขหัวข้อ: ${item.title || `#${idx + 1}`}`;
-            document.getElementById("adm-id-banner-save-btn").textContent = "บันทึกการแก้ไขหัวข้อ";
-            document.getElementById("adm-id-banner-cancel-btn").classList.remove("hidden");
-            document.getElementById("adm-id-banner-title").value = item.title || "";
-            document.getElementById("adm-id-banner-img").value = item.img || "";
-        }
-
-        function saveIdInfoBannerItem() {
-            const editIdx = parseInt(document.getElementById("adm-id-banner-edit-index").value);
-            const title = document.getElementById("adm-id-banner-title").value.trim();
-            const img = document.getElementById("adm-id-banner-img").value.trim();
-            if (!img) {
-                showToast("กรุณาใส่ลิงก์รูปภาพหรือเลือกรูปจากอัลบั้มก่อนนะงับ");
-                return;
+        function toggleCustomIdRequestBox() {
+            const panel = document.getElementById("custom-id-request-panel");
+            const arrow = document.getElementById("id-req-toggle-arrow");
+            if (!panel) return;
+            const isHidden = panel.classList.contains("hidden");
+            panel.classList.toggle("hidden", !isHidden);
+            if (arrow) {
+                arrow.textContent = isHidden ? "ย่อเก็บ ▴" : "แตะเพื่อกรอก ▾";
             }
-            const items = loadIdsInfoBanners();
-            if (editIdx >= 0 && editIdx < items.length) {
-                items[editIdx] = { title, img };
-                showToast("แก้ไขหัวข้อและรูปภาพเรียบร้อย ♡");
-            } else {
-                items.push({ title, img });
-                showToast("เพิ่มหัวข้อและรูปภาพหน้าไอดีเกมแล้ว ♡");
-            }
-            saveIdsInfoBanners(items);
-            resetIdInfoBannerForm();
-            renderIdsInfoBanners();
-            renderAdminLists();
-        }
-
-        function deleteIdInfoBannerItem(idx) {
-            const items = loadIdsInfoBanners();
-            if (idx < 0 || idx >= items.length) return;
-            const editIdx = parseInt(document.getElementById("adm-id-banner-edit-index").value);
-            items.splice(idx, 1);
-            saveIdsInfoBanners(items);
-            if (editIdx === idx) resetIdInfoBannerForm();
-            renderIdsInfoBanners();
-            renderAdminLists();
-            showToast("ลบหัวข้อและรูปภาพแล้ว");
-        }
-
-        function moveIdInfoBannerItem(idx, dir) {
-            const items = loadIdsInfoBanners();
-            const targetIdx = idx + dir;
-            if (targetIdx < 0 || targetIdx >= items.length) return;
-            const temp = items[idx];
-            items[idx] = items[targetIdx];
-            items[targetIdx] = temp;
-            saveIdsInfoBanners(items);
-            renderIdsInfoBanners();
-            renderAdminLists();
-        }
-
-        function loadLocalSlipNotes() {
-            try {
-                const raw = localStorage.getItem(SLIP_NOTES_STORAGE_KEY);
-                if (!raw) return {};
-                const parsed = JSON.parse(raw);
-                return (parsed && typeof parsed === "object") ? parsed : {};
-            } catch (e) {
-                return {};
+            if (isHidden) {
+                setTimeout(() => document.getElementById("id-req-skin")?.focus(), 60);
             }
         }
 
@@ -2117,6 +2086,17 @@
                     appSlipNote: notesObj.appSlipNote || DEFAULT_SLIP_NOTES.appSlipNote
                 }));
             } catch (e) {}
+        }
+
+        function loadLocalSlipNotes() {
+            try {
+                const raw = localStorage.getItem(SLIP_NOTES_STORAGE_KEY);
+                if (!raw) return {};
+                const parsed = JSON.parse(raw);
+                return (parsed && typeof parsed === "object") ? parsed : {};
+            } catch (e) {
+                return {};
+            }
         }
 
         const FALLBACK_STORE = {
@@ -3718,12 +3698,6 @@
         });
 
         let hasSeenIdRulesThisSession = false;
-        function openIdRulesPopupManual() {
-            const rulesText = appData.store.idRules || "วางดาวน์ตามกำหนด แจ้งสลิปในแชทเพื่อรับข้อมูลเปลี่ยนรหัสทันที ผ่อนครบรับไอดีถาวร ปลอดภัย 100%";
-            document.getElementById("id-rules-popup-content").textContent = rulesText;
-            document.getElementById("modal-id-rules").classList.remove("hidden");
-        }
-
         function switchTab(tabName) {
             currentTab = tabName;
             const topClover = document.getElementById("top-brand-clover");
@@ -3749,7 +3723,11 @@
 
             if (tabName === 'ids' && !hasSeenIdRulesThisSession) {
                 hasSeenIdRulesThisSession = true;
-                openIdRulesPopupManual();
+                const rulesText = appData.store.idRules || "กรุณาสอบถามรายละเอียดในแชทก่อนสั่งซื้อ";
+                const rulesEl = document.getElementById("id-rules-popup-content");
+                if (rulesEl) rulesEl.textContent = rulesText;
+                const modalRulesEl = document.getElementById("modal-id-rules");
+                if (modalRulesEl) modalRulesEl.classList.remove("hidden");
             }
         }
 
@@ -3786,59 +3764,67 @@
             const s = appData.store;
             const bannerEl = document.getElementById("home-banner");
             const safeBanner = sanitizeMediaSrc(s.banner);
-            if (safeBanner) {
-                bannerEl.src = safeBanner;
-                bannerEl.style.display = 'block';
-            } else {
-                bannerEl.style.display = 'none';
+            if (bannerEl) {
+                if (safeBanner) {
+                    bannerEl.src = safeBanner;
+                    bannerEl.style.display = 'block';
+                } else {
+                    bannerEl.style.display = 'none';
+                }
             }
             const safeAvatar = sanitizeMediaSrc(s.avatar, "https://placehold.co/200x200/FFD2E4/64394B?text=ICARESH");
-            document.getElementById("home-avatar").src = safeAvatar;
+            const avatarEl = document.getElementById("home-avatar");
+            if (avatarEl) avatarEl.src = safeAvatar;
 
-            document.getElementById("home-store-name").textContent = isLoadingData ? "กำลังโหลดข้อมูลร้าน..." : (s.name || "icaresh");
-            document.getElementById("home-highlight-desc").textContent = isLoadingData ? "กำลังโหลดรายละเอียดร้าน..." : (s.highlightDesc || "ยินดีต้อนรับสู่ร้าน icaresh");
-            document.getElementById("home-notice").textContent = isLoadingData ? "กำลังโหลดข้อความแจ้งเตือน..." : (s.notice || "เช็คเครดิตก่อนซื้อและทักแชทร้าน icaresh ได้เลยค่ะ");
+            const nameEl = document.getElementById("home-store-name");
+            if (nameEl) nameEl.textContent = isLoadingData ? "กำลังโหลดข้อมูลร้าน..." : (s.name || "icaresh");
+
+            const descEl = document.getElementById("home-highlight-desc");
+            if (descEl) descEl.textContent = isLoadingData ? "กำลังโหลดรายละเอียดร้าน..." : (s.highlightDesc || "ยินดีต้อนรับสู่ร้าน icaresh");
+
+            const noticeEl = document.getElementById("home-notice");
+            if (noticeEl) noticeEl.textContent = isLoadingData ? "กำลังโหลดข้อความแจ้งเตือน..." : (s.notice || "เช็คเครดิตก่อนซื้อและทักแชทร้าน icaresh ได้เลยค่ะ");
 
             const appRulesEl = document.getElementById("apps-rules-content");
             if (appRulesEl) appRulesEl.textContent = isLoadingData ? "กำลังโหลดกฎการใช้งาน..." : (s.appRules || "กรุณาปฏิบัติตามเงื่อนไขการใช้งานของร้าน");
-
-            renderIdsInfoBanners();
-
-            const idReqChatBtn = document.getElementById("id-request-chat-btn");
-            if (idReqChatBtn) {
-                applyActionLinkTarget(idReqChatBtn, getMascotLineUrl());
-            }
 
             updateSpeakerButtonUI(isPlayingMusic);
             const quickContactHref = formatQuickContactHref(s.btn1Url, "0834902653");
             const welcomeContactEl = document.getElementById("welcome-contact-link");
             if (welcomeContactEl) applyActionLinkTarget(welcomeContactEl, getMascotLineUrl());
 
+            const idReqChatBtn = document.getElementById("id-request-chat-btn");
+            if (idReqChatBtn) applyActionLinkTarget(idReqChatBtn, getMascotLineUrl());
+
             const statusDot = document.getElementById("store-status-dot");
             const statusText = document.getElementById("store-status-text");
-            if (isLoadingData) {
-                statusDot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse";
-                statusText.textContent = "กำลังโหลด...";
-                statusText.className = "text-amber-700 font-semibold";
-            } else {
-                const isOpen = s.isOpen !== false;
-                statusDot.className = isOpen ? "w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" : "w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse";
-                statusText.textContent = isOpen ? "เปิดร้าน" : "ปิดร้าน";
-                statusText.className = isOpen ? "text-emerald-700 font-semibold" : "text-rose-600 font-semibold";
+            if (statusDot && statusText) {
+                if (isLoadingData) {
+                    statusDot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse";
+                    statusText.textContent = "กำลังโหลด...";
+                    statusText.className = "text-amber-700 font-semibold";
+                } else {
+                    const isOpen = s.isOpen !== false;
+                    statusDot.className = isOpen ? "w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" : "w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse";
+                    statusText.textContent = isOpen ? "เปิดร้าน" : "ปิดร้าน";
+                    statusText.className = isOpen ? "text-emerald-700 font-semibold" : "text-rose-600 font-semibold";
+                }
             }
 
             const b1 = document.getElementById("profile-link-1");
             const b1Text = document.getElementById("profile-link-1-text");
             const b2 = document.getElementById("profile-link-2");
             const b3 = document.getElementById("profile-link-3");
-            if (b1Text) {
-                b1Text.textContent = s.btn1Label || "ติดต่อด่วน";
+            if (b1Text) b1Text.textContent = s.btn1Label || "ติดต่อด่วน";
+            if (b1) applyActionLinkTarget(b1, quickContactHref);
+            if (b2) {
+                b2.textContent = s.btn2Label || "review 𓈒ไอดี";
+                b2.href = sanitizeHref(s.btn2Url, "#");
             }
-            if (b1) {
-                applyActionLinkTarget(b1, quickContactHref);
+            if (b3) {
+                b3.textContent = s.btn3Label || "review 𓈒 แอพ";
+                b3.href = sanitizeHref(s.btn3Url, "#");
             }
-            b2.textContent = s.btn2Label || "review 𓈒ไอดี"; b2.href = sanitizeHref(s.btn2Url, "#");
-            b3.textContent = s.btn3Label || "review 𓈒 แอพ"; b3.href = sanitizeHref(s.btn3Url, "#");
 
             const mascotTextEl = document.getElementById("mascot-speech-text");
             const mascotLines = getMascotLines();
@@ -3905,8 +3891,10 @@
         }
 
         function renderReviewsCarousel() {
-            document.getElementById("review-count-badge").textContent = String(appData.reviews.length);
+            const countBadge = document.getElementById("review-count-badge");
+            if (countBadge) countBadge.textContent = String(appData.reviews.length);
             const container = document.getElementById("home-reviews-carousel");
+            if (!container) return;
             container.innerHTML = "";
             if (isLoadingData) {
                 const msg = document.createElement("div");
@@ -3997,54 +3985,47 @@
             });
         }
 
-        /* ==================== GAME ID CARD (ADAPTIVE IMAGE + BOTTOM CODE TAG) ==================== */
         function createGameIdCardElement(item, originalIdx) {
             const safeImg = sanitizeMediaSrc(item.img, "https://placehold.co/400x400/FFF1F6/64394B?text=ID");
             const card = document.createElement("div");
-            card.className = "cute-card overflow-hidden flex flex-col justify-between rounded-[2rem]";
+            card.className = "cute-card overflow-hidden flex flex-col justify-between rounded-[2.25rem]";
 
             const topWrap = document.createElement("div");
-            // กรอบรูปปรับความสูงตามสัดส่วนภาพจริง ไม่ครอปและไม่มีแท็กรหัสทับภาพ
             const imgBox = document.createElement("div");
-            imgBox.className = "relative w-full bg-gradient-to-br from-[#FFF1F6] to-white border-b-2 border-[#FFD2E4] overflow-hidden";
+            imgBox.className = "relative w-full bg-gradient-to-br from-[#FFF1F6] to-white border-b-2 border-[#FFD2E4] flex items-center justify-center overflow-hidden";
 
             const img = document.createElement("img");
             img.src = safeImg;
-            img.alt = item.name || item.code || "Game ID";
-            img.className = "w-full h-auto block object-contain cursor-pointer transition-transform duration-300 hover:scale-[1.02]";
+            img.className = "w-full h-auto block object-contain cursor-pointer";
             img.addEventListener("click", () => openLightbox(safeImg));
             img.onerror = function() { this.src = "https://placehold.co/400x400/FFF1F6/64394B?text=ID"; };
 
             const statusBadge = document.createElement("span");
-            statusBadge.className = "absolute top-2 right-2 text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-white/95 text-candy-text border border-[#FFD2E4] shadow-2xs";
+            statusBadge.className = "absolute top-2.5 right-2.5 text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-white/95 text-candy-text border-2 border-[#FFD2E4] shadow-2xs";
             statusBadge.textContent = item.status || "ว่าง";
 
             imgBox.appendChild(img);
             imgBox.appendChild(statusBadge);
 
-            // ย้ายแท็กรหัสไอดีมาอยู่ด้านล่างตรงรายละเอียดเพื่อไม่ให้บังภาพ
             const nameBox = document.createElement("div");
-            nameBox.className = "p-3 pb-1 space-y-1.5";
+            nameBox.className = "p-3.5 pb-1 space-y-1.5";
 
-            const tagRow = document.createElement("div");
-            tagRow.className = "flex items-center gap-1.5 flex-wrap";
             const codeBadge = document.createElement("span");
             codeBadge.className = "inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-candy-pinkDark text-white border border-white shadow-2xs";
             codeBadge.textContent = item.code || "#ID";
-            tagRow.appendChild(codeBadge);
 
             const nameP = document.createElement("p");
             nameP.className = "text-xs font-medium text-candy-text leading-snug line-clamp-2";
             nameP.textContent = item.name || "";
 
-            nameBox.appendChild(tagRow);
+            nameBox.appendChild(codeBadge);
             nameBox.appendChild(nameP);
 
             topWrap.appendChild(imgBox);
             topWrap.appendChild(nameBox);
 
             const bottomWrap = document.createElement("div");
-            bottomWrap.className = "p-3 pt-1.5 space-y-2";
+            bottomWrap.className = "p-3.5 pt-1.5 space-y-2";
 
             const priceRow = document.createElement("div");
             priceRow.className = "bg-[#FFF1F6] p-2.5 rounded-2xl flex items-baseline justify-between text-xs border-2 border-[#FFD2E4] shadow-2xs";
@@ -4153,6 +4134,7 @@
         function renderHomePreviews() {
             const idsGrid = document.getElementById("home-ids-grid");
             const appsGrid = document.getElementById("home-apps-grid");
+            if (!idsGrid || !appsGrid) return;
             idsGrid.innerHTML = "";
             appsGrid.innerHTML = "";
 
@@ -4187,30 +4169,29 @@
         function buildCustomIdRequestMessage() {
             const skin = (document.getElementById("id-req-skin")?.value || "").trim() || "-";
             const budget = (document.getElementById("id-req-budget")?.value || "").trim() || "-";
-            const payType = (document.getElementById("id-req-payment-type")?.value || "ปิดสด").trim();
-            return `🥕: ช่วยคัดจัดหาไอดี\n( ตามหาไอดีแบบไหน )\n- สกินอะไร : ${skin}\n- งบเท่าไหร่ : ${budget}\n- ปิดสด / เปิดผ่อน : ${payType}`;
+            const payType = document.getElementById("id-req-payment-type")?.value || "ปิดสด";
+            return `🥕: ช่วยคัดจัดหาไอดี\n\n( ตามหาไอดีแบบไหน )\n- สกินอะไร : ${skin}\n- งบเท่าไหร่ : ${budget}\n- ปิดสด / เปิดผ่อน : ${payType}`;
         }
 
         function copyCustomIdRequest() {
-            const skin = (document.getElementById("id-req-skin")?.value || "").trim();
-            const budget = (document.getElementById("id-req-budget")?.value || "").trim();
-            if (!skin && !budget) {
-                showToast("กรุณากรอกสกินหรืองบที่ต้องการก่อนนะงับ");
-                document.getElementById("id-req-skin")?.focus();
-                return;
-            }
             const msg = buildCustomIdRequestMessage();
-            copyStringToClipboard(msg, "คัดลอกฟอร์มตามหาไอดีเรียบร้อย ♡");
+            copyStringToClipboard(msg, "คัดลอกข้อความช่วยคัดจัดหาไอดีเรียบร้อย ♡");
         }
 
         function prepareIdRequestBeforeChat() {
             const msg = buildCustomIdRequestMessage();
-            copyStringToClipboard(msg, "คัดลอกข้อความให้แล้ว วางส่งในแชทร้านได้เลยงับ ♡");
+            copyStringToClipboard(msg, "คัดลอกรายละเอียดแล้ว วางส่งในแชทได้เลยงับ ♡");
+            const chatBtn = document.getElementById("id-request-chat-btn");
+            if (chatBtn) {
+                applyActionLinkTarget(chatBtn, getMascotLineUrl());
+            }
         }
 
         function renderGameIdsSection() {
+            renderIdsInfoBanners();
             const grid = document.getElementById("ids-grid-list");
             const badge = document.getElementById("ids-count-badge");
+            if (!grid || !badge) return;
             grid.innerHTML = "";
 
             if (isLoadingData) {
@@ -4224,13 +4205,13 @@
                 return;
             }
 
-            const allIds = appData.gameIds.map((item, originalIdx) => ({ ...item, originalIdx }));
-            badge.textContent = `${allIds.length} รายการ`;
-            if (allIds.length === 0) {
-                grid.appendChild(createStatusBox("ยังไม่มีรายการไอดีเกมในขณะนี้ สามารถแจ้งตามหาไอดีด้านบนได้เลยงับ"));
+            const items = appData.gameIds.map((item, originalIdx) => ({ ...item, originalIdx }));
+            badge.textContent = `${items.length} รายการ`;
+            if (items.length === 0) {
+                grid.appendChild(createStatusBox("ยังไม่มีรายการไอดีเกมในขณะนี้"));
                 return;
             }
-            allIds.forEach(item => {
+            items.forEach(item => {
                 grid.appendChild(createGameIdCardElement(item, item.originalIdx));
             });
         }
@@ -4249,6 +4230,7 @@
         function renderAppsSection() {
             const grid = document.getElementById("apps-grid-list");
             const badge = document.getElementById("apps-count-badge");
+            if (!grid || !badge) return;
             grid.innerHTML = "";
 
             if (isLoadingData) {
@@ -4392,8 +4374,10 @@
         }
 
         function renderShowcaseSection() {
-            document.getElementById("showcase-section-title").textContent = appData.store.showcaseTitle || "สินค้าอื่น ๆ และผลงานของร้าน icaresh";
+            const titleEl = document.getElementById("showcase-section-title");
+            if (titleEl) titleEl.textContent = appData.store.showcaseTitle || "สินค้าอื่น ๆ และผลงานของร้าน icaresh";
             const grid = document.getElementById("home-showcase-grid");
+            if (!grid) return;
             grid.innerHTML = "";
 
             if (isLoadingData) {
@@ -5670,6 +5654,84 @@
             });
         }
 
+        /* ==================== GAME ID INFO BANNERS ADMIN HELPERS ==================== */
+        function resetIdInfoBannerForm() {
+            const editEl = document.getElementById("adm-id-banner-edit-index");
+            const titleFormEl = document.getElementById("adm-id-banner-form-title");
+            const saveBtnEl = document.getElementById("adm-id-banner-save-btn");
+            const cancelBtnEl = document.getElementById("adm-id-banner-cancel-btn");
+            const titleInputEl = document.getElementById("adm-id-banner-title");
+            const imgInputEl = document.getElementById("adm-id-banner-img");
+
+            if (editEl) editEl.value = "-1";
+            if (titleFormEl) titleFormEl.textContent = "หัวข้อและรูปภาพหน้าไอดีเกม (เพิ่มได้หลายหัวข้อ)";
+            if (saveBtnEl) saveBtnEl.textContent = "+ เพิ่มหัวข้อและรูปภาพ";
+            if (cancelBtnEl) cancelBtnEl.classList.add("hidden");
+            if (titleInputEl) titleInputEl.value = "";
+            if (imgInputEl) imgInputEl.value = "";
+        }
+
+        function saveIdInfoBannerItem() {
+            const editIdx = parseInt(document.getElementById("adm-id-banner-edit-index")?.value || "-1");
+            const title = (document.getElementById("adm-id-banner-title")?.value || "").trim();
+            const img = (document.getElementById("adm-id-banner-img")?.value || "").trim();
+
+            if (!img) {
+                showToast("กรุณาใส่ลิงก์รูปภาพหรือเลือกรูปจากอัลบั้มก่อนนะงับ");
+                return;
+            }
+
+            const list = loadIdsInfoBanners();
+            if (editIdx >= 0 && editIdx < list.length) {
+                list[editIdx] = { title, img };
+                showToast("แก้ไขหัวข้อและรูปภาพเรียบร้อยแล้ว ♡");
+            } else {
+                list.push({ title, img });
+                showToast("เพิ่มหัวข้อและรูปภาพหน้าไอดีเกมแล้ว ♡");
+            }
+
+            saveIdsInfoBanners(list);
+            resetIdInfoBannerForm();
+            renderIdsInfoBanners();
+            renderAdminLists();
+        }
+
+        function editIdInfoBannerItem(idx) {
+            const list = loadIdsInfoBanners();
+            const item = list[idx];
+            if (!item) return;
+
+            document.getElementById("adm-id-banner-edit-index").value = idx;
+            document.getElementById("adm-id-banner-form-title").textContent = `แก้ไขหัวข้อ #${idx + 1}: ${item.title || "ไม่มีชื่อหัวข้อ"}`;
+            document.getElementById("adm-id-banner-save-btn").textContent = "บันทึกการแก้ไข";
+            document.getElementById("adm-id-banner-cancel-btn").classList.remove("hidden");
+            document.getElementById("adm-id-banner-title").value = item.title || "";
+            document.getElementById("adm-id-banner-img").value = item.img || "";
+        }
+
+        function moveIdInfoBannerItem(idx, direction) {
+            const list = loadIdsInfoBanners();
+            const targetIdx = idx + direction;
+            if (targetIdx < 0 || targetIdx >= list.length) return;
+            const temp = list[idx];
+            list[idx] = list[targetIdx];
+            list[targetIdx] = temp;
+            saveIdsInfoBanners(list);
+            renderIdsInfoBanners();
+            renderAdminLists();
+        }
+
+        function deleteIdInfoBannerItem(idx) {
+            const list = loadIdsInfoBanners();
+            if (idx < 0 || idx >= list.length) return;
+            list.splice(idx, 1);
+            saveIdsInfoBanners(list);
+            resetIdInfoBannerForm();
+            renderIdsInfoBanners();
+            renderAdminLists();
+            showToast("ลบหัวข้อและรูปภาพเรียบร้อย");
+        }
+
         function resetGameIdForm() {
             document.getElementById("adm-id-edit-index").value = "-1";
             document.getElementById("adm-id-form-title").textContent = "เพิ่มไอดีเกม";
@@ -6094,35 +6156,29 @@
             const idBannersListEl = document.getElementById("adm-id-banners-list");
             if (idBannersListEl) {
                 idBannersListEl.innerHTML = "";
-                const idBanners = loadIdsInfoBanners();
-                if (idBanners.length === 0) {
-                    const emptyNote = document.createElement("p");
-                    emptyNote.className = "text-[11px] text-candy-muted text-center py-2";
-                    emptyNote.textContent = "ยังไม่มีหัวข้อและรูปภาพในหน้าไอดีเกม";
-                    idBannersListEl.appendChild(emptyNote);
-                }
-                idBanners.forEach((bItem, i) => {
+                const banners = loadIdsInfoBanners();
+                banners.forEach((b, i) => {
                     const row = document.createElement("div");
-                    row.className = "bg-white p-2.5 rounded-[1.5rem] flex items-center justify-between gap-2 border-2 border-[#FFD2E4] shadow-2xs";
+                    row.className = "bg-white p-2.5 rounded-[1.5rem] border-2 border-[#FFD2E4] flex items-center justify-between gap-2 shadow-2xs";
 
                     const left = document.createElement("div");
                     left.className = "flex items-center gap-2.5 min-w-0";
 
                     const thumb = document.createElement("img");
-                    thumb.src = sanitizeMediaSrc(bItem.img, "https://placehold.co/100x100/FFF1F6/64394B?text=IMG");
-                    thumb.className = "w-10 h-10 rounded-xl object-cover bg-[#FFF8FB] border border-[#FFD2E4] shrink-0 cursor-pointer";
+                    thumb.src = sanitizeMediaSrc(b.img, "https://placehold.co/100x100/FFF1F6/64394B?text=IMG");
+                    thumb.className = "w-11 h-11 rounded-xl object-contain bg-[#FFF8FB] border border-[#FFD2E4] shrink-0 cursor-pointer";
                     thumb.addEventListener("click", () => openLightbox(thumb.src));
 
                     const info = document.createElement("div");
                     info.className = "min-w-0";
-                    const titleP = document.createElement("p");
-                    titleP.className = "font-semibold text-candy-text truncate";
-                    titleP.textContent = bItem.title || `หัวข้อรูปภาพ #${i + 1}`;
-                    const subP = document.createElement("p");
-                    subP.className = "text-[10px] text-candy-muted";
-                    subP.textContent = `ลำดับที่ ${i + 1}`;
-                    info.appendChild(titleP);
-                    info.appendChild(subP);
+                    const tP = document.createElement("p");
+                    tP.className = "font-semibold text-candy-text truncate";
+                    tP.textContent = b.title || `หัวข้อที่ ${i + 1}`;
+                    const sP = document.createElement("p");
+                    sP.className = "text-[10px] text-candy-muted truncate";
+                    sP.textContent = `ลำดับที่ #${i + 1}`;
+                    info.appendChild(tP);
+                    info.appendChild(sP);
 
                     left.appendChild(thumb);
                     left.appendChild(info);
@@ -6133,15 +6189,15 @@
                     if (i > 0) {
                         const upBtn = document.createElement("button");
                         upBtn.type = "button";
-                        upBtn.className = "w-6 h-6 rounded-full bg-[#FFF1F6] text-candy-text text-[10px] font-bold border border-[#FFD2E4]";
+                        upBtn.className = "px-2 py-1 rounded-full bg-[#FFF1F6] text-candy-text text-[10px] border border-[#FFD2E4]";
                         upBtn.textContent = "↑";
                         upBtn.addEventListener("click", () => moveIdInfoBannerItem(i, -1));
                         actions.appendChild(upBtn);
                     }
-                    if (i < idBanners.length - 1) {
+                    if (i < banners.length - 1) {
                         const downBtn = document.createElement("button");
                         downBtn.type = "button";
-                        downBtn.className = "w-6 h-6 rounded-full bg-[#FFF1F6] text-candy-text text-[10px] font-bold border border-[#FFD2E4]";
+                        downBtn.className = "px-2 py-1 rounded-full bg-[#FFF1F6] text-candy-text text-[10px] border border-[#FFD2E4]";
                         downBtn.textContent = "↓";
                         downBtn.addEventListener("click", () => moveIdInfoBannerItem(i, 1));
                         actions.appendChild(downBtn);
@@ -6149,13 +6205,13 @@
 
                     const editBtn = document.createElement("button");
                     editBtn.type = "button";
-                    editBtn.className = "px-2.5 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark font-medium border border-[#FFD2E4]";
+                    editBtn.className = "px-2.5 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark font-medium text-[10px] border border-[#FFD2E4]";
                     editBtn.textContent = "แก้ไข";
                     editBtn.addEventListener("click", () => editIdInfoBannerItem(i));
 
                     const delBtn = document.createElement("button");
                     delBtn.type = "button";
-                    delBtn.className = "px-2.5 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark font-medium border border-[#FFD2E4]";
+                    delBtn.className = "px-2.5 py-1 rounded-full bg-[#FFF1F6] text-candy-pinkDark font-medium text-[10px] border border-[#FFD2E4]";
                     delBtn.textContent = "ลบ";
                     delBtn.addEventListener("click", () => deleteIdInfoBannerItem(i));
 
@@ -6297,27 +6353,58 @@
             }
         }
 
-        window.onload = async function() {
+        function dismissPageLoader(showWelcome = false) {
+            const loader = document.getElementById("page-loader");
+            if (loader && loader.style.display !== "none") {
+                loader.style.opacity = "0";
+                setTimeout(() => {
+                    loader.style.display = "none";
+                    if (showWelcome && !loadErrorMsg && appData.store.welcomeEnabled !== false) {
+                        const titleEl = document.getElementById("welcome-popup-title");
+                        const textEl = document.getElementById("welcome-popup-text");
+                        const modalEl = document.getElementById("modal-welcome");
+                        if (titleEl) titleEl.textContent = appData.store.welcomeTitle || "ยินดีต้อนรับสู่ icaresh";
+                        if (textEl) textEl.textContent = appData.store.welcomeText || "";
+                        if (modalEl) modalEl.classList.remove("hidden");
+                    }
+                }, 250);
+            }
+        }
+
+        async function initStoreApp() {
             switchTab('home');
             renderAll();
             initKawaiiEffects();
 
-            await fetchAllFromSupabase(false);
-            preloadFirstStoreTrack();
-
-            const loader = document.getElementById("page-loader");
-            if (loader) {
-                loader.style.opacity = "0";
-                setTimeout(() => {
-                    loader.style.display = "none";
-                    if (!loadErrorMsg && appData.store.welcomeEnabled !== false) {
-                        document.getElementById("welcome-popup-title").textContent = appData.store.welcomeTitle || "ยินดีต้อนรับสู่ icaresh";
-                        document.getElementById("welcome-popup-text").textContent = appData.store.welcomeText || "";
-                        document.getElementById("modal-welcome").classList.remove("hidden");
+            // กันหน้าโหลดค้างเกิน 2.5 วินาทีในโหมดพรีวิว
+            const safetyTimer = setTimeout(() => {
+                if (isLoadingData) {
+                    isLoadingData = false;
+                    if (!appData.premiumApps || appData.premiumApps.length === 0) {
+                        appData.premiumApps = DEFAULT_PREMIUM_APPS.map(sample => normalizePremiumApp(JSON.parse(JSON.stringify(sample))));
                     }
-                }, 300);
+                    renderAll();
+                }
+                dismissPageLoader(true);
+            }, 2500);
+
+            try {
+                await fetchAllFromSupabase(false);
+                preloadFirstStoreTrack();
+            } catch (e) {
+                isLoadingData = false;
+                renderAll();
+            } finally {
+                clearTimeout(safetyTimer);
+                dismissPageLoader(true);
             }
-        };
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initStoreApp);
+        } else {
+            initStoreApp();
+        }
     </script>
 </body>
 </html>
